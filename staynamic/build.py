@@ -102,6 +102,49 @@ FOOTER = f'''<section class="know wrap" aria-labelledby="nl-h">
 '''
 
 
+OFFICE = {"street": "Kurfürstendamm 96", "zip": "10709", "city": "Berlin"}
+OFFICE_Q = "Kurf%C3%BCrstendamm+96,+10709+Berlin"
+
+CONTACT_FORM = f"""<form class="cf" id="cf" novalidate>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Bitte leer lassen</label><input id="f-hp" name="_hp" tabindex="-1" autocomplete="off"></div>
+      <div class="f2">
+        <label for="f-name">Ihr Name *<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-mail">E-Mail *<input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" required></label>
+      </div>
+      <div class="f2">
+        <label for="f-phone">Telefon (optional)<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+        <label for="f-pkg">Ihr Anliegen
+          <select id="f-pkg" name="pkg">
+            <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
+            <option value="Marktplatz">Marktplatz · 299 € / 12 Monate</option>
+            <option value="Komplett-Einrichtung">Komplett-Einrichtung · 1.290 € einmalig</option>
+            <option value="Ich suche ein Haus">Ich suche ein Haus</option>
+          </select>
+        </label>
+      </div>
+      <label for="f-house">Ihr Haus (Name, Ort)<input id="f-house" name="house" placeholder="z. B. Haus Seeblick, Usedom"></label>
+      <label for="f-msg">Ihre Nachricht *<textarea id="f-msg" name="message" required placeholder="Lage, Art der Unterkunft, Ihre Fragen …"></textarea></label>
+      <label class="check" for="f-ok"><input type="checkbox" id="f-ok" name="consent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Mehr in der <a href="https://www.staynamic.com/legal#privacy" target="_blank" rel="noopener">Datenschutzerklärung</a>. *</span></label>
+      <button class="pill pill--coral" type="submit" id="f-send">Nachricht senden {ARROW}</button>
+      <p class="form-note">* Pflichtfeld. Wir antworten in der Regel innerhalb eines Werktags.</p>
+      <div class="form-err" id="formErr" role="alert" hidden>Das hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie direkt an <a href="mailto:hello@staynamic.com">hello@staynamic.com</a>.</div>
+    </form>
+    <div class="form-done" id="formDone" hidden tabindex="-1">
+      <p class="cap-s">Nachricht gesendet</p>
+      <h3>Danke! Wir melden uns <em>persönlich.</em></h3>
+      <p>Ihre Anfrage ist bei uns angekommen. Wir antworten in der Regel innerhalb eines Werktags.</p>
+    </div>"""
+
+MAP = f"""<div class="map" data-map-src="https://www.google.com/maps?q={OFFICE_Q}&amp;output=embed&amp;hl=de" data-map-title="Karte: STAYNAMIC und Grenford, {OFFICE['street']}, {OFFICE['zip']} {OFFICE['city']}">
+      <div class="map-ph">
+        <span class="map-pin" aria-hidden="true"></span>
+        <p class="map-addr"><b>STAYNAMIC · Grenford</b>{OFFICE['street']}<br>{OFFICE['zip']} {OFFICE['city']}</p>
+        <p class="map-note">Beim Laden der Karte werden Daten, u. a. Ihre IP-Adresse, an Google übertragen.</p>
+        <div class="map-act"><button type="button" class="pill" data-map-load>Karte laden</button><a class="pill pill--ghost" href="https://www.google.com/maps/search/?api=1&amp;query={OFFICE_Q}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></div>
+        <label class="check map-remember" for="map-remember"><input type="checkbox" id="map-remember"><span>Karte künftig automatisch laden</span></label>
+      </div>
+    </div>"""
+
 def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
@@ -240,7 +283,7 @@ def main():
         raw = src.read_text(encoding="utf-8")
         m = re.match(r"<!--(\{.*?\})-->\s*", raw, re.S)
         meta, body = json.loads(m.group(1)), raw[m.end():]
-        body = body.replace("{{ARROW}}", ARROW)
+        body = body.replace("{{CONTACT_FORM}}", CONTACT_FORM).replace("{{MAP}}", MAP).replace("{{ARROW}}", ARROW)
         (ROOT / f"{src.stem}.html").write_text(page(src.stem, meta, body), encoding="utf-8")
         stems.append(src.stem)
         print("built", src.stem + ".html")

@@ -110,16 +110,38 @@
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);render();
   }
 
-  /* contact form: prefill from query, validate (no backend connected in this draft) */
+  /* contact form: prefill, validate, send to HubSpot (same portal as grenford.de) */
+  var HS_URL='https://api.hsforms.com/submissions/v3/integration/submit/146610940/cd06de30-eaee-4d74-b9e2-52d8f2dccae4';
   var cf=$('#cf');
   if(cf){
     try{var qs=new URLSearchParams(location.search);if(qs.get('haus'))$('#f-house').value=qs.get('haus');
       if(qs.get('paket')){var s=$('#f-pkg');[].forEach.call(s.options,function(o){if(o.value===qs.get('paket'))s.value=o.value;});}}catch(e){}
-    cf.addEventListener('submit',function(e){e.preventDefault();var ok=$('#formOk'),n=$('#f-name'),m=$('#f-mail');ok.hidden=false;
-      if(!n.value.trim()){ok.textContent='Bitte geben Sie Ihren Namen an.';n.focus();return;}
-      if(!/^\S+@\S+\.\S+$/.test(m.value)){ok.textContent='Bitte prüfen Sie Ihre E-Mail-Adresse, z. B. name@beispiel.de.';m.focus();return;}
-      ok.textContent='Danke, '+n.value.trim().split(' ')[0]+'. Hinweis: In diesem Entwurf ist das Formular noch nicht mit dem Postfach verbunden. Bitte nutzen Sie bis dahin WhatsApp oder die Terminbuchung.';});
+    function send(fields){return fetch(HS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href,pageName:document.title}})}).then(function(r){return r.ok;}).catch(function(){return false;});}
+    cf.addEventListener('submit',function(e){e.preventDefault();var err=$('#formErr');err.hidden=true;
+      if(cf.elements._hp.value){$('#formDone').hidden=false;cf.hidden=true;return;}
+      cf.classList.add('tried');if(!cf.reportValidity())return;
+      var full=cf.elements.name.value.trim(),parts=full.split(/\s+/),first=parts.shift()||'',last=parts.join(' ');
+      var msg='[STAYNAMIC] Anliegen: '+cf.elements.pkg.value+(cf.elements.house.value.trim()?'\nHaus: '+cf.elements.house.value.trim():'')+'\n\n'+cf.elements.message.value.trim();
+      var brand=/(^|\.)staynamic\.com$/.test(location.hostname)?'staynamic':'staynamic_test';
+      var base=[{name:'firstname',value:first},{name:'lastname',value:last},{name:'email',value:cf.elements.email.value.trim()},{name:'phone',value:cf.elements.phone.value.trim()},{name:'subject',value:'general'},{name:'message',value:msg}];
+      var btn=$('#f-send'),label=btn.innerHTML;btn.disabled=true;btn.textContent='Wird gesendet …';
+      /* try with brand "staynamic"; if the HubSpot form does not know that value, resend without it */
+      send(base.concat([{name:'brand',value:brand}])).then(function(ok){return ok||send(base);}).then(function(ok){
+        btn.disabled=false;btn.innerHTML=label;
+        if(ok){cf.hidden=true;var d=$('#formDone');d.hidden=false;d.focus();}else{err.hidden=false;}
+      });
+    });
   }
+
+  /* map: two-click consent, remembered per browser */
+  var MAPKEY='staynamic-maps-ok';
+  function loadMap(el){if(!el||el.querySelector('iframe'))return;var f=document.createElement('iframe');f.src=el.dataset.mapSrc;f.title=el.dataset.mapTitle||'Karte';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;
+    var ph=$('.map-ph',el);el.appendChild(f);if(ph)ph.remove();}
+  $$('.map[data-map-src]').forEach(function(el){
+    var b=$('[data-map-load]',el),rem=$('#map-remember',el)||$('input[type=checkbox]',el);
+    if(b)b.addEventListener('click',function(){if(rem&&rem.checked){try{localStorage.setItem(MAPKEY,'1');}catch(e){}}loadMap(el);});
+    try{if(localStorage.getItem(MAPKEY)==='1')loadMap(el);}catch(e){}
+  });
 
   /* newsletter (draft: not connected) */
   $$('.nl').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var i=$('input',f),m=f.parentNode.querySelector('.nl-msg');

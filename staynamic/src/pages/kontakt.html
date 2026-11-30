@@ -15,30 +15,20 @@
         <a href="https://calendar.app.google/AoUpJDbjDkck632D8" target="_blank" rel="noopener"><small>Termin</small><span>Gespräch buchen ↗</span></a>
         <a href="https://wa.me/491724259087" target="_blank" rel="noopener"><small>WhatsApp</small><span>+49 172 425 9087</span></a>
         <div><small>E-Mail</small><span>hello@staynamic.com</span></div>
-        <div><small>Büro</small><span>Kurfürstendamm 96<br>10709 Berlin</span></div>
+        <div><small>Büro</small><span>Kurfürstendamm 96<br>10709 Berlin<br><small style="padding:0">im Grenford Büro</small></span></div>
         <a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener"><small>Instagram</small><span>@staynamic ↗</span></a>
       </div>
     </div>
-    <form class="cf" id="cf" novalidate>
-      <div class="f2">
-        <label for="f-name">Ihr Name<input id="f-name" name="name" autocomplete="name"></label>
-        <label for="f-mail">E-Mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
-      </div>
-      <div class="f2">
-        <label for="f-house">Ihr Haus<input id="f-house" name="house" placeholder="z. B. Haus Seeblick, Usedom"></label>
-        <label for="f-pkg">Interesse
-          <select id="f-pkg" name="pkg">
-            <option value="Noch offen">Noch offen</option>
-            <option value="Marktplatz">Marktplatz · 299 € / 12 Monate</option>
-            <option value="Komplett-Einrichtung">Komplett-Einrichtung · 1.290 € einmalig</option>
-            <option value="Ich suche ein Haus">Ich suche ein Haus</option>
-          </select>
-        </label>
-      </div>
-      <label for="f-msg">Was macht Ihr Haus besonders?<textarea id="f-msg" name="message" placeholder="Lage, Stil, Gäste, Geschichte …"></textarea></label>
-      <button class="pill pill--coral" type="submit">Nachricht senden {{ARROW}}</button>
-      <p class="form-note">Ihre Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.</p>
-      <div class="form-ok" id="formOk" hidden></div>
-    </form>
+    <div>
+    {{CONTACT_FORM}}
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="map-h" style="padding-top:0">
+  <h2 class="sec-title" id="map-h">So finden Sie <em>uns.</em></h2>
+  <p class="sec-lede">STAYNAMIC sitzt im Büro von Grenford am Kurfürstendamm in Berlin-Charlottenburg. Termine nach Vereinbarung.</p>
+  <div style="margin-top:3rem">
+    {{MAP}}
   </div>
 </section>
