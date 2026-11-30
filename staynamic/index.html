@@ -5,1119 +5,184 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>STAYNAMIC by Grenford</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="STAYNAMIC macht aus Ferienhäusern Marken: mit Namen, Gesicht, Klang, Duft und einem digitalen Zuhause. Die Hospitality-Kompetenz von Grenford.">
+<meta name="description" content="STAYNAMIC ist der Marktplatz für Ferienhäuser mit Charakter und das Team, das privaten Vermietern Website, Buchung und Sichtbarkeit einrichtet. Ein Teil von Grenford.">
 <link rel="icon" href="assets/brand/favicon.ico">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/img/usedom-haus.webp">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-/* Concept: a magazine about one idea – a holiday home becomes a brand.
-   Night-blue chapters with calm, darkened photography (Grenford's noble
-   register) alternate with warm paper chapters (STAYNAMIC's hospitality).
-   Cormorant carries the emotion, Poppins the brand, Inter the facts.
-   Single deliberate look; every colour is set explicitly. */
-:root{
-  --night:#0a1521;      /* deepest ground */
-  --deep:#10233a;       /* dark chapter */
-  --sn-blue:#1c4060;    /* exact logo colour */
-  --tide:#9dbcd6;       /* blue on dark */
-  --paper:#f5f0e7;      /* warm chapter */
-  --sand:#e6dccb;       /* lines on paper */
-  --ink:#0f1c2a;        /* text on paper */
-  --ink-2:#465462;
-  --mist:rgba(255,255,255,.74);
-  --mist-2:rgba(255,255,255,.5);
-  --hair:rgba(255,255,255,.16);
-  --wordmark:#0f172a;   /* STAYNAMIC wordmark – unchanged */
-  --wordmark-sub:#94a3b8;
-
-  --f-voice:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
-  --f-brand:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-
-  --mega:clamp(2.7rem,1.2rem + 5.2vw,6.6rem);
-  --huge:clamp(2.4rem,1.2rem + 4.4vw,5.4rem);
-  --big:clamp(1.9rem,1.2rem + 2.4vw,3.3rem);
-  --wrap:1320px;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:var(--mist);font:400 1rem/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-p{margin:0}
-h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
-:focus-visible{outline:2px solid var(--tide);outline-offset:3px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-@media (min-width:900px){.wrap{padding-left:max(56px,env(safe-area-inset-left,0px));padding-right:max(56px,env(safe-area-inset-right,0px))}}
-.eyebrow{font:500 .6875rem/1.4 var(--f-body);letter-spacing:.28em;text-transform:uppercase;display:flex;align-items:center;gap:1rem}
-.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
-.voice{font-family:var(--f-voice);font-style:italic}
-.btn{display:inline-flex;align-items:center;gap:.8rem;font:600 .6875rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:1.1rem 1.7rem;border:1px solid currentColor;cursor:pointer;background:none;color:inherit;transition:background .25s,color .25s,border-color .25s}
-.btn svg{width:14px;height:14px}
-.btn--light{background:#fff;color:var(--ink);border-color:#fff}
-.btn--light:hover{background:var(--paper);border-color:var(--paper)}
-.btn--ghost{color:#fff;border-color:rgba(255,255,255,.6)}
-.btn--ghost:hover{background:#fff;color:var(--ink)}
-.btn--blue{background:var(--sn-blue);color:#fff;border-color:var(--sn-blue)}
-.btn--blue:hover{background:var(--ink);border-color:var(--ink)}
-
-/* ── NAV (paper bar keeps the logo exactly as it is) ── */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--paper)}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(245,240,231,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--sand)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:72px}
-.logo{display:flex;align-items:center;gap:.5rem;text-decoration:none}
-.logo img{width:32px;height:32px;transition:transform .2s}
-.logo:hover img{transform:scale(1.1)}
-.logo-words{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
-.logo-words b{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.125rem;line-height:1.75rem;letter-spacing:.025em;color:var(--wordmark);text-transform:uppercase}
-.logo-words small{font-family:var(--f-body);font-size:9px;font-weight:500;letter-spacing:3px;color:var(--wordmark-sub);text-transform:uppercase}
-.nav ul{display:none;list-style:none;margin:0;padding:0;gap:2.1rem}
-.nav ul a{font:500 .6875rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
-.nav ul a:hover{color:var(--sn-blue)}
-.nav-r{display:flex;align-items:center;gap:1.2rem}
-.nav-r .btn{padding:.8rem 1.15rem;display:none}
-.lang{font:500 .6875rem var(--f-body);letter-spacing:.14em;color:var(--ink-2);text-decoration:none}
-.lang b{color:var(--ink)}
-.gf-mini{display:none;font:500 .625rem var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;border-left:1px solid var(--sand);padding-left:1.2rem}
-.gf-mini:hover{color:var(--sn-blue)}
-@media (min-width:1140px){.nav ul{display:flex}.nav-r .btn{display:inline-flex}.gf-mini{display:block}}
-.menu-btn{width:42px;height:42px;display:grid;place-items:center;background:none;border:1px solid var(--sand);color:var(--ink);cursor:pointer}
-@media (min-width:1140px){.menu-btn{display:none}}
-.mmenu{background:var(--paper);border-top:1px solid var(--sand)}
-.mmenu ul{display:block!important;padding:.4rem 0 1.2rem}
-.mmenu a{display:block;padding:.85rem 0;border-bottom:1px solid var(--sand);font:500 .75rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
-
-/* ── HERO ── */
-.hero{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;overflow:hidden;background:var(--night);color:#fff}
-.slides{position:absolute;inset:0}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease}
-.slide.on{opacity:1}
-.slide img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.72) contrast(1.04);transform:scale(1.06)}
-.slide.on img{animation:drift 14s linear forwards}
-@keyframes drift{from{transform:scale(1.06)}to{transform:scale(1.14)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,21,33,.88) 0%,rgba(10,21,33,.55) 45%,rgba(10,21,33,.12) 100%),linear-gradient(0deg,rgba(10,21,33,.85) 0%,transparent 45%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-block:6rem 2.5rem}
-.hero .eyebrow{color:var(--tide)}
-.hero h1{font-family:var(--f-voice);font-weight:400;font-size:var(--mega);line-height:.98;letter-spacing:-.02em;margin-top:1.6rem;max-width:15ch}
-.hero h1 em{display:block;font-style:italic;color:var(--tide);font-size:.62em;line-height:1.05;margin-top:.35em;max-width:18ch}
-.hero-lede{margin-top:2rem;max-width:46ch;font-size:1.125rem;color:var(--mist)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
-.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--hair)}
-.dots{display:flex;gap:.5rem}
-.dots button{width:38px;height:14px;background:none;border:0;padding:0;cursor:pointer;position:relative}
-.dots button::after{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(255,255,255,.35)}
-.dots button[aria-current="true"]::after{background:#fff;height:2px;top:5px}
-.cap{font:500 .625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--mist-2);text-align:right}
-.cap b{display:block;color:#fff;font:italic 400 1.15rem var(--f-voice);letter-spacing:0;text-transform:none;margin-top:.2rem}
-
-/* ── THE TURN (scroll-driven) ── */
-.turn{position:relative;height:250vh;background:var(--deep);--p:0}
-.turn-stick{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;align-items:center;overflow:hidden}
-.turn .wrap{width:100%;display:grid;gap:2.5rem;align-items:center}
-@media (min-width:960px){.turn .wrap{grid-template-columns:.9fr 1.1fr;gap:5rem}}
-.turn-txt h2{font-family:var(--f-voice);font-size:var(--big);line-height:1.05;color:#fff}
-.turn-txt h2 em{color:var(--tide)}
-.turn-steps{display:grid;margin-top:1.6rem}
-.turn-steps p{grid-area:1/1;max-width:42ch}
-.turn-steps p:nth-child(1){opacity:calc(1 - var(--p) * 2.4)}
-.turn-steps p:nth-child(2){opacity:calc(var(--p) * 2.4 - 1.2)}
-.turn-meter{display:flex;gap:1.2rem;margin-top:1.4rem;font:500 .625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--mist-2)}
-.turn-meter span:last-child{color:#fff;opacity:calc(.35 + var(--p))}
-.stage{position:relative;aspect-ratio:4/3.3;width:100%;max-width:100%}
-@media (max-width:959px){.stage{aspect-ratio:auto;height:40vh}.turn .wrap{gap:1.4rem}.turn-txt h2{font-size:2rem}.turn-steps{font-size:.9rem;line-height:1.55;margin-top:1rem}.turn-meter{display:none}.brand .poster{width:84px}}
-.card{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
-.listing{background:#f2f2f2;color:#444;font-family:Arial,Helvetica,sans-serif;opacity:calc(1 - var(--p) * 1.8);transform:scale(calc(1 - var(--p) * .06))}
-.listing .ph{flex:1;position:relative;overflow:hidden;min-height:0}
-.listing .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.05) contrast(.8)}
-.listing .heart{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#999;font-size:15px}
-.listing .meta{padding:1rem 1.1rem 1.1rem;display:grid;gap:.2rem;background:#fff}
-.listing .meta b{font-size:.95rem;color:#222}
-.listing .meta span{font-size:.8rem;color:#777}
-.listing .fee{position:absolute;left:14px;top:14px;background:#fff;color:#a33;font:600 .7rem Arial,sans-serif;padding:.3rem .55rem;border-radius:3px}
-.brand{opacity:calc(var(--p) * 1.8 - .6);transform:scale(calc(.96 + var(--p) * .04))}
-.brand>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.8)}
-.brand::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,21,33,.9) 0%,rgba(10,21,33,.1) 60%)}
-.brand-body{position:relative;z-index:2;margin-top:auto;padding:clamp(1.2rem,3vw,2rem);display:flex;align-items:flex-end;gap:1.2rem}
-.brand-body .badge{width:clamp(72px,12vw,112px);flex:none;background:#fff;border-radius:50%;padding:6px}
-.brand-body small{font:500 .625rem var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:var(--tide)}
-.brand-body h3{font-family:var(--f-voice);font-size:clamp(1.8rem,1.2rem + 2vw,2.8rem);line-height:1;color:#fff;margin-top:.3rem}
-.brand-body p{font:italic 1.15rem var(--f-voice);color:var(--mist);margin-top:.2rem}
-.brand .poster{position:absolute;z-index:2;top:clamp(.8rem,2vw,1.4rem);right:clamp(.8rem,2vw,1.4rem);width:clamp(90px,16vw,150px);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform:rotate(3deg)}
-@media (prefers-reduced-motion:reduce){
-  .turn{height:auto;--p:1}.turn-stick{position:relative;top:0;height:auto;padding-block:5rem}
-  .turn-steps p:nth-child(1){display:none}
-}
-
-/* ── MANIFEST (paper) ── */
-.paper{background:var(--paper);color:var(--ink-2)}
-.manifest{padding-block:clamp(5rem,11vw,10rem)}
-.manifest .eyebrow{color:var(--sn-blue)}
-.manifest p.m{font-family:var(--f-voice);font-size:var(--huge);line-height:1.12;color:var(--ink);letter-spacing:-.015em;margin-top:2rem;max-width:20ch}
-.manifest p.m em{color:var(--sn-blue)}
-.inl{display:inline-block;width:1.6em;height:.82em;vertical-align:-.04em;overflow:hidden;border-radius:999px;margin:0 .08em}
-.inl img{width:100%;height:100%;object-fit:cover}
-.manifest-foot{display:grid;gap:2rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--sand)}
-@media (min-width:900px){.manifest-foot{grid-template-columns:1fr 1fr;gap:5rem}}
-.manifest-foot p{font-size:1.0625rem;max-width:50ch}
-.manifest-foot .voice{font-size:1.5rem;color:var(--ink);line-height:1.35}
-
-/* ── PHONE (shared component) ── */
-.phone{position:relative;width:var(--pw,290px);aspect-ratio:9/19.3;background:#0b1118;border-radius:calc(var(--pw,290px)*.15);padding:calc(var(--pw,290px)*.035);box-shadow:0 0 0 1.5px #2a3542 inset,0 50px 90px -30px rgba(0,0,0,.75),0 20px 40px -20px rgba(0,0,0,.5)}
-.phone::before{content:"";position:absolute;right:-2px;top:22%;width:3px;height:12%;background:#2a3542;border-radius:2px}
-.ph-screen{container-type:inline-size;position:relative;width:100%;height:100%;border-radius:calc(var(--pw,290px)*.12);overflow:hidden;background:#111;font-family:system-ui,-apple-system,'Segoe UI',Inter,sans-serif;color:#fff}
-.island{position:absolute;z-index:20;top:2.2%;left:50%;transform:translateX(-50%);width:32%;height:3.6%;background:#000;border-radius:99px}
-.scr{position:absolute;inset:0;opacity:0;transform:translateY(4%) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.scr.on{opacity:1;transform:none;pointer-events:auto}
-.wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.85)}
-.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:16% 5% 0}
-.lock .date{font-size:calc(.72 * 5.93cqw);font-weight:500;opacity:.9}
-.lock .time{font-size:calc(4.1 * 5.93cqw);font-weight:300;letter-spacing:-.02em;line-height:1;margin-top:calc(.15 * 5.93cqw)}
-.notifs{width:100%;margin-top:auto;margin-bottom:22%;display:grid;gap:calc(.45 * 5.93cqw)}
-.notif{display:grid;grid-template-columns:11cqw 1fr;gap:calc(.55 * 5.93cqw);align-items:start;background:rgba(245,240,231,.22);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:6cqw;padding:calc(.6 * 5.93cqw) calc(.65 * 5.93cqw);font-size:calc(.66 * 5.93cqw);line-height:1.35}
-.notif img,.notif .ic{width:11cqw;height:11cqw;border-radius:3cqw;background:#fff;object-fit:contain;padding:2px}
-.notif b{display:flex;justify-content:space-between;font-size:calc(.68 * 5.93cqw);font-weight:600}
-.notif b span{font-weight:400;opacity:.7}
-.hero-phone .notif{animation:pop .7s cubic-bezier(.2,.8,.2,1.2) both}
-.hero-phone .notif:nth-child(1){animation-delay:.5s}.hero-phone .notif:nth-child(2){animation-delay:1.3s}
-@keyframes pop{from{transform:translateY(14px) scale(.92);opacity:0}to{transform:none;opacity:1}}
-.home-bar{position:absolute;bottom:1.6%;left:50%;transform:translateX(-50%);width:36%;height:4px;border-radius:4px;background:rgba(255,255,255,.85);z-index:20}
-/* app-like screens */
-.app{position:absolute;inset:0;background:#f5f0e7;color:#0f1c2a;display:flex;flex-direction:column;font-size:calc(.68 * 5.93cqw);line-height:1.4}
-.app-hero{position:relative;height:46%;flex:none}
-.app-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.app-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,21,33,.85),transparent 60%)}
-.app-hero .t{position:absolute;z-index:2;left:7%;right:7%;bottom:8%;color:#fff}
-.app-hero .t small{font-size:calc(.5 * 5.93cqw);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
-.app-hero .t strong{display:block;font:400 calc(1.35 * 5.93cqw)/1.05 var(--f-voice);margin-top:calc(.2 * 5.93cqw)}
-.app-hero .t em{font:italic calc(.85 * 5.93cqw) var(--f-voice);opacity:.85}
-.app-hero .bd{position:absolute;z-index:2;top:15%;left:7%;width:16cqw;height:16cqw;border-radius:50%;background:#fff;padding:2px}
-.app-body{padding:5% 7%;display:grid;gap:calc(.5 * 5.93cqw);align-content:start;flex:1}
-.chips{display:flex;flex-wrap:wrap;gap:calc(.3 * 5.93cqw)}
-.chips span{border:1px solid #d9cfbe;padding:calc(.2 * 5.93cqw) calc(.45 * 5.93cqw);font-size:calc(.56 * 5.93cqw);border-radius:99px}
-.app-btn{display:block;text-align:center;background:#1c4060;color:#fff;padding:calc(.65 * 5.93cqw);font-size:calc(.58 * 5.93cqw);letter-spacing:.16em;text-transform:uppercase;font-weight:600;border-radius:10px}
-.app-btn.line{background:none;color:#1c4060;border:1px solid #1c4060}
-.app-row{display:flex;justify-content:space-between;padding:calc(.45 * 5.93cqw) 0;border-bottom:1px solid #e2d8c7}
-.app-row span:first-child{color:#5b6672}
-.app-head{background:#106e8a;color:#fff;padding:16% 7% 5%;display:flex;gap:calc(.55 * 5.93cqw);align-items:center;flex:none}
-.app-head img{width:13cqw;height:13cqw;border-radius:50%;background:#fff;padding:2px}
-.app-head b{display:block;font:600 calc(.78 * 5.93cqw) var(--f-brand)}
-.app-head small{opacity:.8;font-size:calc(.56 * 5.93cqw)}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:calc(.35 * 5.93cqw)}
-.tiles div{background:#fff;border-radius:10px;padding:calc(.5 * 5.93cqw) calc(.55 * 5.93cqw);font-size:calc(.58 * 5.93cqw);color:#5b6672}
-.tiles div b{display:block;font-size:calc(.68 * 5.93cqw);color:#0f1c2a}
-.bub{max-width:86%;padding:calc(.45 * 5.93cqw) calc(.6 * 5.93cqw);border-radius:12px;font-size:calc(.62 * 5.93cqw)}
-.bub.g{justify-self:end;background:#1c4060;color:#fff;border-bottom-right-radius:4px}
-.bub.b{background:#fff;border-bottom-left-radius:4px}
-.typing{display:inline-flex;gap:3px;background:#fff;padding:calc(.5 * 5.93cqw) calc(.6 * 5.93cqw);border-radius:12px;width:max-content}
-.typing i{width:5px;height:5px;border-radius:50%;background:#9aa4ae;animation:blink 1.2s infinite}
-.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
-@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
-/* wallet pass */
-.wallet{position:absolute;inset:0;background:#0b0f14;padding:15% 5% 0;display:flex;flex-direction:column;gap:calc(.5 * 5.93cqw)}
-.wallet .wl{font-size:calc(.6 * 5.93cqw);opacity:.6;padding:0 calc(.3 * 5.93cqw)}
-.pass{background:linear-gradient(160deg,#127a95,#0d5569);border-radius:16px;padding:calc(.9 * 5.93cqw) calc(.85 * 5.93cqw);color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
-.pass-top{display:flex;align-items:center;gap:calc(.5 * 5.93cqw)}
-.pass-top img{width:12cqw;height:12cqw;border-radius:50%;background:#fff;padding:2px}
-.pass-top b{font:600 calc(.72 * 5.93cqw) var(--f-brand)}
-.pass-top span{margin-left:auto;font-size:calc(.52 * 5.93cqw);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(.6 * 5.93cqw) calc(.8 * 5.93cqw);margin-top:calc(1 * 5.93cqw)}
-.pass-grid small{display:block;font-size:calc(.48 * 5.93cqw);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
-.pass-grid strong{font-size:calc(.82 * 5.93cqw);font-weight:600}
-.pass-grid strong.big{font-size:calc(1.15 * 5.93cqw);letter-spacing:.2em}
-.qr{margin:calc(1 * 5.93cqw) auto calc(.2 * 5.93cqw);width:44%;aspect-ratio:1;background:#fff;border-radius:8px;padding:6%;display:grid;grid-template-columns:repeat(21,1fr)}
-.qr i{background:#0b0f14}.qr i.o{background:transparent}
-.pass-foot{text-align:center;font-size:calc(.5 * 5.93cqw);opacity:.75;margin-top:calc(.3 * 5.93cqw)}
-.pass.back{background:#e9e2d6;color:#0f1c2a;height:16px;padding:0;border-radius:16px 16px 0 0;margin-bottom:-.5rem;opacity:.6}
-/* now playing */
-.np{position:absolute;inset:0;overflow:hidden}
-.np-bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(30px) brightness(.55) saturate(1.3)}
-.np-in{position:relative;padding:18% 9% 0;display:flex;flex-direction:column;height:100%}
-.np-in small{font-size:calc(.52 * 5.93cqw);letter-spacing:.18em;text-transform:uppercase;opacity:.7;text-align:center}
-.np-art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-top:calc(.8 * 5.93cqw);box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}
-.np-t{margin-top:calc(1 * 5.93cqw)}
-.np-t b{display:block;font-size:calc(.95 * 5.93cqw)}
-.np-t span{font-size:calc(.7 * 5.93cqw);opacity:.7}
-.np-bar{height:3px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:calc(.9 * 5.93cqw);overflow:hidden}
-.np-bar i{display:block;height:100%;width:38%;background:#fff;animation:prog 30s linear infinite}
-@keyframes prog{from{width:12%}to{width:96%}}
-.np-time{display:flex;justify-content:space-between;font-size:calc(.5 * 5.93cqw);opacity:.6;margin-top:calc(.3 * 5.93cqw)}
-.np-ctl{display:flex;justify-content:space-around;align-items:center;margin-top:calc(.8 * 5.93cqw)}
-.np-ctl svg{width:8cqw;height:8cqw;fill:#fff}
-.np-ctl svg.play{width:12cqw;height:12cqw}
-/* review */
-.stars{display:flex;gap:calc(.25 * 5.93cqw);font-size:calc(1.3 * 5.93cqw);color:#d8b071}
-.stars i{font-style:normal;animation:star .4s both}
-.scr.on .stars i:nth-child(1){animation-delay:.3s}.scr.on .stars i:nth-child(2){animation-delay:.45s}.scr.on .stars i:nth-child(3){animation-delay:.6s}.scr.on .stars i:nth-child(4){animation-delay:.75s}.scr.on .stars i:nth-child(5){animation-delay:.9s}
-@keyframes star{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
-.quote-box{background:#fff;border-radius:10px;padding:calc(.6 * 5.93cqw);font:italic calc(.85 * 5.93cqw)/1.35 var(--f-voice);color:#0f1c2a}
-.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 10% 85%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 45%,#fff 50%,transparent 51%);background-size:100% 50%;animation:snow 8s linear infinite;opacity:.7}
-@keyframes snow{from{background-position:0 0}to{background-position:0 100%}}
-
-/* ── HERO with phone ── */
-.hero-grid{display:grid;gap:3rem;align-items:end}
-@media (min-width:1000px){.hero-grid{grid-template-columns:1.25fr .75fr;gap:4rem}}
-.hero-phone{display:flex;justify-content:center;perspective:1400px}
-.hero-phone .phone{--pw:clamp(230px,22vw,290px);transform:rotateY(-14deg) rotateX(4deg) rotateZ(2deg);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.hero-phone:hover .phone{transform:rotateY(-4deg) rotateX(2deg)}
-@media (max-width:999px){.hero-phone{display:none}}
-
-/* ── REISE (guided scroll, pinned phone) ── */
-.reise{position:relative;height:calc(7 * 85vh + 100vh);background:var(--night)}
-.reise-stick{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden}
-.reise-bg{position:absolute;inset:0}
-.reise-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);filter:saturate(.6) brightness(.42);transition:opacity 1.2s ease,transform 6s ease}
-.reise-bg img.on{opacity:1;transform:scale(1)}
-.reise-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,transparent 0%,rgba(10,21,33,.55) 70%),linear-gradient(90deg,rgba(10,21,33,.85),rgba(10,21,33,.2) 60%)}
-.reise .wrap{position:relative;z-index:2;height:100%;display:grid;align-items:center;gap:2rem}
-@media (min-width:960px){.reise .wrap{grid-template-columns:1fr auto 150px;gap:4rem}}
-.reise-head .eyebrow{color:var(--tide)}
-.reise-head h2{font-family:var(--f-voice);font-size:clamp(1.6rem,1rem + 1.6vw,2.4rem);line-height:1.1;color:#fff;margin-top:1rem;max-width:18ch}
-.steps-txt{display:grid;margin-top:2.4rem}
-.st{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.st.on{opacity:1;transform:none;pointer-events:auto}
-.st .when{font:500 .625rem var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--tide)}
-.st h3{font-family:var(--f-voice);font-size:clamp(2.2rem,1.4rem + 2.6vw,3.8rem);line-height:1;color:#fff;margin-top:.8rem;max-width:14ch}
-.st p{margin-top:1.1rem;max-width:40ch}
-.st .tag{display:inline-block;margin-top:1.3rem;font:600 .5625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.35);padding:.35rem .6rem}
-.reise-count{display:flex;align-items:center;gap:1rem;margin-top:2.4rem;font:400 1.1rem var(--f-voice);color:#fff;font-variant-numeric:tabular-nums}
-.reise-count .bar{flex:0 0 140px;height:1px;background:var(--hair);position:relative}
-.reise-count .bar i{position:absolute;left:0;top:0;bottom:0;background:#fff;width:calc(var(--rp,0) * 100%)}
-.reise-phone{perspective:1600px;display:flex;justify-content:center}
-.reise-phone .phone{--pw:clamp(220px,20vw,300px);transform:rotateY(calc(var(--tilt,0) * 1deg)) rotateX(3deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.reise-nav{list-style:none;margin:0;padding:0;display:none;gap:.2rem}
-@media (min-width:960px){.reise-nav{display:grid}}
-.reise-nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.7rem;padding:.4rem 0;font:500 .5625rem var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--mist-2);transition:color .3s}
-.reise-nav button::before{content:"";width:14px;height:1px;background:currentColor;transition:width .3s}
-.reise-nav button[aria-current="true"]{color:#fff}
-.reise-nav button[aria-current="true"]::before{width:30px}
-.reise-nav button:focus-visible{outline:2px solid var(--tide);outline-offset:3px}
-@media (max-width:959px){
-  .reise .wrap{grid-template-rows:auto 1fr;align-content:start;padding-top:1.2rem;gap:1rem}
-  .reise-head h2{display:none}
-  .steps-txt{margin-top:.6rem}
-  .st h3{font-size:1.75rem}.st p{font-size:.85rem;line-height:1.5;margin-top:.5rem}.st .tag{display:none}
-  .reise-count{display:none}
-  .reise-phone{align-self:start}
-  .reise-phone .phone{--pw:min(68vw,calc((100vh - 300px) * .466));transform:none}
-  .st p{display:none}
-}
-
-/* ── BENTO: die Marke dahinter ── */
-.bento-sec{background:var(--paper);padding-block:clamp(5rem,10vw,9rem)}
-.bento-sec .eyebrow{color:var(--sn-blue)}
-.bento-sec h2{font-family:var(--f-voice);font-size:var(--huge);line-height:1;color:var(--ink);margin-top:1.6rem;max-width:14ch}
-.bento-sec h2 em{color:var(--sn-blue)}
-.bento{display:grid;gap:12px;margin-top:3.5rem;grid-template-columns:1fr}
-@media (min-width:760px){.bento{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1080px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:250px}
-  .b-poster{grid-column:1/3;grid-row:1/3}.b-sound{grid-column:3/5}.b-domain{grid-column:3/4}.b-badge{grid-column:4/5}.b-scent{grid-column:1/2}.b-merch{grid-column:2/3}.b-grid{grid-column:3/5}}
-.tile{position:relative;overflow:hidden;border-radius:22px;padding:1.5rem;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--deep)}
-.tile h4{font:400 1.6rem/1.05 var(--f-voice)}
-.tile p{font-size:.85rem;margin-top:.4rem;color:var(--mist)}
-.tile small{position:absolute;top:1.2rem;left:1.4rem;font:500 .5625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--tide);z-index:3}
-.tile>*{position:relative;z-index:2}
-.tile .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(.75) brightness(.55);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tile:hover .fill{transform:scale(1.05)}
-.b-poster{background:#12283f;min-height:440px;cursor:pointer;justify-content:space-between}
-.b-poster button{all:unset;position:absolute;inset:0;z-index:4;cursor:pointer;border-radius:22px}
-.b-poster button:focus-visible{outline:2px solid var(--tide);outline-offset:-4px}
-.deck{position:relative;flex:1;margin:2.5rem 0 1rem}
-.deck img{position:absolute;left:50%;top:50%;width:min(62%,330px);aspect-ratio:1;object-fit:cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.2,.8,.2,1),z-index 0s .3s}
-.deck img[data-pos="0"]{transform:translate(-50%,-50%) rotate(-2deg);z-index:3}
-.deck img[data-pos="1"]{transform:translate(-18%,-56%) rotate(7deg) scale(.9);z-index:2}
-.deck img[data-pos="2"]{transform:translate(-82%,-54%) rotate(-9deg) scale(.86);z-index:1}
-.hint{font:500 .5625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--mist-2);display:flex;align-items:center;gap:.5rem}
-.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tide);animation:blink 1.6s infinite}
-.b-sound{background:linear-gradient(120deg,#0f2a3f,#1c4060)}
-.b-sound .eq{position:absolute;left:1.5rem;right:1.5rem;top:3.2rem;bottom:5.6rem;display:flex;align-items:flex-end;gap:3px;z-index:1}
-.b-sound .eq i{flex:1;background:rgba(255,255,255,.55);border-radius:2px;transform-origin:bottom;animation:eq 1.6s ease-in-out infinite alternate}
-@keyframes eq{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}
-.b-sound a{color:#fff;font-size:.8rem}
-@media (max-width:1079px){.b-sound .eq{position:relative;inset:auto;height:90px;margin:2rem 0 1.2rem}.b-sound{justify-content:flex-start}}
-.b-domain{background:#f0e9dd;color:var(--ink)}
-.b-domain small{color:var(--sn-blue)}
-.url{font:500 clamp(.8rem,.7rem + .25vw,.95rem) ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#fff;border-radius:99px;padding:.6rem .9rem;display:flex;align-items:center;gap:.5rem;white-space:nowrap;overflow:hidden}
-.url::before{content:"";width:10px;height:12px;flex:none;border:1.5px solid #5b6672;border-radius:2px;border-top-width:5px}
-.url span{border-right:2px solid var(--sn-blue);animation:caret 1s step-end infinite;overflow:hidden}
-@keyframes caret{50%{border-color:transparent}}
-.b-domain p{color:var(--ink-2)}
-.b-badge{background:#fff;color:var(--ink);align-items:center;justify-content:center;text-align:center}
-.b-badge img{width:62%;max-width:150px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.b-badge:hover img{transform:rotate(-12deg) scale(1.05)}
-.b-badge small{color:var(--sn-blue)}
-.b-badge p{color:var(--ink-2)}
-.b-scent .haze{position:absolute;inset:0;z-index:1;pointer-events:none}
-.b-scent .haze span{position:absolute;bottom:-20%;width:60%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(12px);animation:rise 8s ease-in-out infinite}
-.b-scent .haze span:nth-child(2){left:40%;animation-delay:4s}
-@keyframes rise{0%{transform:translateY(20%) scale(.8);opacity:0}40%{opacity:1}100%{transform:translateY(-60%) scale(1.2);opacity:0}}
-.soon{display:inline-block;font:600 .5rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;background:var(--tide);color:var(--night);padding:.2rem .45rem;border-radius:99px;vertical-align:middle;margin-left:.4rem}
-.b-merch{background:#d8cbb6;color:var(--ink)}
-.b-merch small{color:var(--sn-blue)}
-.b-merch h4{font-size:1.9rem}
-.b-merch p{color:var(--ink-2)}
-.tag-cloud{position:absolute;inset:3rem 1.2rem auto;display:flex;flex-wrap:wrap;gap:.4rem;z-index:1}
-.tag-cloud span{background:#f5f0e7;border-radius:99px;padding:.35rem .7rem;font-size:.75rem;color:var(--ink)}
-.b-grid{background:var(--night)}
-.b-grid .mini{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;z-index:0;opacity:.55}
-.b-grid .mini img{width:100%;height:100%;object-fit:cover;border-radius:12px;filter:saturate(.7)}
-.b-grid::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,21,33,.92),rgba(10,21,33,.2))}
-
-/* namer notification */
-.pv-notif{max-width:520px;margin:1rem auto 0;display:grid;grid-template-columns:38px 1fr;gap:.7rem;align-items:center;background:rgba(245,240,231,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--hair);border-radius:18px;padding:.75rem .9rem;font:400 .8rem/1.4 system-ui,-apple-system,Inter,sans-serif;color:#fff}
-.pv-notif svg{width:38px;height:38px;border-radius:9px;background:#fbf8f2}
-.pv-notif b{display:flex;justify-content:space-between;font-weight:600}
-.pv-notif b span{font-weight:400;opacity:.6}
-
-/* ── HOUSES ── */
-.houses{background:var(--paper);color:var(--ink-2);padding-block:clamp(5rem,10vw,9rem)}
-.houses .eyebrow{color:var(--sn-blue)}
-.houses h2{font-family:var(--f-voice);font-size:var(--huge);line-height:1;color:var(--ink);margin-top:1.6rem}
-.houses h2 em{color:var(--sn-blue)}
-.house{display:grid;gap:2.5rem;margin-top:clamp(3rem,6vw,5rem);padding-top:2.5rem;border-top:1px solid var(--ink)}
-@media (min-width:960px){.house{grid-template-columns:320px 1fr;gap:4rem}}
-.house-id{display:grid;gap:1.1rem;align-content:start}
-.house-id .mark{display:flex;align-items:center;gap:1rem}
-.house-id .mark img{width:84px;height:84px;object-fit:contain}
-.house-id .mark img.sq{object-fit:cover}
-.house-id small{font:500 .625rem/1.6 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
-.house-id h3{font-family:var(--f-voice);font-size:2.4rem;line-height:1;color:var(--ink)}
-.house-id .claim{font:italic 1.35rem var(--f-voice);color:var(--sn-blue)}
-.house-id p{font-size:.95rem}
-.house-id ul{list-style:none;padding:0;margin:.4rem 0 0;border-top:1px solid var(--sand)}
-.house-id li{padding:.55rem 0;border-bottom:1px solid var(--sand);font-size:.875rem;color:var(--ink)}
-.strip{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:440px}
-.strip figure{margin:0;overflow:hidden;position:relative;min-height:0;min-width:0}
-.strip figure:first-child{grid-row:1/3}
-.strip img{width:100%;height:100%;object-fit:cover}
-.strip figure.poster-f{background:var(--ink);display:grid;place-items:center;padding:12px}
-.strip figure.poster-f img{width:auto;height:100%;object-fit:contain}
-.strip.four figure.poster-f{grid-row:1/3}
-@media (max-width:640px){.strip,.strip.four{grid-template-columns:1fr 1fr;grid-template-rows:none;min-height:0}.strip figure,.strip.four figure.poster-f{aspect-ratio:1;grid-row:auto}.strip figure:first-child{grid-column:1/3;grid-row:auto;aspect-ratio:4/3}}
-.house-more{margin-top:3rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;font-size:.95rem;color:var(--ink)}
-.house-more img{width:64px;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
-.house-more a{font:600 .6875rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--sn-blue);text-decoration:none;border-bottom:1px solid var(--sn-blue);padding-bottom:.2rem}
-
-/* ── NAME YOUR HOUSE ── */
-.namer{background:var(--deep);padding-block:clamp(5rem,10vw,9rem)}
-.namer .eyebrow{color:var(--tide)}
-.namer-grid{display:grid;gap:3rem;align-items:center}
-@media (min-width:960px){.namer-grid{grid-template-columns:1fr 1fr;gap:5rem}}
-.namer h2{font-family:var(--f-voice);font-size:var(--huge);line-height:1;color:#fff;margin-top:1.6rem}
-.namer h2 em{color:var(--tide)}
-.namer .sub{margin-top:1.4rem;max-width:42ch}
-.nf{margin-top:2.4rem;display:grid;gap:1.4rem}
-.nf label,.nf legend{font:500 .625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--mist-2)}
-.nf input[type=text]{display:block;width:100%;margin-top:.6rem;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#fff;font:400 clamp(1.8rem,1.3rem + 1.6vw,2.6rem) var(--f-voice);padding:.3rem 0 .5rem;border-radius:0;letter-spacing:0;text-transform:none}
-.nf input#n-place{font-size:1.5rem}
-.nf input[type=text]:focus{outline:none;border-bottom-color:var(--tide)}
-.nf fieldset{border:0;margin:0;padding:0}
-.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
-.opts input{position:absolute;opacity:0;width:1px;height:1px}
-.opts label{cursor:pointer;border:1px solid rgba(255,255,255,.3);padding:.6rem .95rem;color:#fff;letter-spacing:.16em;font-size:.6875rem}
-.opts input:checked+label{background:#fff;color:var(--ink);border-color:#fff}
-.opts input:focus-visible+label{outline:2px solid var(--tide);outline-offset:2px}
-.preview{position:relative;aspect-ratio:4/5;max-width:520px;width:100%;margin:0 auto;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.7)}
-.preview::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,21,33,.88),rgba(10,21,33,.05) 55%)}
-.pv-badge{position:absolute;z-index:2;top:8%;left:50%;transform:translateX(-50%);width:52%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45))}
-.pv-txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:1.6rem 1.8rem 1.8rem;color:#fff}
-.pv-txt small{font:500 .5625rem var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--tide)}
-.pv-txt b{display:block;font:400 clamp(1.9rem,1.4rem + 1.4vw,2.6rem)/1.02 var(--f-voice);margin-top:.35rem;overflow-wrap:anywhere}
-.pv-txt span{display:block;font:italic 1.2rem var(--f-voice);color:var(--mist);margin-top:.25rem}
-.pv-note{text-align:center;margin-top:1rem;font-size:.75rem;color:var(--mist-2)}
-
-/* ── NUMBERS ── */
-.nums{background:var(--night);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-.nums .wrap{display:grid;grid-template-columns:repeat(2,1fr)}
-@media (min-width:960px){.nums .wrap{grid-template-columns:repeat(4,1fr)}}
-.num{padding:2.6rem 1.4rem 2.4rem 0}
-.num+.num{padding-left:1.4rem;border-left:1px solid var(--hair)}
-@media (max-width:959px){.num:nth-child(3){border-left:0;padding-left:0}.num:nth-child(-n+2){border-bottom:1px solid var(--hair)}}
-.num b{display:block;font:400 clamp(2.6rem,1.8rem + 2.4vw,4.2rem)/1 var(--f-voice);color:#fff;font-variant-numeric:tabular-nums}
-.num span{display:block;margin-top:.8rem;font:500 .625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--mist-2)}
-
-/* ── PACKAGES ── */
-.pk{background:var(--night);padding-block:clamp(5rem,9vw,8rem)}
-.pk .eyebrow{color:var(--tide)}
-.pk-head{display:grid;gap:1.5rem}
-@media (min-width:960px){.pk-head{grid-template-columns:1.1fr .9fr;align-items:end;gap:5rem}}
-.pk h2{font-family:var(--f-voice);font-size:var(--big);line-height:1.05;color:#fff;margin-top:1.4rem}
-.pk h2 em{color:var(--tide)}
-.tiers{margin-top:3rem;border-top:1px solid rgba(255,255,255,.5)}
-.tier{display:grid;grid-template-columns:1fr auto;gap:.8rem 2rem;padding:1.8rem 0;border-bottom:1px solid var(--hair);align-items:baseline}
-@media (min-width:960px){.tier{grid-template-columns:200px 1fr 220px 170px;gap:3rem}}
-.tier h3{font:700 1.05rem var(--f-brand);letter-spacing:.1em;color:#fff}
-.tier h3 small{display:block;font:500 .5625rem var(--f-body);letter-spacing:.22em;color:var(--tide);margin-top:.35rem;text-transform:uppercase}
-.tier p{font-size:.95rem;grid-column:1/-1}
-@media (min-width:960px){.tier p{grid-column:auto}}
-.tier .pr{font-variant-numeric:tabular-nums}
-.tier .pr b{font:400 2.2rem/1 var(--f-voice);color:#fff}
-.tier .pr s{display:block;font-size:.8rem;color:var(--mist-2)}
-.tier .pr small{font-size:.8rem;color:var(--mist-2)}
-.tier a{font:600 .625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.8rem 1rem;text-align:center;grid-column:1/-1}
-@media (min-width:960px){.tier a{grid-column:auto}}
-.tier a:hover{background:#fff;color:var(--ink)}
-.tier.fav a{background:#fff;color:var(--ink);border-color:#fff}
-.tier.fav h3::after{content:"Beliebteste Wahl";display:block;margin-top:.6rem;font:500 .5625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--night);background:var(--tide);padding:.25rem .5rem;width:max-content}
-.addons{margin-top:2.6rem;display:grid;gap:1rem}
-@media (min-width:960px){.addons{grid-template-columns:200px 1fr;gap:3rem}}
-.addons h4{font:500 .625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--mist-2);padding-top:.6rem}
-.addons ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
-.addons li{border:1px solid var(--hair);padding:.55rem .9rem;font-size:.85rem;color:#fff}
-.addons li em{font:500 .5625rem var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--tide);margin-left:.5rem;font-style:normal}
-.fine{margin-top:2rem;font-size:.75rem;color:var(--mist-2);max-width:90ch}
-
-/* ── GRENFORD ── */
-.gf{position:relative;overflow:hidden;background:#171f2e;color:rgba(255,255,255,.78);padding-block:clamp(5rem,10vw,9rem)}
-.gf-bg{position:absolute;inset:-4%;background:url(assets/img/achterwasser.webp) center/cover;filter:grayscale(1) brightness(.5)}
-.gf::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(34,46,65,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.gf .wrap{position:relative;z-index:2;display:grid;gap:3rem}
-@media (min-width:960px){.gf .wrap{grid-template-columns:1fr 1fr;gap:6rem;align-items:start}}
-.gf-logo{width:64px;height:64px;filter:brightness(0) invert(1);opacity:.9}
-.gf .eyebrow{color:rgba(255,255,255,.7);margin-top:2rem}
-.gf h2{font-family:var(--f-voice);font-size:var(--big);line-height:1.05;color:#fff;margin-top:1.3rem}
-.gf h2 em{font-style:italic}
-.gf p{margin-top:1.4rem;max-width:50ch}
-.gf .btn{margin-top:2.2rem}
-.areas{border-top:1px solid rgba(255,255,255,.3)}
-.area{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff;transition:padding .25s}
-.area:hover{padding-left:.7rem}
-.area b{display:block;font:400 1.75rem/1.1 var(--f-voice)}
-.area small{display:block;font-size:.8125rem;color:rgba(255,255,255,.62);margin-top:.3rem}
-.area svg{width:18px;height:18px;opacity:.7}
-
-/* ── CONTACT ── */
-.contact{padding-block:clamp(5rem,10vw,9rem)}
-.contact .eyebrow{color:var(--sn-blue)}
-.c-grid{display:grid;gap:3rem}
-@media (min-width:960px){.c-grid{grid-template-columns:.9fr 1.1fr;gap:5rem}}
-.contact h2{font-family:var(--f-voice);font-size:var(--huge);line-height:1;color:var(--ink);margin-top:1.6rem}
-.contact h2 em{color:var(--sn-blue)}
-.contact .voice.s{display:block;font-size:1.4rem;color:var(--sn-blue);margin-top:1.4rem}
-.direct{margin-top:2.4rem;border-top:1px solid var(--sand)}
-.direct>*{display:grid;grid-template-columns:100px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--sand);text-decoration:none;color:var(--ink);font-size:.95rem}
-.direct small{font:500 .5625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);padding-top:.35rem}
-.direct a:hover span{color:var(--sn-blue)}
-form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.6rem);display:grid;gap:1.2rem;color-scheme:light}
-.f2{display:grid;gap:1.2rem}
-@media (min-width:640px){.f2{grid-template-columns:1fr 1fr}}
-.cf label{display:grid;gap:.45rem;font:500 .5625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
-.cf input,.cf textarea{font:400 .95rem var(--f-body);color:var(--ink);background:var(--paper);border:1px solid var(--sand);border-radius:0;padding:.85rem .9rem;width:100%;letter-spacing:0;text-transform:none}
-.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--sn-blue);background:#fff}
-.cf textarea{min-height:120px;resize:vertical}
-.cf .btn{justify-content:center}
-.form-note{font-size:.75rem;color:var(--ink-2)}
-.form-ok{background:var(--paper);border-left:2px solid var(--sn-blue);padding:.9rem 1rem;font-size:.875rem;color:var(--ink)}
-
-/* ── FOOTER ── */
-.foot{background:var(--paper);color:var(--ink-2);border-top:1px solid var(--sand);padding-block:3.5rem 2.2rem;font-size:.875rem}
-.foot-grid{display:grid;gap:2.4rem}
-@media (min-width:960px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
-.foot h5{margin:0 0 1rem;font:500 .5625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-.foot a{text-decoration:none;color:var(--ink)}
-.foot a:hover{color:var(--sn-blue)}
-.foot .tag{margin-top:1.1rem;font:italic 1.2rem var(--f-voice);color:var(--ink);max-width:26ch}
-.foot-gf{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem}
-.foot-gf img{width:34px;height:34px;filter:brightness(0);opacity:.7}
-.foot-gf span{font:500 .5625rem/1.6 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
-.foot-bottom{margin-top:2.6rem;padding-top:1.3rem;border-top:1px solid var(--sand);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.75rem}
-
-.rail{position:fixed;right:env(safe-area-inset-right,0px);top:50%;transform:translateY(-50%);z-index:70;display:none;flex-direction:column}
-@media (min-width:960px){.rail{display:flex}}
-.rail a{width:46px;height:46px;display:grid;place-items:center;color:#fff}
-.rail a:first-child{background:var(--sn-blue)}
-.rail a:last-child{background:#25d366}
-.rail svg{width:19px;height:19px}
-
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="STAYNAMIC Startseite">
-      <picture><source srcset="assets/brand/StaynamicLogo_128.webp" type="image/webp"><img src="assets/brand/StaynamicLogo_64.png" width="32" height="32" alt="STAYNAMIC Logo"></picture>
-      <span class="logo-words"><b>STAYNAMIC</b><small>by Grenford</small></span>
-    </a>
-    <ul>
-      <li><a href="#idee">Die Idee</a></li>
-      <li><a href="#reise">Gästereise</a></li>
-      <li><a href="#marke">Die Marke</a></li>
-      <li><a href="#haeuser">Häuser</a></li>
-      <li><a href="#pakete">Pakete</a></li>
-    </ul>
+    <a class="logo-chip" href="index.html" aria-label="STAYNAMIC Startseite"><picture><source srcset="assets/brand/StaynamicLogo_128.webp" type="image/webp"><img src="assets/brand/StaynamicLogo_64.png" width="32" height="32" alt="STAYNAMIC Logo"></picture><span class="logo-words"><b>STAYNAMIC</b><small>by Grenford</small></span></a>
+    <ul class="nav-mid"><li><a href="haeuser.html">Häuser</a></li><li><a href="vermieter.html">Für Vermieter</a></li><li><a href="preise.html">Preise</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
     <div class="nav-r">
-      <a class="btn btn--blue" href="#kontakt">Marke anfragen</a>
-      <a class="gf-mini" href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford ↗</a>
-      <a class="lang" href="https://www.staynamic.com/en" target="_blank" rel="noopener"><b>DE</b> · EN</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menü öffnen"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
+      <a class="pill pill--coral" href="preise.html">Haus anmelden <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span></button>
     </div>
   </div>
-  <nav class="mmenu" id="mmenu" hidden><div class="wrap"><ul>
-    <li><a href="#idee">Die Idee</a></li><li><a href="#reise">Gästereise</a></li><li><a href="#marke">Die Marke</a></li><li><a href="#haeuser">Häuser</a></li><li><a href="#name">Ihr Name</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#kontakt">Marke anfragen</a></li><li><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford ↗</a></li>
-  </ul></div></nav>
 </header>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menü">
+  <button class="close" id="menuClose" aria-label="Menü schließen">×</button>
+  <a class="big" href="index.html">Start</a><a class="big" href="haeuser.html">Häuser</a><a class="big" href="vermieter.html">Für Vermieter</a><a class="big" href="preise.html">Preise</a><a class="big" href="ueber-uns.html">Über uns</a><a class="big" href="kontakt.html">Kontakt</a>
+  <div class="menu-foot cap-s"><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford ↗</a><a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/491724259087" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+</div>
 
 <main>
-<!-- ═══ HERO ═══ -->
-<section class="hero" aria-label="Einleitung">
-  <div class="slides" id="slides">
-    <div class="slide on" data-cap="Beach House Usedom" data-place="Zirchow · Usedom"><img src="assets/img/usedom-haus.webp" alt="Reetgedecktes Ferienhaus Beach House Usedom mit Terrasse"></div>
-    <div class="slide" data-cap="Das Achterwasser" data-place="Usedom"><img src="assets/img/achterwasser.webp" alt="Blick über das Achterwasser auf Usedom" loading="lazy"></div>
-    <div class="slide" data-cap="Fischerdorf Zirchow" data-place="Usedom"><img src="assets/img/usedom-tau.webp" alt="Ferienhaus hinter Tau und Holzpfosten" loading="lazy"></div>
-    <div class="slide" data-cap="Unter Kiefern" data-place="Zirchow · Usedom"><img src="assets/img/usedom-kiefern.webp" alt="Weißes Reethaus unter Kiefern" loading="lazy"></div>
+<!-- INTRO: floating photos around a centred line, giant wordmark -->
+<section class="intro" aria-label="Einleitung">
+  <div class="floaters" aria-hidden="true">
+    <div class="fl" data-d="1.2" style="left:17%;top:13%;width:clamp(90px,8vw,130px);aspect-ratio:4/3"><img src="assets/img/achterwasser.webp" alt=""></div>
+    <div class="fl" data-d=".7" style="left:5%;top:30%;width:clamp(80px,7vw,120px);aspect-ratio:3/4"><img src="assets/img/usedom-anker.webp" alt=""></div>
+    <div class="fl" data-d="1.5" style="left:9%;top:47%;width:clamp(90px,8vw,135px);aspect-ratio:4/3"><img src="assets/img/usedom-kiefern.webp" alt=""></div>
+    <div class="fl" data-d=".9" style="right:20%;top:9%;width:clamp(110px,10vw,170px);aspect-ratio:3/2"><img src="assets/img/usedom-kamin.webp" alt=""></div>
+    <div class="fl" data-d="1.3" style="right:6%;top:32%;width:clamp(80px,7vw,120px);aspect-ratio:4/3"><img src="assets/img/kuhhaut-balkon.webp" alt=""></div>
+    <div class="fl" data-d=".6" style="right:30%;top:52%;width:clamp(70px,6vw,105px);aspect-ratio:3/4"><img src="assets/img/usedom-sauna.webp" alt=""></div>
+    <div class="fl" data-d="1.1" style="left:31%;top:58%;width:clamp(70px,6vw,100px);aspect-ratio:1"><img src="assets/img/poster-beach-house.webp" alt=""></div>
   </div>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">STAYNAMIC · Hospitality Branding für Ferienhäuser</span>
-        <h1>Niemand erinnert sich an eine Unterkunft. <em>Aber an einen Ort mit Namen.</em></h1>
-        <p class="hero-lede">Wir machen aus Ferienhäusern Marken: mit Namen, Gesicht und Klang, und mit einem festen Platz auf dem Gerät, das jeder Gast in der Hand hält.</p>
-        <div class="hero-cta">
-          <a class="btn btn--light" href="#reise">Die Gästereise erleben <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
-          <a class="btn btn--ghost" href="#name">Ihr Haus benennen</a>
-        </div>
-      </div>
-      <div class="hero-phone" aria-label="Beispiel: Ihr Haus meldet sich auf dem Handy des Gastes">
-        <div class="phone"><div class="ph-screen">
-          <span class="island"></span>
-          <img class="wall" src="assets/img/achterwasser.webp" alt="">
-          <div class="lock">
-            <span class="date">Freitag, 12. Juni</span>
-            <span class="time">15:48</span>
-            <div class="notifs">
-              <div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>jetzt</span></b>Willkommen in Zirchow! Ihr Haus ist bereit, der Code für die Tür steht in Ihrer Gästemappe.</div></div>
-              <div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>vor 2 Std.</span></b>Die Sauna ist ab 18 Uhr vorgeheizt. Handtücher liegen im Flur.</div></div>
-            </div>
-          </div>
-          <span class="home-bar"></span>
-        </div></div>
-      </div>
-    </div>
-    <div class="hero-foot">
-      <div class="dots" id="dots" role="group" aria-label="Bild wählen"></div>
-      <div class="cap" id="cap" aria-live="polite">Zirchow · Usedom<b>Beach House Usedom</b></div>
+  <div class="intro-copy">
+    <p class="lead">Niemand erinnert sich an eine Unterkunft.<br>Aber an einen Ort <em>mit Namen.</em></p>
+    <p class="cap-s">Ferienhäuser mit Charakter, direkt beim Gastgeber gebucht. Von Vermietern gemacht, auf Usedom zu Hause, ein Teil von Grenford.</p>
+  </div>
+  <div class="giant-sub" aria-hidden="true"><span>Häuser mit Namen</span><span>Seit Usedom</span></div>
+  <h1 class="giant" aria-label="STAYNAMIC"><span>Staynamic</span></h1>
+</section>
+
+<!-- EXPAND -->
+<section class="expand" aria-label="Beach House Usedom">
+  <div class="expand-stick">
+    <div class="expand-media"><img src="assets/img/usedom-haus.webp" alt="Reetgedecktes Beach House Usedom im Fischerdorf Zirchow"></div>
+    <div class="expand-copy">
+      <p class="cap-s">Ein reetgedecktes Haus im Fischerdorf Zirchow, zwischen Kiefern und Achterwasser. Hier hat STAYNAMIC angefangen. Heute finden Gäste bei uns Häuser, die einen Namen haben, eine Geschichte und einen Gastgeber, den man direkt erreicht.</p>
+      <div class="vline"></div>
+      <a class="pill" href="haeuser.html">Häuser entdecken <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ═══ THE TURN ═══ -->
-<section class="turn" id="idee" aria-label="Vom Inserat zur Marke">
-  <div class="turn-stick">
-    <div class="wrap">
-      <div class="turn-txt">
-        <span class="eyebrow" style="color:var(--tide)">Die Idee</span>
-        <h2 style="margin-top:1.4rem">Ein Inserat ist austauschbar. <em class="voice">Eine Marke nicht.</em></h2>
-        <div class="turn-steps">
-          <p>So sieht ein Ferienhaus für die meisten Gäste aus: ein graues Bild zwischen tausend anderen. Gebucht wird nach Preis, vergessen bis zum nächsten Sommer. Die Plattform behält 15–20 % jeder Buchung.</p>
-          <p>Dasselbe Haus mit Namen, Haltung und Geschichte. Gäste wissen, wohin sie fahren, bevor sie die Koffer packen. Sie erzählen davon, folgen ihm und buchen direkt wieder.</p>
-        </div>
-        <div class="turn-meter" aria-hidden="true"><span>Inserat</span><span>→</span><span>Marke</span></div>
-      </div>
-      <div class="stage" aria-hidden="true">
-        <div class="card listing">
-          <div class="ph"><img src="assets/img/usedom-haus.webp" alt=""><span class="fee">− 15–20 % Provision</span><span class="heart">♡</span></div>
-          <div class="meta"><b>Ferienhaus mit Sauna, Usedom</b><span>4 Schlafzimmer · 8 Gäste · ★ 4,8 (37)</span><span>ab 189 € / Nacht · Inserat Nr. 4.812.337</span></div>
-        </div>
-        <div class="card brand">
-          <img src="assets/img/usedom-haus.webp" alt="">
-          <img class="poster" src="assets/img/poster-beach-house.webp" alt="">
-          <div class="brand-body">
-            <img class="badge" src="assets/img/logo-beach-house.webp" alt="">
-            <div><small>Fischerallee 4 · Zirchow</small><h3>Beach House Usedom</h3><p>Boheme Getaway</p></div>
-          </div>
-        </div>
-      </div>
+<!-- WORD LIST -->
+<section class="words wrap" aria-label="Häuser nach Region">
+  <p class="cap-s">Häuser nach Landschaft</p>
+  <ul class="wlist">
+    <li><a href="haeuser.html#ostsee" data-img="assets/img/achterwasser.webp">Ostsee<sup>01</sup></a></li>
+    <li><a href="haus-beach-house-usedom.html" data-img="assets/img/usedom-haus.webp">Usedom<sup>01</sup></a></li>
+    <li><a href="haeuser.html#ostsee" data-img="assets/img/usedom-tau.webp">Achterwasser<sup>01</sup></a></li>
+    <li><a href="haeuser.html#alpen" data-img="assets/img/kuhhaut-balkon.webp">Alpen<sup>01</sup></a></li>
+    <li><a href="haeuser.html#alpen" data-img="assets/img/kuhhaut-stube.webp">Großvenediger<sup>01</sup></a></li>
+    <li><a href="preise.html" data-img="assets/img/usedom-kiefern.webp"><em style="font-style:italic;color:var(--coral)">Ihr Haus?</em></a></li>
+  </ul>
+</section>
+
+<div class="marquee coral-bg" aria-hidden="true"><div class="track">
+  <span>Direkt beim Gastgeber buchen</span><i>✦</i><span>Eigene Website für jedes Haus</span><i>✦</i><span>Gezeigt auf Instagram &amp; Facebook</span><i>✦</i><span>Von Vermietern gemacht</span><i>✦</i>
+  <span>Direkt beim Gastgeber buchen</span><i>✦</i><span>Eigene Website für jedes Haus</span><i>✦</i><span>Gezeigt auf Instagram &amp; Facebook</span><i>✦</i><span>Von Vermietern gemacht</span><i>✦</i>
+</div></div>
+
+<!-- STATEMENT for owners -->
+<section class="wild wrap" aria-label="Für Vermieter">
+  <h2>Für Vermieter</h2>
+  <div class="wild-row">
+    <div class="ph rv"><img src="assets/img/usedom-terrasse.webp" alt="Terrasse des Beach House Usedom" loading="lazy"></div>
+    <div class="txt rv">
+      <p>Sie haben ein schönes Haus. Wir geben ihm einen Auftritt: einen Platz auf STAYNAMIC, eine eigene Website, Reichweite auf Instagram und Facebook und auf Wunsch ein fertig eingerichtetes Buchungssystem.</p>
+      <a class="pill pill--coral" href="vermieter.html">So funktioniert's <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+    </div>
+    <div class="ph rv"><img src="assets/img/kuhhaut-stube.webp" alt="Stube im Chalet Kuhhaut" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- STACKED HOUSE CARDS -->
+<section class="stack" aria-label="Häuser auf STAYNAMIC">
+  <article class="scard">
+    <img src="assets/img/usedom-tau.webp" alt="" loading="lazy">
+    <div class="scard-in">
+      <img class="badge" src="assets/img/logo-beach-house.webp" alt="Logo Beach House Usedom" loading="lazy">
+      <span class="meta">Ostsee · Usedom<br>Reetdach | Sauna | Kamin</span>
+      <h3>Beach House Usedom</h3>
+      <span class="where">Zirchow, Achterwasser</span>
+      <div class="vline"></div>
+      <p>Barfuß zum Wasser, abends die Sauna, danach der Kamin. Ein Haus im Boheme-Stil, das wir selbst vermieten.</p>
+      <div style="margin-top:1.6rem"><a class="pill" href="haus-beach-house-usedom.html">Ansehen <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></div>
+    </div>
+  </article>
+  <article class="scard">
+    <img src="assets/img/kuhhaut-balkon.webp" alt="" loading="lazy">
+    <div class="scard-in">
+      <span class="meta">Alpen · Großvenediger<br>Altholz | Kamin | Bergblick</span>
+      <h3>Chalet Kuhhaut</h3>
+      <span class="where">Hüttenzauber am Großvenediger</span>
+      <div class="vline"></div>
+      <p>Fell, Feuer und Panorama. Ein Chalet für lange Abende nach langen Tagen am Berg.</p>
+      <div style="margin-top:1.6rem"><a class="pill" href="haeuser.html#alpen">Ansehen <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></div>
+    </div>
+  </article>
+  <article class="scard scard--coral">
+    <div class="scard-in">
+      <span class="meta">Ihr Haus auf STAYNAMIC</span>
+      <h3>Hier könnte Ihr Haus stehen.</h3>
+      <div class="vline" style="background:#fff"></div>
+      <p>12 Monate Marktplatz, eigene Website und Werbung auf unseren Kanälen für 299 € netto.</p>
+      <div style="margin-top:1.6rem"><a class="pill" href="preise.html" style="background:var(--night);color:#fff">Zu den Preisen <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></div>
+    </div>
+  </article>
+</section>
+
+<!-- PRICES TEASER -->
+<section class="nums wrap" aria-label="Preise">
+  <p class="cap-s center">Zwei Wege zu Ihrem Auftritt</p>
+  <div class="nums-grid">
+    <div class="num rv">
+      <div class="n">299 €<small>netto</small></div>
+      <h3>Marktplatz</h3>
+      <p>12 Monate auf STAYNAMIC, professionelle Website für Ihr Haus und kostenlose Werbung auf unseren Instagram- und Facebook-Kanälen.</p>
+      <a class="pill pill--ghost" href="preise.html#marktplatz">Details <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+    </div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="num rv">
+      <div class="n">1.290 €<small>netto</small></div>
+      <h3>Komplett-Einrichtung</h3>
+      <p>Wir richten Ihr Buchungs- und Channel-Management einmalig für Sie ein. Das erste Jahr Marktplatz ist inklusive.</p>
+      <a class="pill pill--coral" href="preise.html#einrichtung">Details <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ═══ MANIFEST ═══ -->
-<section class="paper manifest" aria-label="Haltung">
-  <div class="wrap">
-    <span class="eyebrow">Warum das zählt</span>
-    <p class="m">Gäste buchen ein <span class="inl"><img src="assets/img/usedom-schlafen.webp" alt="" loading="lazy"></span> Bett. Sie erinnern sich an die Wärme der <span class="inl"><img src="assets/img/usedom-sauna.webp" alt="" loading="lazy"></span> Sauna, an den Song beim Frühstück und an <em>den Namen über der Tür.</em></p>
-    <div class="manifest-foot">
-      <p class="voice">Hotels investieren Millionen in dieses Gefühl. Ferienhäuser hatten bisher einen Ordner auf dem Tisch.</p>
-      <p>STAYNAMIC gibt privaten Gastgebern, was große Häuser haben: eine eigene Identität und ein Gästeerlebnis, das man von der ersten Suche bis lange nach der Abreise spürt. Entwickelt von Vermietern, die selbst auf Usedom vermieten, und getragen von Grenford.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ REISE: guided scroll ═══ -->
-<section class="reise" id="reise" aria-label="Die Gästereise in sieben Momenten">
-  <div class="reise-stick">
-    <div class="reise-bg" aria-hidden="true">
-      <img class="on" src="assets/img/usedom-haus.webp" alt="">
-      <img src="assets/img/achterwasser.webp" alt="" loading="lazy">
-      <img src="assets/img/usedom-tau.webp" alt="" loading="lazy">
-      <img src="assets/img/usedom-tisch.webp" alt="" loading="lazy">
-      <img src="assets/img/usedom-kamin.webp" alt="" loading="lazy">
-      <img src="assets/img/usedom-terrasse.webp" alt="" loading="lazy">
-      <img src="assets/img/usedom-kiefern.webp" alt="" loading="lazy">
-    </div>
-    <div class="wrap">
-      <div class="reise-head">
-        <span class="eyebrow">Die Gästereise</span>
-        <h2>Ihr Haus begleitet Gäste dort, wo sie ohnehin sind: auf ihrem Handy.</h2>
-        <div class="steps-txt" id="stepsTxt">
-          <div class="st on"><span class="when">01 · Vor der Buchung</span><h3>Gefunden werden. Unter eigenem Namen.</h3><p>Eine eigene Landingpage statt eines Thumbnails. Ihr Haus erzählt seine Geschichte und nimmt Direktanfragen an, ohne Plattformprovision.</p><span class="tag">LAND</span></div>
-          <div class="st"><span class="when">02 · Drei Tage vor Anreise</span><h3>Vorfreude statt Funkstille.</h3><p>Anreise-Tipps, Check-in-Infos und der Link zur Gästemappe kommen automatisch und in Ihrem Ton.</p><span class="tag">EXPAND · REACH</span></div>
-          <div class="st"><span class="when">03 · Ankunft</span><h3>Alles für die Ankunft, auf einen Blick.</h3><p>Check-in-Zeit, Adresse und Türcode als Anreise-Pass. Kein Suchen in Mails, kein Anruf aus der Einfahrt.</p><span class="tag">GUIDE</span></div>
-          <div class="st"><span class="when">04 · Der erste Abend</span><h3>Antworten, bevor das Telefon klingelt.</h3><p>Der KI-Concierge kennt Ihr Haus: Sauna, WLAN, Müll, der beste Fisch am Hafen. Rund um die Uhr, in der Sprache des Gastes.</p><span class="tag">GUIDE</span></div>
-          <div class="st"><span class="when">05 · Am Kamin</span><h3>Ihr Haus hat einen Klang.</h3><p>Ein eigens komponierter Soundtrack, auf Spotify und YouTube. Gäste hören ihn im Urlaub und zu Hause wieder.</p><span class="tag">Add-on · Soundtrack</span></div>
-          <div class="st"><span class="when">06 · Nach der Abreise</span><h3>Der beste Moment für eine Bewertung.</h3><p>Ein persönlicher Dank am Tag danach, die Bitte um eine Bewertung und ein Grund, direkt wiederzukommen.</p><span class="tag">EXPAND · REACH</span></div>
-          <div class="st"><span class="when">07 · Im Winter</span><h3>Der Sommer kommt zurück.</h3><p>Saisonale Grüße und Social-Media-Posts halten Ihr Haus präsent, bis der nächste Urlaub geplant wird. Aus Gästen werden Stammgäste.</p><span class="tag">EXPAND · REACH</span></div>
-        </div>
-        <div class="reise-count" aria-hidden="true"><span id="rNum">01</span><span class="bar"><i></i></span><span>07</span></div>
-      </div>
-
-      <div class="reise-phone" aria-hidden="true">
-        <div class="phone"><div class="ph-screen">
-          <span class="island"></span>
-          <!-- 1 landing -->
-          <div class="scr on"><div class="app">
-            <div class="app-hero"><img class="bg" src="assets/img/usedom-haus.webp" alt=""><img class="bd" src="assets/img/logo-beach-house.webp" alt=""><div class="t"><small>Zirchow · Usedom</small><strong>Beach House Usedom</strong><em>Boheme Getaway</em></div></div>
-            <div class="app-body">
-              <div class="chips"><span>Reetdach</span><span>Sauna</span><span>Kamin</span><span>Achterwasser</span></div>
-              <p>Ein reetgedecktes Haus im Fischerdorf, zwischen Kiefern und Wasser.</p>
-              <span class="app-btn">Direkt anfragen</span>
-              <span class="app-btn line">Galerie ansehen</span>
-            </div>
-          </div></div>
-          <!-- 2 lock notification -->
-          <div class="scr"><img class="wall" src="assets/img/achterwasser.webp" alt=""><div class="lock"><span class="date">Dienstag, 9. Juni</span><span class="time">08:12</span>
-            <div class="notifs"><div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>jetzt</span></b>Noch 3 Tage bis Zirchow ☀ Ihre Anreise-Tipps und der Weg zum Haus sind da.</div></div>
-            <div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>gestern</span></b>Fahrräder stehen für Sie im Schuppen bereit.</div></div></div></div></div>
-          <!-- 3 wallet pass -->
-          <div class="scr"><div class="wallet"><span class="wl">Anreise-Pass</span><div class="pass back"></div><div class="pass">
-            <div class="pass-top"><img src="assets/img/logo-beach-house.webp" alt=""><b>Beach House Usedom</b><span>Ankunft</span></div>
-            <div class="pass-grid"><div><small>Gast</small><strong>Familie Becker</strong></div><div><small>Anreise</small><strong>Fr 12.06.</strong></div><div><small>Check-in</small><strong>ab 16:00</strong></div><div><small>Türcode</small><strong class="big">4711</strong></div></div>
-            <div class="qr" id="qr"></div>
-            <div class="pass-foot">Fischerallee 4 · Zirchow · Usedom</div>
-          </div></div></div>
-          <!-- 4 concierge -->
-          <div class="scr"><div class="app">
-            <div class="app-head"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom</b><small>Gästemappe · Concierge</small></div></div>
-            <div class="app-body">
-              <div class="tiles"><div><b>WLAN</b>BeachHouse-Gast</div><div><b>Sauna</b>45 Min. vorheizen</div><div><b>Check-out</b>bis 10:00</div><div><b>Tipps</b>12 Orte</div></div>
-              <div class="bub g">Wo gibt es heute Abend frischen Fisch?</div>
-              <div class="bub b">Die Räucherei am Hafen Rankwitz, 10 Min. mit dem Rad. Sie hat bis 19 Uhr geöffnet. Soll ich Ihnen den Weg zeigen?</div>
-              <span class="typing"><i></i><i></i><i></i></span>
-            </div>
-          </div></div>
-          <!-- 5 now playing -->
-          <div class="scr"><div class="np"><img class="np-bg" src="assets/img/poster-beach-house.webp" alt=""><div class="np-in">
-            <small>Läuft gerade · Wohnzimmer</small>
-            <img class="np-art" src="assets/img/poster-beach-house.webp" alt="">
-            <div class="np-t"><b>Boheme Getaway</b><span>Beach House Usedom</span></div>
-            <div class="np-bar"><i></i></div><div class="np-time"><span>1:24</span><span>3:52</span></div>
-            <div class="np-ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></div>
-          </div></div></div>
-          <!-- 6 review -->
-          <div class="scr"><div class="app">
-            <div class="app-head"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Danke für Ihren Besuch</b><small>Beach House Usedom</small></div></div>
-            <div class="app-body">
-              <p style="font-size:.78rem;font-weight:600">Wie war Ihr Aufenthalt in Zirchow?</p>
-              <div class="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
-              <div class="quote-box">„Die Sauna nach dem Strand, abends der Kamin. Wir kommen wieder.“</div>
-              <span class="app-btn">Bewertung abgeben</span>
-              <p style="color:#5b6672">Für Stammgäste: Ihr Wunschtermin direkt beim Gastgeber.</p>
-            </div>
-          </div></div>
-          <!-- 7 winter -->
-          <div class="scr"><img class="wall" src="assets/img/usedom-kiefern.webp" alt="" style="filter:brightness(.5) saturate(.4) hue-rotate(170deg)"><span class="snow"></span><div class="lock"><span class="date">Sonntag, 17. Januar</span><span class="time">19:30</span>
-            <div class="notifs"><div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>jetzt</span></b>Der Sommer kommt zurück nach Zirchow. Ihre Lieblingswoche im Juni ist noch frei.</div></div>
-            <div class="notif"><span class="ic" style="display:grid;place-items:center;color:#c13584;font-weight:700">◎</span><div><b>beachhouse.usedom <span>2 Std.</span></b>hat einen neuen Beitrag geteilt: Winterlicht am Achterwasser.</div></div></div></div></div>
-          <span class="home-bar"></span>
-        </div></div>
-      </div>
-
-      <ol class="reise-nav" id="rNav">
-        <li><button type="button" aria-current="true">Buchung</button></li>
-        <li><button type="button">Vorfreude</button></li>
-        <li><button type="button">Ankunft</button></li>
-        <li><button type="button">Erster Abend</button></li>
-        <li><button type="button">Klang</button></li>
-        <li><button type="button">Bewertung</button></li>
-        <li><button type="button">Winter</button></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ BENTO: die Marke dahinter ═══ -->
-<section class="bento-sec" id="marke" aria-label="Die Marke dahinter">
-  <div class="wrap">
-    <span class="eyebrow">Die Marke dahinter</span>
-    <h2>Alles, was aus einem Haus <em class="voice">einen Ort macht.</em></h2>
-    <div class="bento">
-      <article class="tile b-poster">
-        <small>Name · Gesicht · Bildwelt</small>
-        <div class="deck" id="deck">
-          <img data-pos="0" src="assets/img/poster-beach-house.webp" alt="Poster Beach House Usedom">
-          <img data-pos="1" src="assets/img/poster-kuhhaut.webp" alt="Poster Chalet Kuhhaut">
-          <img data-pos="2" src="assets/img/poster-villa-tibu.webp" alt="Poster Villa Tibu">
-        </div>
-        <div><h4>Aus „Ferienhaus mit Sauna“ wird Beach House Usedom.</h4><p>Name, Claim, Logo, Farben und Poster, die Gäste fotografieren.</p><span class="hint" style="margin-top:.8rem">Tippen zum Blättern</span></div>
-        <button type="button" id="deckBtn" aria-label="Nächstes Poster zeigen"></button>
-      </article>
-      <article class="tile b-sound">
-        <small>Soundtrack</small>
-        <div class="eq" id="eq" aria-hidden="true"></div>
-        <div><h4>Ihr Haus hat ein Album.</h4><p>Komponiert von echten Produzenten, veröffentlicht auf Spotify &amp; YouTube. <a href="https://www.staynamic.com/examples-soundtracks" target="_blank" rel="noopener">Anhören ↗</a></p></div>
-      </article>
-      <article class="tile b-domain">
-        <small>Eigene Domain</small>
-        <div class="url" aria-label="Beispieladresse"><span id="urlTxt">beach-house-usedom.de</span></div>
-        <p style="margin-top:.7rem">Eine Adresse, die man weitersagt.</p>
-      </article>
-      <article class="tile b-badge">
-        <small>Logo</small>
-        <img src="assets/img/logo-beach-house.webp" alt="Logo Beach House Usedom">
-        <p style="margin-top:.6rem">Ein Zeichen für Tür, Tasse und Feed.</p>
-      </article>
-      <article class="tile b-scent">
-        <img class="fill" src="assets/img/usedom-sauna.webp" alt="" loading="lazy">
-        <div class="haze" aria-hidden="true"><span></span><span></span></div>
-        <small>Signature Scent</small>
-        <div><h4>Der Moment, wenn die Tür aufgeht. <span class="soon">Bald</span></h4></div>
-      </article>
-      <article class="tile b-merch">
-        <small>Merchandise</small>
-        <div class="tag-cloud" aria-hidden="true"><span>Cap</span><span>Strandtuch</span><span>Duftkerze</span><span>Tasse</span><span>Tote Bag</span></div>
-        <div><h4>Ein Stück Zirchow für zu Hause. <span class="soon">Bald</span></h4></div>
-      </article>
-      <article class="tile b-grid">
-        <div class="mini" aria-hidden="true"><img src="assets/img/usedom-anker.webp" alt="" loading="lazy"><img src="assets/img/usedom-schlafen.webp" alt="" loading="lazy"><img src="assets/img/usedom-terrasse.webp" alt="" loading="lazy"><img src="assets/img/usedom-kamin.webp" alt="" loading="lazy"></div>
-        <small>Social Media · REACH</small>
-        <div><h4>Posts und Mails, die nach Ihrem Haus klingen.</h4><p>Automatisch erstellt aus Ihren Bildern und Ihrer Geschichte.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ NUMBERS ═══ -->
-<section class="nums" aria-label="Wirkung">
-  <div class="wrap">
-    <div class="num"><b>87 %</b><span>weniger Rückfragen</span></div>
-    <div class="num"><b>3×</b><span>mehr Direktbuchungen</span></div>
-    <div class="num"><b>4,9 ★</b><span>Ø Gästebewertung</span></div>
-    <div class="num"><b>&lt; 72 h</b><span>bis die Gästemappe live ist</span></div>
-  </div>
-</section>
-
-<!-- ═══ HOUSES ═══ -->
-<section class="houses" id="haeuser" aria-label="Häuser">
-  <div class="wrap">
-    <span class="eyebrow">Häuser mit STAYNAMIC</span>
-    <h2>Zwei Häuser. <em class="voice">Zwei Charaktere.</em></h2>
-
-    <article class="house">
-      <div class="house-id">
-        <div class="mark"><img src="assets/img/logo-beach-house.webp" alt="Logo Beach House Usedom" loading="lazy"><small>Ostsee · Usedom<br>Unser eigenes Haus</small></div>
-        <h3>Beach House Usedom</h3>
-        <span class="claim">Boheme Getaway</span>
-        <p>Hier hat STAYNAMIC angefangen. Ein reetgedecktes Haus im Fischerdorf Zirchow am Achterwasser, das wir selbst vermieten und an dem jede Idee zuerst getestet wird.</p>
-        <ul><li>Name, Badge &amp; Poster</li><li>Landingpage &amp; digitale Gästemappe</li><li>Ortstipps rund um Usedom</li></ul>
-      </div>
-      <div class="strip">
-        <figure><img src="assets/img/usedom-haus.webp" alt="Beach House Usedom von außen" loading="lazy"></figure>
-        <figure class="poster-f"><img src="assets/img/poster-beach-house.webp" alt="Poster Beach House Usedom" loading="lazy"></figure>
-        <figure><img src="assets/img/usedom-anker.webp" alt="Anker-Detail im Flur" loading="lazy"></figure>
-        <figure><img src="assets/img/usedom-schlafen.webp" alt="Schlafzimmer mit blauen Kissen" loading="lazy"></figure>
-        <figure><img src="assets/img/usedom-sauna.webp" alt="Sauna" loading="lazy"></figure>
-      </div>
-    </article>
-
-    <article class="house">
-      <div class="house-id">
-        <div class="mark"><img class="sq" src="assets/img/poster-kuhhaut.webp" alt="Poster Chalet Kuhhaut" loading="lazy"><small>Alpen · Großvenediger</small></div>
-        <h3>Chalet Kuhhaut</h3>
-        <span class="claim">Hüttenzauber am Großvenediger</span>
-        <p>Altholz, Kamin und Bergpanorama. Ein Chalet, dessen Name schon nach Fell, Feuer und Hüttenabend klingt, mit einer Bildwelt, die genau das erzählt.</p>
-        <ul><li>Name, Claim &amp; Poster</li><li>Landingpage &amp; digitale Gästemappe</li></ul>
-      </div>
-      <div class="strip four">
-        <figure><img src="assets/img/kuhhaut-balkon.webp" alt="Balkon mit Bergblick" loading="lazy"></figure>
-        <figure class="poster-f"><img src="assets/img/poster-kuhhaut.webp" alt="Poster Chalet Kuhhaut" loading="lazy"></figure>
-        <figure><img src="assets/img/kuhhaut-haus.webp" alt="Chalet Kuhhaut von außen" loading="lazy"></figure>
-        <figure><img src="assets/img/kuhhaut-stube.webp" alt="Stube mit Altholzdecke" loading="lazy"></figure>
-      </div>
-    </article>
-
-    <div class="house-more">
-      <img src="assets/img/poster-villa-tibu.webp" alt="Poster Villa Tibu" loading="lazy">
-      <span>Und weitere Häuser, von der Villa bis zur Ferienwohnung.</span>
-      <a href="https://www.staynamic.com/examples" target="_blank" rel="noopener">Beispiele live ansehen ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ NAME YOUR HOUSE ═══ -->
-<section class="namer" id="name" aria-label="Ihr Haus benennen">
-  <div class="wrap namer-grid">
-    <div>
-      <span class="eyebrow">Probieren Sie es aus</span>
-      <h2>Wie heißt <em class="voice">Ihr Haus?</em></h2>
-      <p class="sub">Geben Sie Ihrem Haus einen Namen und sehen Sie, wie sich das anfühlt. Den Rest entwickeln wir gemeinsam mit Ihnen.</p>
-      <form class="nf" id="nf" autocomplete="off">
-        <label for="n-name">Name des Hauses<input type="text" id="n-name" maxlength="28" value="Haus Seeblick"></label>
-        <label for="n-place">Ort<input type="text" id="n-place" maxlength="24" value="Usedom"></label>
-        <fieldset>
-          <legend>Landschaft</legend>
-          <div class="opts">
-            <input type="radio" name="land" id="l1" value="kueste" checked><label for="l1">Küste</label>
-            <input type="radio" name="land" id="l2" value="wasser"><label for="l2">Wasser</label>
-            <input type="radio" name="land" id="l3" value="wald"><label for="l3">Wald</label>
-            <input type="radio" name="land" id="l4" value="berge"><label for="l4">Berge</label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Charakter</legend>
-          <div class="opts">
-            <input type="radio" name="mood" id="m1" value="boheme" checked><label for="m1">Boheme</label>
-            <input type="radio" name="mood" id="m2" value="klassisch"><label for="m2">Klassisch</label>
-            <input type="radio" name="mood" id="m3" value="modern"><label for="m3">Modern</label>
-          </div>
-        </fieldset>
-        <div><a class="btn btn--light" href="#kontakt" id="n-go">Diese Marke mit uns entwickeln <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></div>
-      </form>
-    </div>
-    <div>
-      <div class="preview" id="pv">
-        <img id="pv-img" src="assets/img/usedom-haus.webp" alt="">
-        <svg class="pv-badge" id="pv-badge" viewBox="0 0 200 200" role="img" aria-label="Logo-Skizze"></svg>
-        <div class="pv-txt"><small id="pv-place">Usedom</small><b id="pv-name">Haus Seeblick</b><span id="pv-claim">Boheme Getaway an der Küste</span></div>
-      </div>
-      <div class="pv-notif" aria-live="polite"><svg id="pv-icon" viewBox="0 0 200 200" aria-hidden="true"></svg><div><b><span id="pv-nname" style="opacity:1;font-weight:600">Haus Seeblick</span><span>jetzt</span></b>Willkommen! Ihre Gästemappe ist bereit.</div></div>
-      <p class="pv-note">Eine erste Skizze. Ihre echte Marke entsteht im Gespräch mit Ihnen.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PACKAGES ═══ -->
-<section class="pk" id="pakete" aria-label="Pakete">
-  <div class="wrap">
-    <div class="pk-head">
-      <div>
-        <span class="eyebrow">Pakete</span>
-        <h2>Drei Stufen zur eigenen Marke. <em class="voice">Jederzeit erweiterbar.</em></h2>
-      </div>
-      <p>Starten Sie mit der Gästemappe und wachsen Sie Schritt für Schritt. Beim Upgrade werden bereits gezahlte Gebühren verrechnet. Sonderpreise gelten bis 31.12.2026.</p>
-    </div>
-    <div class="tiers">
-      <div class="tier">
-        <h3>GUIDE<small>Das Erlebnis vor Ort</small></h3>
-        <p>Ihre Gästemappe, professionell digitalisiert: mit KI-Concierge, per QR-Code, ohne App.</p>
-        <div class="pr"><s>37,50 € / Monat</s><b>18 €</b> <small>/ Monat netto</small></div>
-        <a href="#kontakt" data-pkg="GUIDE">GUIDE anfragen</a>
-      </div>
-      <div class="tier fav">
-        <h3>LAND<small>Das Zuhause im Netz</small></h3>
-        <p>Dazu eine Landingpage, die Ihr Haus als Marke zeigt und Interessenten zu Direktbuchungen macht.</p>
-        <div class="pr"><s>80 € / Monat</s><b>37,50 €</b> <small>/ Monat netto</small></div>
-        <a href="#kontakt" data-pkg="LAND">LAND anfragen</a>
-      </div>
-      <div class="tier">
-        <h3>EXPAND<small>Die Erinnerung</small></h3>
-        <p>Dazu REACH: Gäste und Interessenten bleiben das ganze Jahr im Gespräch und kommen zurück.</p>
-        <div class="pr"><s>125 € / Monat</s><b>60 €</b> <small>/ Monat netto</small></div>
-        <a href="#kontakt" data-pkg="EXPAND">EXPAND anfragen</a>
-      </div>
-    </div>
-    <div class="addons">
-      <h4>Brand Add-ons</h4>
-      <ul><li>Individueller Soundtrack</li><li>Eigene Domain &amp; Zusatzfeatures</li><li>Signature Scent<em>Bald</em></li><li>Merchandise Shop<em>Bald</em></li></ul>
-    </div>
-    <p class="fine">Alle Preise sind Nettopreise zzgl. ggf. anfallender MwSt./Steuern. Die finale Steuer wird bei Rechnungsstellung anhand der Rechnungsdaten berechnet. Die Abrechnung erfolgt jährlich.</p>
-  </div>
-</section>
-
-<!-- ═══ GRENFORD ═══ -->
+<!-- GRENFORD -->
 <section class="gf" aria-labelledby="gf-h">
-  <div class="gf-bg" aria-hidden="true"></div>
+  <div class="gf-bg" aria-hidden="true" style="background-image:url(assets/img/achterwasser.webp)"></div>
   <div class="wrap">
-    <div>
-      <img class="gf-logo" src="assets/brand/grenford-logo.webp" alt="Grenford" width="64" height="64" loading="lazy">
-      <span class="eyebrow">Teil von Grenford</span>
-      <h2 id="gf-h">Gästeerlebnis ist ein <em>Werttreiber.</em></h2>
-      <p>STAYNAMIC ist die Hospitality-Kompetenz innerhalb des Grenford Ökosystems, einer Boutique Real Estate Advisory aus Berlin. Ein Haus mit eigener Marke vermietet sich besser und lässt sich besser positionieren. Wenn aus Ihrem Ferienhaus mehr werden soll, begleiten Sie die Grenford Practice Areas.</p>
-      <a class="btn btn--ghost" href="https://www.grenford.de/" target="_blank" rel="noopener">grenford.de besuchen</a>
-    </div>
-    <div class="areas">
-      <a class="area" href="https://www.grenford.de/property" target="_blank" rel="noopener"><span><b>Property</b><small>Positionierung und Vermittlung von Wohn- und Ferienimmobilien</small></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 9h14M10 3l6 6-6 6"/></svg></a>
-      <a class="area" href="https://www.grenford.de/projects" target="_blank" rel="noopener"><span><b>Projects</b><small>Repositionierung, Modernisierung und Transformation</small></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 9h14M10 3l6 6-6 6"/></svg></a>
-      <a class="area" href="https://www.grenford.de/investment" target="_blank" rel="noopener"><span><b>Investment</b><small>Strategische Begleitung von Immobilientransaktionen</small></span><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 9h14M10 3l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ CONTACT ═══ -->
-<section class="paper contact" id="kontakt" aria-label="Kontakt">
-  <div class="wrap c-grid">
-    <div>
-      <span class="eyebrow">Kontakt</span>
-      <h2>Erzählen Sie uns <em class="voice">von Ihrem Haus.</em></h2>
-      <span class="voice s">Kostenlos · 15 Minuten · kein Verkaufsdruck.</span>
-      <div class="direct">
-        <a href="https://calendar.app.google/AoUpJDbjDkck632D8" target="_blank" rel="noopener"><small>Termin</small><span>Gespräch buchen ↗</span></a>
-        <a href="https://wa.me/491724259087" target="_blank" rel="noopener"><small>WhatsApp</small><span>+49 172 425 9087</span></a>
-        <div><small>E-Mail</small><span>hello@staynamic.com</span></div>
-        <div><small>Büro</small><span>Kurfürstendamm 96, 10709 Berlin</span></div>
-      </div>
-    </div>
-    <form class="cf" id="cf" novalidate>
-      <div class="f2">
-        <label for="f-name">Ihr Name<input id="f-name" name="name" autocomplete="name"></label>
-        <label for="f-mail">E-Mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
-      </div>
-      <div class="f2">
-        <label for="f-house">Ihr Haus<input id="f-house" name="house" placeholder="z. B. Haus Seeblick, Usedom"></label>
-        <label for="f-pkg">Interesse<input id="f-pkg" name="pkg" placeholder="GUIDE, LAND, EXPAND oder offen"></label>
-      </div>
-      <label for="f-msg">Was macht Ihr Haus besonders?<textarea id="f-msg" name="message" placeholder="Lage, Stil, Gäste, Geschichte …"></textarea></label>
-      <button class="btn btn--blue" type="submit">Nachricht senden</button>
-      <p class="form-note">Ihre Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.</p>
-      <div class="form-ok" id="formOk" hidden></div>
-    </form>
+    <img class="gf-logo" src="assets/brand/grenford-logo.webp" alt="Grenford" width="72" height="72" loading="lazy">
+    <p class="cap-s" style="margin-top:1.4rem;color:rgba(255,255,255,.7)">Ein Teil von Grenford</p>
+    <h2 id="gf-h">Gästeerlebnis ist ein <i>Werttreiber.</i></h2>
+    <p>STAYNAMIC ist die Hospitality-Kompetenz innerhalb des Grenford Ökosystems, einer Boutique Real Estate Advisory aus Berlin. Wenn aus Ihrem Ferienhaus mehr werden soll, begleiten Sie die Grenford Practice Areas.</p>
+    <div class="areas"><a href="https://www.grenford.de/property" target="_blank" rel="noopener">Property</a><a href="https://www.grenford.de/projects" target="_blank" rel="noopener">Projects</a><a href="https://www.grenford.de/investment" target="_blank" rel="noopener">Investment</a></div>
   </div>
 </section>
 </main>
-
+<section class="know wrap" aria-label="Newsletter">
+  <h2>Neue Häuser <em>zuerst.</em></h2>
+  <p class="cap-s">Ein kurzer Gruß, wenn ein neues Haus auf STAYNAMIC einzieht.</p>
+  <form class="nl" novalidate><label class="sr" for="nl-mail" style="position:absolute;left:-9999px">E-Mail-Adresse</label><input id="nl-mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button></form>
+  <p class="nl-msg" aria-live="polite"></p>
+</section>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div>
-        <a class="logo" href="#top" aria-label="Nach oben">
-          <picture><source srcset="assets/brand/StaynamicLogo_64.webp" type="image/webp"><img src="assets/brand/StaynamicLogo_64.png" width="32" height="32" alt="STAYNAMIC Logo" loading="lazy"></picture>
-          <span class="logo-words"><b>STAYNAMIC</b><small>by Grenford</small></span>
-        </a>
-        <p class="tag">Aus Ferienhäusern werden Orte mit Namen.</p>
-        <a class="foot-gf" href="https://www.grenford.de/" target="_blank" rel="noopener"><img src="assets/brand/grenford-logo.webp" alt="" width="34" height="34" loading="lazy"><span>Ein Teil von Grenford<br>Boutique Real Estate Advisory</span></a>
-      </div>
-      <div><h5>STAYNAMIC</h5><ul><li><a href="#idee">Die Idee</a></li><li><a href="#reise">Gästereise</a></li><li><a href="#marke">Die Marke</a></li><li><a href="#haeuser">Häuser</a></li><li><a href="#pakete">Pakete</a></li></ul></div>
-      <div><h5>Kontakt</h5><ul><li>hello@staynamic.com</li><li><a href="https://wa.me/491724259087" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/people/Staynamic/61586529611025/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
-      <div><h5>Rechtliches</h5><ul><li><a href="https://www.staynamic.com/legal#imprint" target="_blank" rel="noopener">Impressum</a></li><li><a href="https://www.staynamic.com/legal#privacy" target="_blank" rel="noopener">Datenschutz</a></li><li><a href="https://www.staynamic.com/legal#terms" target="_blank" rel="noopener">AGB</a></li></ul></div>
+      <ul><li><a href="haeuser.html">Häuser</a></li><li><a href="vermieter.html">Für Vermieter</a></li><li><a href="preise.html">Preise</a></li></ul>
+      <ul><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford</a></li></ul>
+      <span class="sep" aria-hidden="true"></span>
+      <ul><li><a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/people/Staynamic/61586529611025/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://wa.me/491724259087" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      <ul><li><a href="https://www.staynamic.com/legal#imprint" target="_blank" rel="noopener">Impressum</a></li><li><a href="https://www.staynamic.com/legal#privacy" target="_blank" rel="noopener">Datenschutz</a></li><li><a href="https://www.staynamic.com/legal#terms" target="_blank" rel="noopener">AGB</a></li></ul>
     </div>
-    <div class="foot-bottom"><span>© 2026 STAYNAMIC · Kurfürstendamm 96, 10709 Berlin</span><span>STAYNAMIC by Grenford</span></div>
+    <div class="foot-brand">
+      <a class="logo-chip" href="index.html" aria-label="STAYNAMIC Startseite"><picture><source srcset="assets/brand/StaynamicLogo_128.webp" type="image/webp"><img src="assets/brand/StaynamicLogo_64.png" width="32" height="32" alt="STAYNAMIC Logo"></picture><span class="logo-words"><b>STAYNAMIC</b><small>by Grenford</small></span></a>
+      <a class="foot-gf" href="https://www.grenford.de/" target="_blank" rel="noopener"><img src="assets/brand/grenford-logo.webp" alt="" width="30" height="30" loading="lazy"><span>Ein Teil von Grenford<br>Boutique Real Estate Advisory</span></a>
+    </div>
+    <small class="copy">© 2026 STAYNAMIC · Kurfürstendamm 96, 10709 Berlin · hello@staynamic.com · Alle Preise netto zzgl. MwSt.</small>
   </div>
 </footer>
+<div class="cursor-img" id="cursorImg" aria-hidden="true"><img alt=""></div>
 
-<div class="rail" aria-label="Schnellkontakt">
-  <a href="https://calendar.app.google/AoUpJDbjDkck632D8" target="_blank" rel="noopener" aria-label="Termin buchen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="14" height="13"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></a>
-  <a href="https://wa.me/491724259087" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 16.5l1-3.4A7 7 0 1 1 7 15.6l-3.5.9z"/></svg></a>
-</div>
-
-<script>
-(function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $=function(id){return document.getElementById(id);};
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-
-  /* menu */
-  var mb=$('menuBtn'),mm=$('mmenu');
-  mb.addEventListener('click',function(){var o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o));});
-  mm.addEventListener('click',function(e){if(e.target.tagName==='A'){mm.hidden=true;mb.setAttribute('aria-expanded','false');}});
-
-  /* hero slideshow */
-  var sl=[].slice.call(document.querySelectorAll('#slides .slide')),dots=$('dots'),cap=$('cap'),cur=0,timer;
-  sl.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Bild '+(i+1)+': '+s.dataset.cap);b.addEventListener('click',function(){go(i);restart();});dots.appendChild(b);});
-  function go(i){sl[cur].classList.remove('on');cur=i;sl[cur].classList.add('on');
-    [].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',String(j===cur));});
-    cap.innerHTML=esc(sl[cur].dataset.place)+'<b>'+esc(sl[cur].dataset.cap)+'</b>';}
-  function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){go((cur+1)%sl.length);},7000);}
-  go(0);restart();
-
-  /* the turn: scroll progress → --p */
-  var turn=document.querySelector('.turn');
-  function onScroll(){if(reduce)return;var r=turn.getBoundingClientRect(),h=turn.offsetHeight-innerHeight;
-    var p=Math.min(1,Math.max(0,(-r.top)/(h||1)));p=Math.min(1,Math.max(0,(p-.12)/.66));turn.style.setProperty('--p',p.toFixed(3));}
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-  /* equaliser */
-  var eq=$('eq'),h='';
-  for(var i=0;i<48;i++){h+='<i style="height:'+(30+Math.round(Math.abs(Math.sin(i*.7))*70))+'%;animation-delay:-'+(i*97%1600)+'ms;animation-duration:'+(900+(i*53%900))+'ms"></i>';}
-  eq.innerHTML=h;
-
-  /* reise: guided scroll */
-  var reise=$('reise'),sts=[].slice.call(document.querySelectorAll('#stepsTxt .st')),scrs=[].slice.call(document.querySelectorAll('.reise-phone .scr')),
-      bgs=[].slice.call(document.querySelectorAll('.reise-bg img')),navB=[].slice.call(document.querySelectorAll('#rNav button')),rIdx=-1,N=sts.length;
-  function rSet(i){if(i===rIdx)return;rIdx=i;
-    [sts,scrs,bgs].forEach(function(list){list.forEach(function(el,j){el.classList.toggle('on',j===i);});});
-    navB.forEach(function(b,j){b.setAttribute('aria-current',String(j===i));});
-    $('rNum').textContent=('0'+(i+1)).slice(-2);
-    reise.querySelector('.reise-phone .phone').style.setProperty('--tilt',(i%2?10:-12));}
-  function rScroll(){var r=reise.getBoundingClientRect(),h=reise.offsetHeight-innerHeight;var p=Math.min(1,Math.max(0,-r.top/(h||1)));
-    reise.style.setProperty('--rp',p.toFixed(3));rSet(Math.min(N-1,Math.floor(p*N*0.999)));}
-  addEventListener('scroll',rScroll,{passive:true});addEventListener('resize',rScroll);rScroll();
-  navB.forEach(function(b,j){b.addEventListener('click',function(){var h=reise.offsetHeight-innerHeight;scrollTo({top:reise.offsetTop+h*(j+.5)/N,behavior:reduce?'auto':'smooth'});});});
-  /* qr pattern (decorative, deterministic) */
-  var q='',seed=7;for(var k=0;k<441;k++){var x=k%21,y=Math.floor(k/21);var finder=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
-    var on;if(finder){var fx=x>13?x-14:x,fy=y>13?y-14:y;on=(fx===0||fx===6||fy===0||fy===6)||(fx>=2&&fx<=4&&fy>=2&&fy<=4);}else{seed=(seed*1103515245+12345)&0x7fffffff;on=(seed>>16)%2===0;}
-    q+='<i'+(on?'':' class="o"')+'></i>';}
-  $('qr').innerHTML=q;
-  /* poster deck easter egg */
-  var deck=[].slice.call(document.querySelectorAll('#deck img'));
-  $('deckBtn').addEventListener('click',function(){deck.forEach(function(im){im.dataset.pos=String((+im.dataset.pos+2)%3);});});
-  /* domain typing */
-  var urls=['beach-house-usedom.de','chalet-kuhhaut.at','haus-seeblick.de'],ui=0,ut=$('urlTxt');
-  if(!reduce)setInterval(function(){ui=(ui+1)%urls.length;var target=urls[ui],n=0;ut.textContent='';var iv=setInterval(function(){n++;ut.textContent=target.slice(0,n);if(n>=target.length)clearInterval(iv);},70);},4200);
-
-  /* name your house */
-  var looks={
-    kueste:{img:'assets/img/usedom-haus.webp',c:'#106e8a',a:'#d9693f',phrase:'an der Küste',icon:'M64 0 q12-10 24 0 t24 0 t24 0',fill:false,off:16},
-    wasser:{img:'assets/img/achterwasser.webp',c:'#1c4060',a:'#5f8fb5',phrase:'am Wasser',icon:'M64 -4 q12-8 24 0 t24 0 t24 0 M70 6 q10-7 20 0 t20 0 t20 0',fill:false,off:18},
-    wald:{img:'assets/img/usedom-kiefern.webp',c:'#2f5a46',a:'#b88f45',phrase:'im Wald',icon:'M86 8 l14-26 l14 26 z M70 8 l11-20 l11 20 z M108 8 l11-20 l11 20 z',fill:true,off:30},
-    berge:{img:'assets/img/kuhhaut-balkon.webp',c:'#5a3b2a',a:'#c99a55',phrase:'in den Bergen',icon:'M62 8 l24-30 l13 16 l11-12 l28 26 z',fill:true,off:34}
-  };
-  var moods={boheme:{claim:'Boheme Getaway',fam:"'Cormorant Garamond',Georgia,serif",style:'italic',weight:600,max:28,ring:'SEIT 2026'},
-             klassisch:{claim:'Sommerfrische',fam:"'Cormorant Garamond',Georgia,serif",style:'normal',weight:600,max:26,ring:'EST. 2026'},
-             modern:{claim:'Retreat',fam:"'Poppins',sans-serif",style:'normal',weight:700,max:20,ring:'2026'}};
-  function split(name){var w=name.split(/\s+/);if(name.length<=11||w.length<2)return [name];var best=1,diff=1e9;
-    for(var k=1;k<w.length;k++){var d=Math.abs(w.slice(0,k).join(' ').length-w.slice(k).join(' ').length);if(d<diff){diff=d;best=k;}}
-    return [w.slice(0,best).join(' '),w.slice(best).join(' ')];}
-  function render(){
-    var name=$('n-name').value.trim()||'Ihr Haus',place=$('n-place').value.trim()||'Ihr Ort';
-    var L=looks[document.querySelector('input[name=land]:checked').value],M=moods[document.querySelector('input[name=mood]:checked').value];
-    var claim=M.claim+' '+L.phrase;
-    if($('pv-img').getAttribute('src')!==L.img)$('pv-img').setAttribute('src',L.img);
-    $('pv-name').textContent=name;$('pv-place').textContent=place;$('pv-claim').textContent=claim;
-    var shown=M.weight===700?name.toUpperCase():name,lines=split(shown);
-    var longest=Math.max.apply(null,lines.map(function(l){return l.length;}));
-    var fs=Math.max(11,Math.min(M.max,Math.floor(118/(longest*(M.weight===700?.62:.5)))));
-    var y0=lines.length===1?92:82;
-    var top=(place+' · '+claim).toUpperCase();if(top.length>36)top=place.toUpperCase();
-    var iconY=Math.min(150,y0+(lines.length-1)*(fs+3)+L.off);
-    var svg='<defs><path id="arcT" d="M28 100 a72 72 0 0 1 144 0"/><path id="arcB" d="M24 100 a76 76 0 0 0 152 0"/></defs>'+
-      '<circle cx="100" cy="100" r="96" fill="#fbf8f2"/><circle cx="100" cy="100" r="89" fill="none" stroke="'+L.c+'" stroke-width="3"/>'+
-      '<circle cx="100" cy="100" r="64" fill="none" stroke="'+L.c+'" stroke-width=".8" opacity=".45"/>'+
-      '<text font-family="Poppins,sans-serif" font-weight="600" font-size="9" letter-spacing="2.2" fill="'+L.c+'"><textPath href="#arcT" startOffset="50%" text-anchor="middle">'+esc(top)+'</textPath></text>'+
-      '<text font-family="Poppins,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="'+L.a+'" dy="-3"><textPath href="#arcB" startOffset="50%" text-anchor="middle">'+esc(M.ring)+'</textPath></text>'+
-      lines.map(function(l,i){return '<text x="100" y="'+(y0+i*(fs+3))+'" text-anchor="middle" font-family="'+M.fam.replace(/"/g,'')+'" font-style="'+M.style+'" font-weight="'+M.weight+'" font-size="'+fs+'" fill="'+L.c+'">'+esc(l)+'</text>';}).join('')+
-      '<path d="'+L.icon+'" transform="translate(0,'+iconY+')" fill="'+(L.fill?L.a:'none')+'" stroke="'+L.a+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    $('pv-badge').innerHTML=svg;$('pv-icon').innerHTML=svg.replace(/arcT/g,'arcT2').replace(/arcB/g,'arcB2');$('pv-nname').textContent=name;$('pv-badge').setAttribute('aria-label','Logo-Skizze für '+name);
-  }
-  $('nf').addEventListener('input',render);$('nf').addEventListener('change',render);
-  $('nf').addEventListener('submit',function(e){e.preventDefault();});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);render();
-  $('n-go').addEventListener('click',function(){var p=$('n-place').value.trim();$('f-house').value=$('n-name').value.trim()+(p?', '+p:'');});
-
-  /* prefill from links */
-  document.addEventListener('click',function(e){var a=e.target.closest('[data-pkg],[data-topic]');if(!a)return;
-    if(a.dataset.pkg)$('f-pkg').value=a.dataset.pkg;
-    if(a.dataset.topic&&!$('f-msg').value)$('f-msg').value='Bitte merken Sie mich für '+a.dataset.topic+' vor.';});
-
-  /* contact form (no backend connected in this draft) */
-  $('cf').addEventListener('submit',function(e){e.preventDefault();var ok=$('formOk'),n=$('f-name'),m=$('f-mail');ok.hidden=false;
-    if(!n.value.trim()){ok.textContent='Bitte geben Sie Ihren Namen an.';n.focus();return;}
-    if(!/^\S+@\S+\.\S+$/.test(m.value)){ok.textContent='Bitte prüfen Sie Ihre E-Mail-Adresse, z. B. name@beispiel.de.';m.focus();return;}
-    ok.textContent='Danke, '+n.value.trim().split(' ')[0]+'. Hinweis: In diesem Entwurf ist das Formular noch nicht mit dem Postfach verbunden. Bitte nutzen Sie bis dahin WhatsApp oder die Terminbuchung.';});
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

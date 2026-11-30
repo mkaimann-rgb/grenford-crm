@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kontakt · STAYNAMIC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sprechen Sie mit STAYNAMIC über Ihr Ferienhaus. Kostenlos, 15 Minuten, ohne Verkaufsdruck.">
+<link rel="icon" href="assets/brand/favicon.ico">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo-chip" href="index.html" aria-label="STAYNAMIC Startseite"><picture><source srcset="assets/brand/StaynamicLogo_128.webp" type="image/webp"><img src="assets/brand/StaynamicLogo_64.png" width="32" height="32" alt="STAYNAMIC Logo"></picture><span class="logo-words"><b>STAYNAMIC</b><small>by Grenford</small></span></a>
+    <ul class="nav-mid"><li><a href="haeuser.html">Häuser</a></li><li><a href="vermieter.html">Für Vermieter</a></li><li><a href="preise.html">Preise</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html" aria-current="page">Kontakt</a></li></ul>
+    <div class="nav-r">
+      <a class="pill pill--coral" href="preise.html">Haus anmelden <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menü">
+  <button class="close" id="menuClose" aria-label="Menü schließen">×</button>
+  <a class="big" href="index.html">Start</a><a class="big" href="haeuser.html">Häuser</a><a class="big" href="vermieter.html">Für Vermieter</a><a class="big" href="preise.html">Preise</a><a class="big" href="ueber-uns.html">Über uns</a><a class="big" href="kontakt.html">Kontakt</a>
+  <div class="menu-foot cap-s"><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford ↗</a><a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/491724259087" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+</div>
+
+<main>
+<section class="phero phero--plain">
+  <img src="assets/img/usedom-kamin.webp" alt="">
+  <div class="phero-in">
+    <span class="cap-s">Kontakt</span>
+    <h1>Erzählen Sie uns<br><em>von Ihrem Haus.</em></h1>
+    <p class="lede">Kostenlos · 15 Minuten · ohne Verkaufsdruck</p>
+  </div>
+</section>
+
+<section class="sec wrap" aria-label="Kontaktwege">
+  <div class="cgrid">
+    <div>
+      <div class="direct">
+        <a href="https://calendar.app.google/AoUpJDbjDkck632D8" target="_blank" rel="noopener"><small>Termin</small><span>Gespräch buchen ↗</span></a>
+        <a href="https://wa.me/491724259087" target="_blank" rel="noopener"><small>WhatsApp</small><span>+49 172 425 9087</span></a>
+        <div><small>E-Mail</small><span>hello@staynamic.com</span></div>
+        <div><small>Büro</small><span>Kurfürstendamm 96<br>10709 Berlin</span></div>
+        <a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener"><small>Instagram</small><span>@staynamic ↗</span></a>
+      </div>
+    </div>
+    <form class="cf" id="cf" novalidate>
+      <div class="f2">
+        <label for="f-name">Ihr Name<input id="f-name" name="name" autocomplete="name"></label>
+        <label for="f-mail">E-Mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
+      </div>
+      <div class="f2">
+        <label for="f-house">Ihr Haus<input id="f-house" name="house" placeholder="z. B. Haus Seeblick, Usedom"></label>
+        <label for="f-pkg">Interesse
+          <select id="f-pkg" name="pkg">
+            <option value="Noch offen">Noch offen</option>
+            <option value="Marktplatz">Marktplatz · 299 € / 12 Monate</option>
+            <option value="Komplett-Einrichtung">Komplett-Einrichtung · 1.290 € einmalig</option>
+            <option value="Ich suche ein Haus">Ich suche ein Haus</option>
+          </select>
+        </label>
+      </div>
+      <label for="f-msg">Was macht Ihr Haus besonders?<textarea id="f-msg" name="message" placeholder="Lage, Stil, Gäste, Geschichte …"></textarea></label>
+      <button class="pill pill--coral" type="submit">Nachricht senden <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
+      <p class="form-note">Ihre Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.</p>
+      <div class="form-ok" id="formOk" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+<section class="know wrap" aria-label="Newsletter">
+  <h2>Neue Häuser <em>zuerst.</em></h2>
+  <p class="cap-s">Ein kurzer Gruß, wenn ein neues Haus auf STAYNAMIC einzieht.</p>
+  <form class="nl" novalidate><label class="sr" for="nl-mail" style="position:absolute;left:-9999px">E-Mail-Adresse</label><input id="nl-mail" type="email" placeholder="E-Mail-Adresse" autocomplete="email"><button type="submit" aria-label="Anmelden"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button></form>
+  <p class="nl-msg" aria-live="polite"></p>
+</section>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <ul><li><a href="haeuser.html">Häuser</a></li><li><a href="vermieter.html">Für Vermieter</a></li><li><a href="preise.html">Preise</a></li></ul>
+      <ul><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford</a></li></ul>
+      <span class="sep" aria-hidden="true"></span>
+      <ul><li><a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/people/Staynamic/61586529611025/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://wa.me/491724259087" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      <ul><li><a href="https://www.staynamic.com/legal#imprint" target="_blank" rel="noopener">Impressum</a></li><li><a href="https://www.staynamic.com/legal#privacy" target="_blank" rel="noopener">Datenschutz</a></li><li><a href="https://www.staynamic.com/legal#terms" target="_blank" rel="noopener">AGB</a></li></ul>
+    </div>
+    <div class="foot-brand">
+      <a class="logo-chip" href="index.html" aria-label="STAYNAMIC Startseite"><picture><source srcset="assets/brand/StaynamicLogo_128.webp" type="image/webp"><img src="assets/brand/StaynamicLogo_64.png" width="32" height="32" alt="STAYNAMIC Logo"></picture><span class="logo-words"><b>STAYNAMIC</b><small>by Grenford</small></span></a>
+      <a class="foot-gf" href="https://www.grenford.de/" target="_blank" rel="noopener"><img src="assets/brand/grenford-logo.webp" alt="" width="30" height="30" loading="lazy"><span>Ein Teil von Grenford<br>Boutique Real Estate Advisory</span></a>
+    </div>
+    <small class="copy">© 2026 STAYNAMIC · Kurfürstendamm 96, 10709 Berlin · hello@staynamic.com · Alle Preise netto zzgl. MwSt.</small>
+  </div>
+</footer>
+<div class="cursor-img" id="cursorImg" aria-hidden="true"><img alt=""></div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
