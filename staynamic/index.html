@@ -163,62 +163,212 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .manifest-foot p{font-size:1.0625rem;max-width:50ch}
 .manifest-foot .voice{font-size:1.5rem;color:var(--ink);line-height:1.35}
 
-/* ── CHAPTERS ── */
-.chapters{background:var(--night);padding-bottom:clamp(3rem,6vw,6rem)}
-.ch-intro{padding-block:clamp(5rem,9vw,8rem) 2rem}
-.ch-intro .eyebrow{color:var(--tide)}
-.ch-intro h2{font-family:var(--f-voice);font-size:var(--huge);line-height:1;color:#fff;margin-top:1.6rem;max-width:16ch}
-.ch-intro h2 em{color:var(--tide)}
-.ch{display:grid;align-items:center;gap:0;padding-block:clamp(2.5rem,5vw,4.5rem)}
-@media (min-width:960px){.ch{grid-template-columns:1.25fr 1fr}.ch.rev{grid-template-columns:1fr 1.25fr}.ch.rev .ch-media{order:2}}
-.ch-media{position:relative;aspect-ratio:5/4;overflow:hidden;max-width:100%}
-.ch-media>img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) brightness(.82);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.ch:hover .ch-media>img{transform:scale(1.03)}
-.ch-txt{padding:2.2rem 0 0}
-@media (min-width:960px){.ch-txt{padding:0 0 0 clamp(3rem,6vw,6rem)}.ch.rev .ch-txt{padding:0 clamp(3rem,6vw,6rem) 0 0}}
-.ch-no{font:italic 400 1.2rem var(--f-voice);color:var(--tide);display:flex;align-items:center;gap:1rem}
-.ch-no::after{content:"";flex:0 0 60px;height:1px;background:var(--hair)}
-.ch-txt h3{font-family:var(--f-voice);font-size:var(--big);line-height:1.02;color:#fff;margin-top:1.2rem}
-.ch-txt .lead{font:italic 1.35rem/1.4 var(--f-voice);color:var(--mist);margin-top:1.2rem;max-width:30ch}
-.ch-txt p.b{margin-top:1.2rem;max-width:44ch;font-size:.975rem}
-.ch-txt ul{list-style:none;margin:1.6rem 0 0;padding:0;max-width:44ch;border-top:1px solid var(--hair)}
-.ch-txt li{padding:.7rem 0;border-bottom:1px solid var(--hair);font-size:.9rem;color:#fff;display:flex;justify-content:space-between;gap:1rem}
-.ch-txt li span{font:500 .5625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--tide);padding-top:.35rem;white-space:nowrap}
-.ch-link{display:inline-block;margin-top:1.6rem;font:600 .6875rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-decoration:none;border-bottom:1px solid var(--tide);padding-bottom:.3rem}
-.ch-link:hover{color:var(--tide)}
-.posters{background:var(--deep);display:flex;align-items:center;justify-content:center}
-.ch-media.posters>img{width:31%;height:auto;aspect-ratio:1;object-fit:cover;filter:none;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)}
-.ch-media.posters>img:nth-child(1){transform:rotate(-6deg) translate(16%,6%)}
-.ch-media.posters>img:nth-child(2){transform:translateY(-4%);z-index:2;width:37%}
-.ch-media.posters>img:nth-child(3){transform:rotate(6deg) translate(-16%,6%)}
-.ch:hover .ch-media.posters>img:nth-child(2){transform:translateY(-7%)}
-.ch-media.posters>img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.eq{position:absolute;left:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);display:flex;align-items:flex-end;gap:3px;height:70px}
-.eq i{flex:1;background:rgba(255,255,255,.75);transform-origin:bottom;animation:eq 1.6s ease-in-out infinite alternate}
-@keyframes eq{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
-.media-tag{position:absolute;left:clamp(1rem,3vw,2rem);top:clamp(1rem,3vw,2rem);font:500 .5625rem var(--f-body);letter-spacing:.24em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.5);padding:.35rem .6rem;background:rgba(10,21,33,.35)}
-.scent{position:absolute;inset:0;pointer-events:none}
-.scent span{position:absolute;bottom:-10%;width:40%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);filter:blur(10px);animation:rise 9s ease-in-out infinite}
-.scent span:nth-child(2){left:35%;animation-delay:3s}.scent span:nth-child(3){left:65%;animation-delay:6s}
+/* ── PHONE (shared component) ── */
+.phone{position:relative;width:var(--pw,290px);aspect-ratio:9/19.3;background:#0b1118;border-radius:calc(var(--pw,290px)*.15);padding:calc(var(--pw,290px)*.035);box-shadow:0 0 0 1.5px #2a3542 inset,0 50px 90px -30px rgba(0,0,0,.75),0 20px 40px -20px rgba(0,0,0,.5)}
+.phone::before{content:"";position:absolute;right:-2px;top:22%;width:3px;height:12%;background:#2a3542;border-radius:2px}
+.ph-screen{container-type:inline-size;position:relative;width:100%;height:100%;border-radius:calc(var(--pw,290px)*.12);overflow:hidden;background:#111;font-family:system-ui,-apple-system,'Segoe UI',Inter,sans-serif;color:#fff}
+.island{position:absolute;z-index:20;top:2.2%;left:50%;transform:translateX(-50%);width:32%;height:3.6%;background:#000;border-radius:99px}
+.scr{position:absolute;inset:0;opacity:0;transform:translateY(4%) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.85)}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:16% 5% 0}
+.lock .date{font-size:calc(.72 * 5.93cqw);font-weight:500;opacity:.9}
+.lock .time{font-size:calc(4.1 * 5.93cqw);font-weight:300;letter-spacing:-.02em;line-height:1;margin-top:calc(.15 * 5.93cqw)}
+.notifs{width:100%;margin-top:auto;margin-bottom:22%;display:grid;gap:calc(.45 * 5.93cqw)}
+.notif{display:grid;grid-template-columns:11cqw 1fr;gap:calc(.55 * 5.93cqw);align-items:start;background:rgba(245,240,231,.22);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:6cqw;padding:calc(.6 * 5.93cqw) calc(.65 * 5.93cqw);font-size:calc(.66 * 5.93cqw);line-height:1.35}
+.notif img,.notif .ic{width:11cqw;height:11cqw;border-radius:3cqw;background:#fff;object-fit:contain;padding:2px}
+.notif b{display:flex;justify-content:space-between;font-size:calc(.68 * 5.93cqw);font-weight:600}
+.notif b span{font-weight:400;opacity:.7}
+.hero-phone .notif{animation:pop .7s cubic-bezier(.2,.8,.2,1.2) both}
+.hero-phone .notif:nth-child(1){animation-delay:.5s}.hero-phone .notif:nth-child(2){animation-delay:1.3s}
+@keyframes pop{from{transform:translateY(14px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.home-bar{position:absolute;bottom:1.6%;left:50%;transform:translateX(-50%);width:36%;height:4px;border-radius:4px;background:rgba(255,255,255,.85);z-index:20}
+/* app-like screens */
+.app{position:absolute;inset:0;background:#f5f0e7;color:#0f1c2a;display:flex;flex-direction:column;font-size:calc(.68 * 5.93cqw);line-height:1.4}
+.app-hero{position:relative;height:46%;flex:none}
+.app-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.app-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,21,33,.85),transparent 60%)}
+.app-hero .t{position:absolute;z-index:2;left:7%;right:7%;bottom:8%;color:#fff}
+.app-hero .t small{font-size:calc(.5 * 5.93cqw);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.app-hero .t strong{display:block;font:400 calc(1.35 * 5.93cqw)/1.05 var(--f-voice);margin-top:calc(.2 * 5.93cqw)}
+.app-hero .t em{font:italic calc(.85 * 5.93cqw) var(--f-voice);opacity:.85}
+.app-hero .bd{position:absolute;z-index:2;top:15%;left:7%;width:16cqw;height:16cqw;border-radius:50%;background:#fff;padding:2px}
+.app-body{padding:5% 7%;display:grid;gap:calc(.5 * 5.93cqw);align-content:start;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:calc(.3 * 5.93cqw)}
+.chips span{border:1px solid #d9cfbe;padding:calc(.2 * 5.93cqw) calc(.45 * 5.93cqw);font-size:calc(.56 * 5.93cqw);border-radius:99px}
+.app-btn{display:block;text-align:center;background:#1c4060;color:#fff;padding:calc(.65 * 5.93cqw);font-size:calc(.58 * 5.93cqw);letter-spacing:.16em;text-transform:uppercase;font-weight:600;border-radius:10px}
+.app-btn.line{background:none;color:#1c4060;border:1px solid #1c4060}
+.app-row{display:flex;justify-content:space-between;padding:calc(.45 * 5.93cqw) 0;border-bottom:1px solid #e2d8c7}
+.app-row span:first-child{color:#5b6672}
+.app-head{background:#106e8a;color:#fff;padding:16% 7% 5%;display:flex;gap:calc(.55 * 5.93cqw);align-items:center;flex:none}
+.app-head img{width:13cqw;height:13cqw;border-radius:50%;background:#fff;padding:2px}
+.app-head b{display:block;font:600 calc(.78 * 5.93cqw) var(--f-brand)}
+.app-head small{opacity:.8;font-size:calc(.56 * 5.93cqw)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:calc(.35 * 5.93cqw)}
+.tiles div{background:#fff;border-radius:10px;padding:calc(.5 * 5.93cqw) calc(.55 * 5.93cqw);font-size:calc(.58 * 5.93cqw);color:#5b6672}
+.tiles div b{display:block;font-size:calc(.68 * 5.93cqw);color:#0f1c2a}
+.bub{max-width:86%;padding:calc(.45 * 5.93cqw) calc(.6 * 5.93cqw);border-radius:12px;font-size:calc(.62 * 5.93cqw)}
+.bub.g{justify-self:end;background:#1c4060;color:#fff;border-bottom-right-radius:4px}
+.bub.b{background:#fff;border-bottom-left-radius:4px}
+.typing{display:inline-flex;gap:3px;background:#fff;padding:calc(.5 * 5.93cqw) calc(.6 * 5.93cqw);border-radius:12px;width:max-content}
+.typing i{width:5px;height:5px;border-radius:50%;background:#9aa4ae;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+/* wallet pass */
+.wallet{position:absolute;inset:0;background:#0b0f14;padding:15% 5% 0;display:flex;flex-direction:column;gap:calc(.5 * 5.93cqw)}
+.wallet .wl{font-size:calc(.6 * 5.93cqw);opacity:.6;padding:0 calc(.3 * 5.93cqw)}
+.pass{background:linear-gradient(160deg,#127a95,#0d5569);border-radius:16px;padding:calc(.9 * 5.93cqw) calc(.85 * 5.93cqw);color:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.pass-top{display:flex;align-items:center;gap:calc(.5 * 5.93cqw)}
+.pass-top img{width:12cqw;height:12cqw;border-radius:50%;background:#fff;padding:2px}
+.pass-top b{font:600 calc(.72 * 5.93cqw) var(--f-brand)}
+.pass-top span{margin-left:auto;font-size:calc(.52 * 5.93cqw);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(.6 * 5.93cqw) calc(.8 * 5.93cqw);margin-top:calc(1 * 5.93cqw)}
+.pass-grid small{display:block;font-size:calc(.48 * 5.93cqw);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.pass-grid strong{font-size:calc(.82 * 5.93cqw);font-weight:600}
+.pass-grid strong.big{font-size:calc(1.15 * 5.93cqw);letter-spacing:.2em}
+.qr{margin:calc(1 * 5.93cqw) auto calc(.2 * 5.93cqw);width:44%;aspect-ratio:1;background:#fff;border-radius:8px;padding:6%;display:grid;grid-template-columns:repeat(21,1fr)}
+.qr i{background:#0b0f14}.qr i.o{background:transparent}
+.pass-foot{text-align:center;font-size:calc(.5 * 5.93cqw);opacity:.75;margin-top:calc(.3 * 5.93cqw)}
+.pass.back{background:#e9e2d6;color:#0f1c2a;height:16px;padding:0;border-radius:16px 16px 0 0;margin-bottom:-.5rem;opacity:.6}
+/* now playing */
+.np{position:absolute;inset:0;overflow:hidden}
+.np-bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;filter:blur(30px) brightness(.55) saturate(1.3)}
+.np-in{position:relative;padding:18% 9% 0;display:flex;flex-direction:column;height:100%}
+.np-in small{font-size:calc(.52 * 5.93cqw);letter-spacing:.18em;text-transform:uppercase;opacity:.7;text-align:center}
+.np-art{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-top:calc(.8 * 5.93cqw);box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}
+.np-t{margin-top:calc(1 * 5.93cqw)}
+.np-t b{display:block;font-size:calc(.95 * 5.93cqw)}
+.np-t span{font-size:calc(.7 * 5.93cqw);opacity:.7}
+.np-bar{height:3px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:calc(.9 * 5.93cqw);overflow:hidden}
+.np-bar i{display:block;height:100%;width:38%;background:#fff;animation:prog 30s linear infinite}
+@keyframes prog{from{width:12%}to{width:96%}}
+.np-time{display:flex;justify-content:space-between;font-size:calc(.5 * 5.93cqw);opacity:.6;margin-top:calc(.3 * 5.93cqw)}
+.np-ctl{display:flex;justify-content:space-around;align-items:center;margin-top:calc(.8 * 5.93cqw)}
+.np-ctl svg{width:8cqw;height:8cqw;fill:#fff}
+.np-ctl svg.play{width:12cqw;height:12cqw}
+/* review */
+.stars{display:flex;gap:calc(.25 * 5.93cqw);font-size:calc(1.3 * 5.93cqw);color:#d8b071}
+.stars i{font-style:normal;animation:star .4s both}
+.scr.on .stars i:nth-child(1){animation-delay:.3s}.scr.on .stars i:nth-child(2){animation-delay:.45s}.scr.on .stars i:nth-child(3){animation-delay:.6s}.scr.on .stars i:nth-child(4){animation-delay:.75s}.scr.on .stars i:nth-child(5){animation-delay:.9s}
+@keyframes star{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.quote-box{background:#fff;border-radius:10px;padding:calc(.6 * 5.93cqw);font:italic calc(.85 * 5.93cqw)/1.35 var(--f-voice);color:#0f1c2a}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 40% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 10% 85%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 45%,#fff 50%,transparent 51%);background-size:100% 50%;animation:snow 8s linear infinite;opacity:.7}
+@keyframes snow{from{background-position:0 0}to{background-position:0 100%}}
+
+/* ── HERO with phone ── */
+.hero-grid{display:grid;gap:3rem;align-items:end}
+@media (min-width:1000px){.hero-grid{grid-template-columns:1.25fr .75fr;gap:4rem}}
+.hero-phone{display:flex;justify-content:center;perspective:1400px}
+.hero-phone .phone{--pw:clamp(230px,22vw,290px);transform:rotateY(-14deg) rotateX(4deg) rotateZ(2deg);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.hero-phone:hover .phone{transform:rotateY(-4deg) rotateX(2deg)}
+@media (max-width:999px){.hero-phone{display:none}}
+
+/* ── REISE (guided scroll, pinned phone) ── */
+.reise{position:relative;height:calc(7 * 85vh + 100vh);background:var(--night)}
+.reise-stick{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden}
+.reise-bg{position:absolute;inset:0}
+.reise-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);filter:saturate(.6) brightness(.42);transition:opacity 1.2s ease,transform 6s ease}
+.reise-bg img.on{opacity:1;transform:scale(1)}
+.reise-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,transparent 0%,rgba(10,21,33,.55) 70%),linear-gradient(90deg,rgba(10,21,33,.85),rgba(10,21,33,.2) 60%)}
+.reise .wrap{position:relative;z-index:2;height:100%;display:grid;align-items:center;gap:2rem}
+@media (min-width:960px){.reise .wrap{grid-template-columns:1fr auto 150px;gap:4rem}}
+.reise-head .eyebrow{color:var(--tide)}
+.reise-head h2{font-family:var(--f-voice);font-size:clamp(1.6rem,1rem + 1.6vw,2.4rem);line-height:1.1;color:#fff;margin-top:1rem;max-width:18ch}
+.steps-txt{display:grid;margin-top:2.4rem}
+.st{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.st.on{opacity:1;transform:none;pointer-events:auto}
+.st .when{font:500 .625rem var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--tide)}
+.st h3{font-family:var(--f-voice);font-size:clamp(2.2rem,1.4rem + 2.6vw,3.8rem);line-height:1;color:#fff;margin-top:.8rem;max-width:14ch}
+.st p{margin-top:1.1rem;max-width:40ch}
+.st .tag{display:inline-block;margin-top:1.3rem;font:600 .5625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.35);padding:.35rem .6rem}
+.reise-count{display:flex;align-items:center;gap:1rem;margin-top:2.4rem;font:400 1.1rem var(--f-voice);color:#fff;font-variant-numeric:tabular-nums}
+.reise-count .bar{flex:0 0 140px;height:1px;background:var(--hair);position:relative}
+.reise-count .bar i{position:absolute;left:0;top:0;bottom:0;background:#fff;width:calc(var(--rp,0) * 100%)}
+.reise-phone{perspective:1600px;display:flex;justify-content:center}
+.reise-phone .phone{--pw:clamp(220px,20vw,300px);transform:rotateY(calc(var(--tilt,0) * 1deg)) rotateX(3deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.reise-nav{list-style:none;margin:0;padding:0;display:none;gap:.2rem}
+@media (min-width:960px){.reise-nav{display:grid}}
+.reise-nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.7rem;padding:.4rem 0;font:500 .5625rem var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--mist-2);transition:color .3s}
+.reise-nav button::before{content:"";width:14px;height:1px;background:currentColor;transition:width .3s}
+.reise-nav button[aria-current="true"]{color:#fff}
+.reise-nav button[aria-current="true"]::before{width:30px}
+.reise-nav button:focus-visible{outline:2px solid var(--tide);outline-offset:3px}
+@media (max-width:959px){
+  .reise .wrap{grid-template-rows:auto 1fr;align-content:start;padding-top:1.2rem;gap:1rem}
+  .reise-head h2{display:none}
+  .steps-txt{margin-top:.6rem}
+  .st h3{font-size:1.75rem}.st p{font-size:.85rem;line-height:1.5;margin-top:.5rem}.st .tag{display:none}
+  .reise-count{display:none}
+  .reise-phone{align-self:start}
+  .reise-phone .phone{--pw:min(68vw,calc((100vh - 300px) * .466));transform:none}
+  .st p{display:none}
+}
+
+/* ── BENTO: die Marke dahinter ── */
+.bento-sec{background:var(--paper);padding-block:clamp(5rem,10vw,9rem)}
+.bento-sec .eyebrow{color:var(--sn-blue)}
+.bento-sec h2{font-family:var(--f-voice);font-size:var(--huge);line-height:1;color:var(--ink);margin-top:1.6rem;max-width:14ch}
+.bento-sec h2 em{color:var(--sn-blue)}
+.bento{display:grid;gap:12px;margin-top:3.5rem;grid-template-columns:1fr}
+@media (min-width:760px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:250px}
+  .b-poster{grid-column:1/3;grid-row:1/3}.b-sound{grid-column:3/5}.b-domain{grid-column:3/4}.b-badge{grid-column:4/5}.b-scent{grid-column:1/2}.b-merch{grid-column:2/3}.b-grid{grid-column:3/5}}
+.tile{position:relative;overflow:hidden;border-radius:22px;padding:1.5rem;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:var(--deep)}
+.tile h4{font:400 1.6rem/1.05 var(--f-voice)}
+.tile p{font-size:.85rem;margin-top:.4rem;color:var(--mist)}
+.tile small{position:absolute;top:1.2rem;left:1.4rem;font:500 .5625rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--tide);z-index:3}
+.tile>*{position:relative;z-index:2}
+.tile .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(.75) brightness(.55);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .fill{transform:scale(1.05)}
+.b-poster{background:#12283f;min-height:440px;cursor:pointer;justify-content:space-between}
+.b-poster button{all:unset;position:absolute;inset:0;z-index:4;cursor:pointer;border-radius:22px}
+.b-poster button:focus-visible{outline:2px solid var(--tide);outline-offset:-4px}
+.deck{position:relative;flex:1;margin:2.5rem 0 1rem}
+.deck img{position:absolute;left:50%;top:50%;width:min(62%,330px);aspect-ratio:1;object-fit:cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .8s cubic-bezier(.2,.8,.2,1),z-index 0s .3s}
+.deck img[data-pos="0"]{transform:translate(-50%,-50%) rotate(-2deg);z-index:3}
+.deck img[data-pos="1"]{transform:translate(-18%,-56%) rotate(7deg) scale(.9);z-index:2}
+.deck img[data-pos="2"]{transform:translate(-82%,-54%) rotate(-9deg) scale(.86);z-index:1}
+.hint{font:500 .5625rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--mist-2);display:flex;align-items:center;gap:.5rem}
+.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tide);animation:blink 1.6s infinite}
+.b-sound{background:linear-gradient(120deg,#0f2a3f,#1c4060)}
+.b-sound .eq{position:absolute;left:1.5rem;right:1.5rem;top:3.2rem;bottom:5.6rem;display:flex;align-items:flex-end;gap:3px;z-index:1}
+.b-sound .eq i{flex:1;background:rgba(255,255,255,.55);border-radius:2px;transform-origin:bottom;animation:eq 1.6s ease-in-out infinite alternate}
+@keyframes eq{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}
+.b-sound a{color:#fff;font-size:.8rem}
+@media (max-width:1079px){.b-sound .eq{position:relative;inset:auto;height:90px;margin:2rem 0 1.2rem}.b-sound{justify-content:flex-start}}
+.b-domain{background:#f0e9dd;color:var(--ink)}
+.b-domain small{color:var(--sn-blue)}
+.url{font:500 clamp(.8rem,.7rem + .25vw,.95rem) ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#fff;border-radius:99px;padding:.6rem .9rem;display:flex;align-items:center;gap:.5rem;white-space:nowrap;overflow:hidden}
+.url::before{content:"";width:10px;height:12px;flex:none;border:1.5px solid #5b6672;border-radius:2px;border-top-width:5px}
+.url span{border-right:2px solid var(--sn-blue);animation:caret 1s step-end infinite;overflow:hidden}
+@keyframes caret{50%{border-color:transparent}}
+.b-domain p{color:var(--ink-2)}
+.b-badge{background:#fff;color:var(--ink);align-items:center;justify-content:center;text-align:center}
+.b-badge img{width:62%;max-width:150px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.b-badge:hover img{transform:rotate(-12deg) scale(1.05)}
+.b-badge small{color:var(--sn-blue)}
+.b-badge p{color:var(--ink-2)}
+.b-scent .haze{position:absolute;inset:0;z-index:1;pointer-events:none}
+.b-scent .haze span{position:absolute;bottom:-20%;width:60%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(12px);animation:rise 8s ease-in-out infinite}
+.b-scent .haze span:nth-child(2){left:40%;animation-delay:4s}
 @keyframes rise{0%{transform:translateY(20%) scale(.8);opacity:0}40%{opacity:1}100%{transform:translateY(-60%) scale(1.2);opacity:0}}
-.mini-phone{position:absolute;right:8%;bottom:-8%;width:min(46%,230px);background:#0b131d;border-radius:30px;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
-.mp-s{background:var(--paper);border-radius:23px;overflow:hidden;color:var(--ink);font-size:.66rem;line-height:1.4}
-.mp-top{background:#106e8a;color:#fff;padding:1.4rem .8rem .8rem;display:flex;gap:.55rem;align-items:center}
-.mp-top img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px}
-.mp-top b{font:600 .78rem var(--f-brand);display:block}
-.mp-top small{opacity:.8}
-.mp-row{display:flex;justify-content:space-between;padding:.5rem .8rem;border-bottom:1px solid var(--sand)}
-.mp-row span:first-child{color:var(--ink-2)}
-.mp-chat{padding:.6rem .8rem .9rem;display:grid;gap:.35rem}
-.mp-chat div{padding:.4rem .55rem;max-width:88%}
-.mp-chat .g{justify-self:end;background:var(--sn-blue);color:#fff}
-.mp-chat .b{background:#fff;border:1px solid var(--sand)}
-.postcard{position:absolute;right:6%;bottom:8%;width:min(58%,300px);background:var(--paper);color:var(--ink);padding:1.1rem 1.2rem 1.2rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(-2.5deg)}
-.postcard small{font:500 .5rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-.postcard b{display:block;font:italic 500 1.3rem/1.15 var(--f-voice);margin:.35rem 0 .4rem}
-.postcard p{font-size:.72rem;color:var(--ink-2)}
-.postcard i{display:inline-block;margin-top:.7rem;font:600 .55rem var(--f-body);font-style:normal;letter-spacing:.18em;text-transform:uppercase;background:var(--sn-blue);color:#fff;padding:.4rem .6rem}
-@media (max-width:640px){.mini-phone{right:4%;bottom:4%;width:56%}.postcard{right:4%;width:76%}}
+.soon{display:inline-block;font:600 .5rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;background:var(--tide);color:var(--night);padding:.2rem .45rem;border-radius:99px;vertical-align:middle;margin-left:.4rem}
+.b-merch{background:#d8cbb6;color:var(--ink)}
+.b-merch small{color:var(--sn-blue)}
+.b-merch h4{font-size:1.9rem}
+.b-merch p{color:var(--ink-2)}
+.tag-cloud{position:absolute;inset:3rem 1.2rem auto;display:flex;flex-wrap:wrap;gap:.4rem;z-index:1}
+.tag-cloud span{background:#f5f0e7;border-radius:99px;padding:.35rem .7rem;font-size:.75rem;color:var(--ink)}
+.b-grid{background:var(--night)}
+.b-grid .mini{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;z-index:0;opacity:.55}
+.b-grid .mini img{width:100%;height:100%;object-fit:cover;border-radius:12px;filter:saturate(.7)}
+.b-grid::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,21,33,.92),rgba(10,21,33,.2))}
+
+/* namer notification */
+.pv-notif{max-width:520px;margin:1rem auto 0;display:grid;grid-template-columns:38px 1fr;gap:.7rem;align-items:center;background:rgba(245,240,231,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--hair);border-radius:18px;padding:.75rem .9rem;font:400 .8rem/1.4 system-ui,-apple-system,Inter,sans-serif;color:#fff}
+.pv-notif svg{width:38px;height:38px;border-radius:9px;background:#fbf8f2}
+.pv-notif b{display:flex;justify-content:space-between;font-weight:600}
+.pv-notif b span{font-weight:400;opacity:.6}
 
 /* ── HOUSES ── */
 .houses{background:var(--paper);color:var(--ink-2);padding-block:clamp(5rem,10vw,9rem)}
@@ -395,9 +545,9 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
     </a>
     <ul>
       <li><a href="#idee">Die Idee</a></li>
+      <li><a href="#reise">Gästereise</a></li>
       <li><a href="#marke">Die Marke</a></li>
       <li><a href="#haeuser">Häuser</a></li>
-      <li><a href="#name">Ihr Name</a></li>
       <li><a href="#pakete">Pakete</a></li>
     </ul>
     <div class="nav-r">
@@ -408,7 +558,7 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
     </div>
   </div>
   <nav class="mmenu" id="mmenu" hidden><div class="wrap"><ul>
-    <li><a href="#idee">Die Idee</a></li><li><a href="#marke">Die Marke</a></li><li><a href="#haeuser">Häuser</a></li><li><a href="#name">Ihr Name</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#kontakt">Marke anfragen</a></li><li><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford ↗</a></li>
+    <li><a href="#idee">Die Idee</a></li><li><a href="#reise">Gästereise</a></li><li><a href="#marke">Die Marke</a></li><li><a href="#haeuser">Häuser</a></li><li><a href="#name">Ihr Name</a></li><li><a href="#pakete">Pakete</a></li><li><a href="#kontakt">Marke anfragen</a></li><li><a href="https://www.grenford.de/" target="_blank" rel="noopener">Grenford ↗</a></li>
   </ul></div></nav>
 </header>
 
@@ -422,12 +572,31 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
     <div class="slide" data-cap="Unter Kiefern" data-place="Zirchow · Usedom"><img src="assets/img/usedom-kiefern.webp" alt="Weißes Reethaus unter Kiefern" loading="lazy"></div>
   </div>
   <div class="wrap">
-    <span class="eyebrow">STAYNAMIC · Hospitality Branding für Ferienhäuser</span>
-    <h1>Niemand erinnert sich an eine Unterkunft. <em>Aber an einen Ort mit Namen.</em></h1>
-    <p class="hero-lede">Wir machen aus Ferienhäusern Marken: mit Namen, Gesicht, Klang, Duft und einem digitalen Zuhause. Damit Gäste nicht irgendwo übernachten, sondern bei Ihnen ankommen und wiederkommen.</p>
-    <div class="hero-cta">
-      <a class="btn btn--light" href="#name">Ihr Haus benennen <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
-      <a class="btn btn--ghost" href="#idee">Die Idee ansehen</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">STAYNAMIC · Hospitality Branding für Ferienhäuser</span>
+        <h1>Niemand erinnert sich an eine Unterkunft. <em>Aber an einen Ort mit Namen.</em></h1>
+        <p class="hero-lede">Wir machen aus Ferienhäusern Marken: mit Namen, Gesicht und Klang, und mit einem festen Platz auf dem Gerät, das jeder Gast in der Hand hält.</p>
+        <div class="hero-cta">
+          <a class="btn btn--light" href="#reise">Die Gästereise erleben <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+          <a class="btn btn--ghost" href="#name">Ihr Haus benennen</a>
+        </div>
+      </div>
+      <div class="hero-phone" aria-label="Beispiel: Ihr Haus meldet sich auf dem Handy des Gastes">
+        <div class="phone"><div class="ph-screen">
+          <span class="island"></span>
+          <img class="wall" src="assets/img/achterwasser.webp" alt="">
+          <div class="lock">
+            <span class="date">Freitag, 12. Juni</span>
+            <span class="time">15:48</span>
+            <div class="notifs">
+              <div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>jetzt</span></b>Willkommen in Zirchow! Ihr Haus ist bereit, der Code für die Tür steht in Ihrer Gästemappe.</div></div>
+              <div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>vor 2 Std.</span></b>Die Sauna ist ab 18 Uhr vorgeheizt. Handtücher liegen im Flur.</div></div>
+            </div>
+          </div>
+          <span class="home-bar"></span>
+        </div></div>
+      </div>
     </div>
     <div class="hero-foot">
       <div class="dots" id="dots" role="group" aria-label="Bild wählen"></div>
@@ -479,91 +648,156 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
   </div>
 </section>
 
-<!-- ═══ CHAPTERS ═══ -->
-<section class="chapters" id="marke" aria-label="Woraus eine Marke besteht">
-  <div class="wrap ch-intro">
-    <span class="eyebrow">Woraus eine Marke besteht</span>
-    <h2>Fünf Dinge, die aus einem Haus <em class="voice">einen Ort machen.</em></h2>
-  </div>
+<!-- ═══ REISE: guided scroll ═══ -->
+<section class="reise" id="reise" aria-label="Die Gästereise in sieben Momenten">
+  <div class="reise-stick">
+    <div class="reise-bg" aria-hidden="true">
+      <img class="on" src="assets/img/usedom-haus.webp" alt="">
+      <img src="assets/img/achterwasser.webp" alt="" loading="lazy">
+      <img src="assets/img/usedom-tau.webp" alt="" loading="lazy">
+      <img src="assets/img/usedom-tisch.webp" alt="" loading="lazy">
+      <img src="assets/img/usedom-kamin.webp" alt="" loading="lazy">
+      <img src="assets/img/usedom-terrasse.webp" alt="" loading="lazy">
+      <img src="assets/img/usedom-kiefern.webp" alt="" loading="lazy">
+    </div>
+    <div class="wrap">
+      <div class="reise-head">
+        <span class="eyebrow">Die Gästereise</span>
+        <h2>Ihr Haus begleitet Gäste dort, wo sie ohnehin sind: auf ihrem Handy.</h2>
+        <div class="steps-txt" id="stepsTxt">
+          <div class="st on"><span class="when">01 · Vor der Buchung</span><h3>Gefunden werden. Unter eigenem Namen.</h3><p>Eine eigene Landingpage statt eines Thumbnails. Ihr Haus erzählt seine Geschichte und nimmt Direktanfragen an, ohne Plattformprovision.</p><span class="tag">LAND</span></div>
+          <div class="st"><span class="when">02 · Drei Tage vor Anreise</span><h3>Vorfreude statt Funkstille.</h3><p>Anreise-Tipps, Check-in-Infos und der Link zur Gästemappe kommen automatisch und in Ihrem Ton.</p><span class="tag">EXPAND · REACH</span></div>
+          <div class="st"><span class="when">03 · Ankunft</span><h3>Alles für die Ankunft, auf einen Blick.</h3><p>Check-in-Zeit, Adresse und Türcode als Anreise-Pass. Kein Suchen in Mails, kein Anruf aus der Einfahrt.</p><span class="tag">GUIDE</span></div>
+          <div class="st"><span class="when">04 · Der erste Abend</span><h3>Antworten, bevor das Telefon klingelt.</h3><p>Der KI-Concierge kennt Ihr Haus: Sauna, WLAN, Müll, der beste Fisch am Hafen. Rund um die Uhr, in der Sprache des Gastes.</p><span class="tag">GUIDE</span></div>
+          <div class="st"><span class="when">05 · Am Kamin</span><h3>Ihr Haus hat einen Klang.</h3><p>Ein eigens komponierter Soundtrack, auf Spotify und YouTube. Gäste hören ihn im Urlaub und zu Hause wieder.</p><span class="tag">Add-on · Soundtrack</span></div>
+          <div class="st"><span class="when">06 · Nach der Abreise</span><h3>Der beste Moment für eine Bewertung.</h3><p>Ein persönlicher Dank am Tag danach, die Bitte um eine Bewertung und ein Grund, direkt wiederzukommen.</p><span class="tag">EXPAND · REACH</span></div>
+          <div class="st"><span class="when">07 · Im Winter</span><h3>Der Sommer kommt zurück.</h3><p>Saisonale Grüße und Social-Media-Posts halten Ihr Haus präsent, bis der nächste Urlaub geplant wird. Aus Gästen werden Stammgäste.</p><span class="tag">EXPAND · REACH</span></div>
+        </div>
+        <div class="reise-count" aria-hidden="true"><span id="rNum">01</span><span class="bar"><i></i></span><span>07</span></div>
+      </div>
 
-  <div class="wrap">
-    <article class="ch">
-      <div class="ch-media posters">
-        <img src="assets/img/poster-villa-tibu.webp" alt="Poster Villa Tibu" loading="lazy">
-        <img src="assets/img/poster-beach-house.webp" alt="Poster Beach House Usedom, Boheme Getaway" loading="lazy">
-        <img src="assets/img/poster-kuhhaut.webp" alt="Poster Chalet Kuhhaut, Hüttenzauber am Großvenediger" loading="lazy">
-      </div>
-      <div class="ch-txt">
-        <span class="ch-no">I · Der Name</span>
-        <h3>Ein Gesicht, das man wiedererkennt.</h3>
-        <p class="lead">Aus „Ferienhaus mit Sauna“ wird Beach House Usedom.</p>
-        <p class="b">Wir entwickeln Namen, Logo, Farben, Schrift und Bildwelt für Ihr Haus, bis hin zum Poster, das Gäste fotografieren.</p>
-        <ul><li>Name &amp; Claim <span>Identität</span></li><li>Logo, Farben, Schrift <span>Branding</span></li><li>Poster &amp; Bildwelt <span>Auftritt</span></li></ul>
-      </div>
-    </article>
-
-    <article class="ch rev">
-      <div class="ch-media">
-        <img src="assets/img/usedom-kamin.webp" alt="Wohnzimmer mit Kaminofen im Beach House Usedom" loading="lazy">
-        <span class="media-tag">Ihr Haus auf Spotify</span>
-        <div class="eq" id="eq" aria-hidden="true"></div>
-      </div>
-      <div class="ch-txt">
-        <span class="ch-no">II · Der Klang</span>
-        <h3>Den Meeresblick kann man nicht einpacken. Die Musik schon.</h3>
-        <p class="lead">Ihre Unterkunft hat ein Album.</p>
-        <p class="b">Ein eigens komponierter Soundtrack, von echten Produzenten und nicht generiert. Veröffentlicht auf Spotify und YouTube, gespielt am Kamin, im Willkommensvideo und zu Hause, wenn der nächste Urlaub geplant wird.</p>
-        <a class="ch-link" href="https://www.staynamic.com/examples-soundtracks" target="_blank" rel="noopener">Soundtracks anhören ↗</a>
-      </div>
-    </article>
-
-    <article class="ch">
-      <div class="ch-media">
-        <img src="assets/img/usedom-sauna.webp" alt="Holzsauna im Beach House Usedom" loading="lazy">
-        <div class="scent" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span class="media-tag">Bald verfügbar</span>
-      </div>
-      <div class="ch-txt">
-        <span class="ch-no">III · Der Duft</span>
-        <h3>Der Moment, in dem die Tür aufgeht.</h3>
-        <p class="lead">Ein Signature Scent, nur für Ihr Haus.</p>
-        <p class="b">Entwickelt mit einem spezialisierten Parfüm-Atelier. Gäste verbinden den Duft mit ihrem Aufenthalt und nehmen ihn als Kerze mit nach Hause.</p>
-        <a class="ch-link" href="#kontakt" data-topic="Signature Scent">Vormerken lassen</a>
-      </div>
-    </article>
-
-    <article class="ch rev">
-      <div class="ch-media">
-        <img src="assets/img/usedom-tisch.webp" alt="Gedeckter Esstisch im Beach House Usedom" loading="lazy">
-        <div class="mini-phone" aria-hidden="true"><div class="mp-s">
-          <div class="mp-top"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom</b><small>Ihre Gästemappe</small></div></div>
-          <div class="mp-row"><span>WLAN</span><span>BeachHouse-Gast</span></div>
-          <div class="mp-row"><span>Check-out</span><span>10:00</span></div>
-          <div class="mp-chat"><div class="g">Wie heizt man die Sauna an?</div><div class="b">Schalter neben der Tür, 45 Min. vorheizen. Handtücher liegen im Flur.</div></div>
+      <div class="reise-phone" aria-hidden="true">
+        <div class="phone"><div class="ph-screen">
+          <span class="island"></span>
+          <!-- 1 landing -->
+          <div class="scr on"><div class="app">
+            <div class="app-hero"><img class="bg" src="assets/img/usedom-haus.webp" alt=""><img class="bd" src="assets/img/logo-beach-house.webp" alt=""><div class="t"><small>Zirchow · Usedom</small><strong>Beach House Usedom</strong><em>Boheme Getaway</em></div></div>
+            <div class="app-body">
+              <div class="chips"><span>Reetdach</span><span>Sauna</span><span>Kamin</span><span>Achterwasser</span></div>
+              <p>Ein reetgedecktes Haus im Fischerdorf, zwischen Kiefern und Wasser.</p>
+              <span class="app-btn">Direkt anfragen</span>
+              <span class="app-btn line">Galerie ansehen</span>
+            </div>
+          </div></div>
+          <!-- 2 lock notification -->
+          <div class="scr"><img class="wall" src="assets/img/achterwasser.webp" alt=""><div class="lock"><span class="date">Dienstag, 9. Juni</span><span class="time">08:12</span>
+            <div class="notifs"><div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>jetzt</span></b>Noch 3 Tage bis Zirchow ☀ Ihre Anreise-Tipps und der Weg zum Haus sind da.</div></div>
+            <div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>gestern</span></b>Fahrräder stehen für Sie im Schuppen bereit.</div></div></div></div></div>
+          <!-- 3 wallet pass -->
+          <div class="scr"><div class="wallet"><span class="wl">Anreise-Pass</span><div class="pass back"></div><div class="pass">
+            <div class="pass-top"><img src="assets/img/logo-beach-house.webp" alt=""><b>Beach House Usedom</b><span>Ankunft</span></div>
+            <div class="pass-grid"><div><small>Gast</small><strong>Familie Becker</strong></div><div><small>Anreise</small><strong>Fr 12.06.</strong></div><div><small>Check-in</small><strong>ab 16:00</strong></div><div><small>Türcode</small><strong class="big">4711</strong></div></div>
+            <div class="qr" id="qr"></div>
+            <div class="pass-foot">Fischerallee 4 · Zirchow · Usedom</div>
+          </div></div></div>
+          <!-- 4 concierge -->
+          <div class="scr"><div class="app">
+            <div class="app-head"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom</b><small>Gästemappe · Concierge</small></div></div>
+            <div class="app-body">
+              <div class="tiles"><div><b>WLAN</b>BeachHouse-Gast</div><div><b>Sauna</b>45 Min. vorheizen</div><div><b>Check-out</b>bis 10:00</div><div><b>Tipps</b>12 Orte</div></div>
+              <div class="bub g">Wo gibt es heute Abend frischen Fisch?</div>
+              <div class="bub b">Die Räucherei am Hafen Rankwitz, 10 Min. mit dem Rad. Sie hat bis 19 Uhr geöffnet. Soll ich Ihnen den Weg zeigen?</div>
+              <span class="typing"><i></i><i></i><i></i></span>
+            </div>
+          </div></div>
+          <!-- 5 now playing -->
+          <div class="scr"><div class="np"><img class="np-bg" src="assets/img/poster-beach-house.webp" alt=""><div class="np-in">
+            <small>Läuft gerade · Wohnzimmer</small>
+            <img class="np-art" src="assets/img/poster-beach-house.webp" alt="">
+            <div class="np-t"><b>Boheme Getaway</b><span>Beach House Usedom</span></div>
+            <div class="np-bar"><i></i></div><div class="np-time"><span>1:24</span><span>3:52</span></div>
+            <div class="np-ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></div>
+          </div></div></div>
+          <!-- 6 review -->
+          <div class="scr"><div class="app">
+            <div class="app-head"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Danke für Ihren Besuch</b><small>Beach House Usedom</small></div></div>
+            <div class="app-body">
+              <p style="font-size:.78rem;font-weight:600">Wie war Ihr Aufenthalt in Zirchow?</p>
+              <div class="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div>
+              <div class="quote-box">„Die Sauna nach dem Strand, abends der Kamin. Wir kommen wieder.“</div>
+              <span class="app-btn">Bewertung abgeben</span>
+              <p style="color:#5b6672">Für Stammgäste: Ihr Wunschtermin direkt beim Gastgeber.</p>
+            </div>
+          </div></div>
+          <!-- 7 winter -->
+          <div class="scr"><img class="wall" src="assets/img/usedom-kiefern.webp" alt="" style="filter:brightness(.5) saturate(.4) hue-rotate(170deg)"><span class="snow"></span><div class="lock"><span class="date">Sonntag, 17. Januar</span><span class="time">19:30</span>
+            <div class="notifs"><div class="notif"><img src="assets/img/logo-beach-house.webp" alt=""><div><b>Beach House Usedom <span>jetzt</span></b>Der Sommer kommt zurück nach Zirchow. Ihre Lieblingswoche im Juni ist noch frei.</div></div>
+            <div class="notif"><span class="ic" style="display:grid;place-items:center;color:#c13584;font-weight:700">◎</span><div><b>beachhouse.usedom <span>2 Std.</span></b>hat einen neuen Beitrag geteilt: Winterlicht am Achterwasser.</div></div></div></div></div>
+          <span class="home-bar"></span>
         </div></div>
       </div>
-      <div class="ch-txt">
-        <span class="ch-no">IV · Das Zuhause im Netz</span>
-        <h3>Eine eigene Adresse statt eines Thumbnails.</h3>
-        <p class="lead">Und eine Gästemappe, die Fragen beantwortet, bevor das Telefon klingelt.</p>
-        <p class="b">Ihre Landingpage erzählt die Geschichte des Hauses und nimmt Direktanfragen an. Vor Ort öffnet ein QR-Code die digitale Gästemappe mit KI-Concierge, rund um die Uhr, ohne App.</p>
-        <ul><li>Landingpage, SEO-optimiert, eigene Domain <span>LAND</span></li><li>Digitale Gästemappe mit KI-Concierge <span>GUIDE</span></li><li>Deutsch &amp; Englisch <span>inklusive</span></li></ul>
-      </div>
-    </article>
 
-    <article class="ch">
-      <div class="ch-media">
-        <img src="assets/img/usedom-terrasse.webp" alt="Terrasse mit Grill und Sonnenschirm" loading="lazy">
-        <div class="postcard" aria-hidden="true"><small>Beach House Usedom · Newsletter</small><b>Der Sommer kommt zurück nach Zirchow.</b><p>Ihre Lieblingswoche ist noch frei. Für frühere Gäste halten wir sie bis Freitag.</p><i>Direkt buchen</i></div>
-      </div>
-      <div class="ch-txt">
-        <span class="ch-no">V · Die Erinnerung</span>
-        <h3>Damit der Urlaub nicht an der Haustür endet.</h3>
-        <p class="lead">Aus Gästen werden Stammgäste.</p>
-        <p class="b">REACH schreibt in Ihrem Ton: vor der Anreise mit Vorfreude, nach der Abreise mit Dank und der Bitte um eine Bewertung, das Jahr über mit saisonalen Grüßen und Posts für Social Media.</p>
-        <ul><li>Vor- und Nach-Aufenthalts-Mails <span>EXPAND</span></li><li>Saisonale Newsletter &amp; Social Posts <span>EXPAND</span></li><li>Merchandise: Caps, Handtücher, Kerzen <span>Bald</span></li></ul>
-      </div>
-    </article>
+      <ol class="reise-nav" id="rNav">
+        <li><button type="button" aria-current="true">Buchung</button></li>
+        <li><button type="button">Vorfreude</button></li>
+        <li><button type="button">Ankunft</button></li>
+        <li><button type="button">Erster Abend</button></li>
+        <li><button type="button">Klang</button></li>
+        <li><button type="button">Bewertung</button></li>
+        <li><button type="button">Winter</button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BENTO: die Marke dahinter ═══ -->
+<section class="bento-sec" id="marke" aria-label="Die Marke dahinter">
+  <div class="wrap">
+    <span class="eyebrow">Die Marke dahinter</span>
+    <h2>Alles, was aus einem Haus <em class="voice">einen Ort macht.</em></h2>
+    <div class="bento">
+      <article class="tile b-poster">
+        <small>Name · Gesicht · Bildwelt</small>
+        <div class="deck" id="deck">
+          <img data-pos="0" src="assets/img/poster-beach-house.webp" alt="Poster Beach House Usedom">
+          <img data-pos="1" src="assets/img/poster-kuhhaut.webp" alt="Poster Chalet Kuhhaut">
+          <img data-pos="2" src="assets/img/poster-villa-tibu.webp" alt="Poster Villa Tibu">
+        </div>
+        <div><h4>Aus „Ferienhaus mit Sauna“ wird Beach House Usedom.</h4><p>Name, Claim, Logo, Farben und Poster, die Gäste fotografieren.</p><span class="hint" style="margin-top:.8rem">Tippen zum Blättern</span></div>
+        <button type="button" id="deckBtn" aria-label="Nächstes Poster zeigen"></button>
+      </article>
+      <article class="tile b-sound">
+        <small>Soundtrack</small>
+        <div class="eq" id="eq" aria-hidden="true"></div>
+        <div><h4>Ihr Haus hat ein Album.</h4><p>Komponiert von echten Produzenten, veröffentlicht auf Spotify &amp; YouTube. <a href="https://www.staynamic.com/examples-soundtracks" target="_blank" rel="noopener">Anhören ↗</a></p></div>
+      </article>
+      <article class="tile b-domain">
+        <small>Eigene Domain</small>
+        <div class="url" aria-label="Beispieladresse"><span id="urlTxt">beach-house-usedom.de</span></div>
+        <p style="margin-top:.7rem">Eine Adresse, die man weitersagt.</p>
+      </article>
+      <article class="tile b-badge">
+        <small>Logo</small>
+        <img src="assets/img/logo-beach-house.webp" alt="Logo Beach House Usedom">
+        <p style="margin-top:.6rem">Ein Zeichen für Tür, Tasse und Feed.</p>
+      </article>
+      <article class="tile b-scent">
+        <img class="fill" src="assets/img/usedom-sauna.webp" alt="" loading="lazy">
+        <div class="haze" aria-hidden="true"><span></span><span></span></div>
+        <small>Signature Scent</small>
+        <div><h4>Der Moment, wenn die Tür aufgeht. <span class="soon">Bald</span></h4></div>
+      </article>
+      <article class="tile b-merch">
+        <small>Merchandise</small>
+        <div class="tag-cloud" aria-hidden="true"><span>Cap</span><span>Strandtuch</span><span>Duftkerze</span><span>Tasse</span><span>Tote Bag</span></div>
+        <div><h4>Ein Stück Zirchow für zu Hause. <span class="soon">Bald</span></h4></div>
+      </article>
+      <article class="tile b-grid">
+        <div class="mini" aria-hidden="true"><img src="assets/img/usedom-anker.webp" alt="" loading="lazy"><img src="assets/img/usedom-schlafen.webp" alt="" loading="lazy"><img src="assets/img/usedom-terrasse.webp" alt="" loading="lazy"><img src="assets/img/usedom-kamin.webp" alt="" loading="lazy"></div>
+        <small>Social Media · REACH</small>
+        <div><h4>Posts und Mails, die nach Ihrem Haus klingen.</h4><p>Automatisch erstellt aus Ihren Bildern und Ihrer Geschichte.</p></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -660,6 +894,7 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
         <svg class="pv-badge" id="pv-badge" viewBox="0 0 200 200" role="img" aria-label="Logo-Skizze"></svg>
         <div class="pv-txt"><small id="pv-place">Usedom</small><b id="pv-name">Haus Seeblick</b><span id="pv-claim">Boheme Getaway an der Küste</span></div>
       </div>
+      <div class="pv-notif" aria-live="polite"><svg id="pv-icon" viewBox="0 0 200 200" aria-hidden="true"></svg><div><b><span id="pv-nname" style="opacity:1;font-weight:600">Haus Seeblick</span><span>jetzt</span></b>Willkommen! Ihre Gästemappe ist bereit.</div></div>
       <p class="pv-note">Eine erste Skizze. Ihre echte Marke entsteht im Gespräch mit Ihnen.</p>
     </div>
   </div>
@@ -765,7 +1000,7 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
         <p class="tag">Aus Ferienhäusern werden Orte mit Namen.</p>
         <a class="foot-gf" href="https://www.grenford.de/" target="_blank" rel="noopener"><img src="assets/brand/grenford-logo.webp" alt="" width="34" height="34" loading="lazy"><span>Ein Teil von Grenford<br>Boutique Real Estate Advisory</span></a>
       </div>
-      <div><h5>STAYNAMIC</h5><ul><li><a href="#idee">Die Idee</a></li><li><a href="#marke">Die Marke</a></li><li><a href="#haeuser">Häuser</a></li><li><a href="#pakete">Pakete</a></li></ul></div>
+      <div><h5>STAYNAMIC</h5><ul><li><a href="#idee">Die Idee</a></li><li><a href="#reise">Gästereise</a></li><li><a href="#marke">Die Marke</a></li><li><a href="#haeuser">Häuser</a></li><li><a href="#pakete">Pakete</a></li></ul></div>
       <div><h5>Kontakt</h5><ul><li>hello@staynamic.com</li><li><a href="https://wa.me/491724259087" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/staynamic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/people/Staynamic/61586529611025/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
       <div><h5>Rechtliches</h5><ul><li><a href="https://www.staynamic.com/legal#imprint" target="_blank" rel="noopener">Impressum</a></li><li><a href="https://www.staynamic.com/legal#privacy" target="_blank" rel="noopener">Datenschutz</a></li><li><a href="https://www.staynamic.com/legal#terms" target="_blank" rel="noopener">AGB</a></li></ul></div>
     </div>
@@ -809,6 +1044,30 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
   for(var i=0;i<48;i++){h+='<i style="height:'+(30+Math.round(Math.abs(Math.sin(i*.7))*70))+'%;animation-delay:-'+(i*97%1600)+'ms;animation-duration:'+(900+(i*53%900))+'ms"></i>';}
   eq.innerHTML=h;
 
+  /* reise: guided scroll */
+  var reise=$('reise'),sts=[].slice.call(document.querySelectorAll('#stepsTxt .st')),scrs=[].slice.call(document.querySelectorAll('.reise-phone .scr')),
+      bgs=[].slice.call(document.querySelectorAll('.reise-bg img')),navB=[].slice.call(document.querySelectorAll('#rNav button')),rIdx=-1,N=sts.length;
+  function rSet(i){if(i===rIdx)return;rIdx=i;
+    [sts,scrs,bgs].forEach(function(list){list.forEach(function(el,j){el.classList.toggle('on',j===i);});});
+    navB.forEach(function(b,j){b.setAttribute('aria-current',String(j===i));});
+    $('rNum').textContent=('0'+(i+1)).slice(-2);
+    reise.querySelector('.reise-phone .phone').style.setProperty('--tilt',(i%2?10:-12));}
+  function rScroll(){var r=reise.getBoundingClientRect(),h=reise.offsetHeight-innerHeight;var p=Math.min(1,Math.max(0,-r.top/(h||1)));
+    reise.style.setProperty('--rp',p.toFixed(3));rSet(Math.min(N-1,Math.floor(p*N*0.999)));}
+  addEventListener('scroll',rScroll,{passive:true});addEventListener('resize',rScroll);rScroll();
+  navB.forEach(function(b,j){b.addEventListener('click',function(){var h=reise.offsetHeight-innerHeight;scrollTo({top:reise.offsetTop+h*(j+.5)/N,behavior:reduce?'auto':'smooth'});});});
+  /* qr pattern (decorative, deterministic) */
+  var q='',seed=7;for(var k=0;k<441;k++){var x=k%21,y=Math.floor(k/21);var finder=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+    var on;if(finder){var fx=x>13?x-14:x,fy=y>13?y-14:y;on=(fx===0||fx===6||fy===0||fy===6)||(fx>=2&&fx<=4&&fy>=2&&fy<=4);}else{seed=(seed*1103515245+12345)&0x7fffffff;on=(seed>>16)%2===0;}
+    q+='<i'+(on?'':' class="o"')+'></i>';}
+  $('qr').innerHTML=q;
+  /* poster deck easter egg */
+  var deck=[].slice.call(document.querySelectorAll('#deck img'));
+  $('deckBtn').addEventListener('click',function(){deck.forEach(function(im){im.dataset.pos=String((+im.dataset.pos+2)%3);});});
+  /* domain typing */
+  var urls=['beach-house-usedom.de','chalet-kuhhaut.at','haus-seeblick.de'],ui=0,ut=$('urlTxt');
+  if(!reduce)setInterval(function(){ui=(ui+1)%urls.length;var target=urls[ui],n=0;ut.textContent='';var iv=setInterval(function(){n++;ut.textContent=target.slice(0,n);if(n>=target.length)clearInterval(iv);},70);},4200);
+
   /* name your house */
   var looks={
     kueste:{img:'assets/img/usedom-haus.webp',c:'#106e8a',a:'#d9693f',phrase:'an der Küste',icon:'M64 0 q12-10 24 0 t24 0 t24 0',fill:false,off:16},
@@ -841,7 +1100,7 @@ form.cf{background:#fff;border:1px solid var(--sand);padding:clamp(1.5rem,4vw,2.
       '<text font-family="Poppins,sans-serif" font-weight="600" font-size="8.5" letter-spacing="3" fill="'+L.a+'" dy="-3"><textPath href="#arcB" startOffset="50%" text-anchor="middle">'+esc(M.ring)+'</textPath></text>'+
       lines.map(function(l,i){return '<text x="100" y="'+(y0+i*(fs+3))+'" text-anchor="middle" font-family="'+M.fam.replace(/"/g,'')+'" font-style="'+M.style+'" font-weight="'+M.weight+'" font-size="'+fs+'" fill="'+L.c+'">'+esc(l)+'</text>';}).join('')+
       '<path d="'+L.icon+'" transform="translate(0,'+iconY+')" fill="'+(L.fill?L.a:'none')+'" stroke="'+L.a+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    $('pv-badge').innerHTML=svg;$('pv-badge').setAttribute('aria-label','Logo-Skizze für '+name);
+    $('pv-badge').innerHTML=svg;$('pv-icon').innerHTML=svg.replace(/arcT/g,'arcT2').replace(/arcB/g,'arcB2');$('pv-nname').textContent=name;$('pv-badge').setAttribute('aria-label','Logo-Skizze für '+name);
   }
   $('nf').addEventListener('input',render);$('nf').addEventListener('change',render);
   $('nf').addEventListener('submit',function(e){e.preventDefault();});
