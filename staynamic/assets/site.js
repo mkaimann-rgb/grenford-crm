@@ -72,7 +72,7 @@
   var fb=$$('.filters button');
   if(fb.length){
     function filt(v){fb.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===v));});
-      $$('.hcard[data-r]').forEach(function(c){c.hidden=!(v==='alle'||c.dataset.r===v);});}
+      var shown=0;$$('.hcard[data-r]').forEach(function(c){c.hidden=!(v==='alle'||c.dataset.r===v);if(!c.hidden)shown++;});var en=$('#emptyNote');if(en)en.hidden=shown>0;}
     fb.forEach(function(b){b.addEventListener('click',function(){filt(b.dataset.f);try{history.replaceState(null,'','#'+b.dataset.f);}catch(e){}});});
     var h=(location.hash||'').slice(1);if(h&&fb.some(function(b){return b.dataset.f===h;}))filt(h);
   }

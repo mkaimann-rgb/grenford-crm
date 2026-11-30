@@ -1,37 +1,41 @@
-<!--{"title":"Häuser","desc":"Ferienhäuser mit Charakter auf STAYNAMIC, direkt beim Gastgeber gebucht. Von der Ostsee bis in die Alpen.","nav":"haeuser"}-->
+<!--{"title": "Ferienhäuser & Ferienwohnungen direkt beim Gastgeber", "desc": "Ferienhäuser und Ferienwohnungen mit eigenem Namen an Küste, in den Alpen, an Seen und in Städten Europas. Ohne Umweg direkt beim Gastgeber anfragen und buchen.", "nav": "haeuser", "crumb": "Häuser", "jsonld": [{"@type": "ItemList", "name": "Häuser auf STAYNAMIC", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beach House Usedom", "url": "https://www.staynamic.com/haus-beach-house-usedom.html"}, {"@type": "ListItem", "position": 2, "name": "Chalet Kuhhaut", "url": "https://www.staynamic.com/haeuser.html#berge"}]}]}-->
 <section class="phero phero--plain">
   <img src="assets/img/achterwasser.webp" alt="">
   <div class="phero-in">
-    <span class="cap-s">Der STAYNAMIC Marktplatz</span>
+    {{CRUMBS}}
     <h1>Häuser <em>mit Namen.</em></h1>
-    <p class="lede">Jedes Haus mit eigener Website und einem Gastgeber, bei dem Sie direkt buchen.</p>
+    <p class="lede">Ferienhäuser und Ferienwohnungen in Europa – jedes mit eigener Website und einem Gastgeber, bei dem Sie direkt buchen.</p>
   </div>
 </section>
 
 <section class="sec wrap" aria-label="Alle Häuser">
   <div class="filters" role="group" aria-label="Nach Landschaft filtern">
     <button type="button" data-f="alle" aria-pressed="true">Alle</button>
-    <button type="button" data-f="ostsee" aria-pressed="false">Ostsee</button>
-    <button type="button" data-f="alpen" aria-pressed="false">Alpen</button>
+    <button type="button" data-f="kueste" aria-pressed="false">Küste &amp; Meer</button>
+    <button type="button" data-f="berge" aria-pressed="false">Berge &amp; Alpen</button>
+    <button type="button" data-f="seen" aria-pressed="false">Seen</button>
+    <button type="button" data-f="staedte" aria-pressed="false">Städte</button>
+    <button type="button" data-f="land" aria-pressed="false">Land &amp; Natur</button>
   </div>
   <div class="hgrid">
-    <a class="hcard" data-r="ostsee" href="haus-beach-house-usedom.html">
+    <a class="hcard" data-r="kueste" href="haus-beach-house-usedom.html">
       <img src="assets/img/usedom-haus.webp" alt="Beach House Usedom" loading="lazy">
-      <div class="top"><img src="assets/img/logo-beach-house.webp" alt=""><span>Ostsee</span></div>
+      <div class="top"><img src="assets/img/logo-beach-house.webp" alt=""><span>Küste · Ostsee</span></div>
       <div class="bot"><small>Zirchow · Usedom</small><h3>Beach House Usedom</h3><p>Reetdach, Sauna, Kamin, Achterwasser.</p></div>
     </a>
-    <a class="hcard" data-r="alpen" href="kontakt.html?haus=Chalet%20Kuhhaut">
+    <a class="hcard" data-r="berge" href="kontakt.html?haus=Chalet%20Kuhhaut">
       <img src="assets/img/kuhhaut-balkon.webp" alt="Chalet Kuhhaut" loading="lazy">
-      <div class="top"><img src="assets/img/poster-kuhhaut.webp" alt="" style="object-fit:cover;padding:0"><span>Alpen</span></div>
+      <div class="top"><img src="assets/img/poster-kuhhaut.webp" alt="" style="object-fit:cover;padding:0"><span>Berge · Alpen</span></div>
       <div class="bot"><small>Großvenediger</small><h3>Chalet Kuhhaut</h3><p>Altholz, Kamin, Bergblick.</p></div>
     </a>
     <a class="hcard hcard--you" href="preise.html">
       <h3>Ihr Haus<br>gehört hierher.</h3>
-      <p>Marktplatz, eigene Website und Werbung auf unseren Kanälen.</p>
+      <p>Ferienhaus, Chalet oder Stadtapartment: Marktplatz, eigene Website und Werbung auf unseren Kanälen.</p>
       <span class="pill">299 € netto / 12 Monate {{ARROW}}</span>
     </a>
   </div>
-  <p class="fine">Neue Häuser kommen laufend dazu. Melden Sie sich für den Newsletter an, um sie zuerst zu sehen.</p>
+  <p class="fine" id="emptyNote" hidden>In dieser Landschaft ist noch kein Haus online. Neue Häuser kommen laufend dazu – oder melden Sie Ihr eigenes an.</p>
+  <p class="fine">Neue Häuser kommen laufend dazu. Alle Regionen finden Sie unter <a href="reiseziele.html" style="color:#fff">Reiseziele</a>.</p>
 </section>
 
 <section class="stack" aria-label="Häuser im Porträt">
