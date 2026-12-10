@@ -1,4 +1,4 @@
-# GRENFORD Renovation Memo · Angebotsvergleich (erste Runde) – Projekt „Zweiklang“, EFH mit Anbau in Berlin-Zehlendorf. 22 Seiten.
+# GRENFORD Renovation Memo · Angebotsvergleich (erste Runde) – „Schreber Zwei“, EFH mit Anbau in Berlin-Zehlendorf. 22 Seiten.
 # Adressat: der mit dem Verkauf beauftragte Makler und seine Kaufinteressenten (Sie-Form); Objektadresse bewusst ohne Straße.
 # Quellen: Angebot A 2026-00501.1 vom 04.12.2026 inkl. Begleitmail (erster Entwurf), Kostenindikation B BF-I886MW vom
 # 10.12.2026, GRENFORD-LV Rev. 09 vom 01.12.2026, Energiebedarfsausweis vom 19.03.2026, Bauaktarchiv (1937/1967–68).
@@ -36,22 +36,22 @@ BEDARF_B = 10699.00 + 13962.00 + 29669.64
 OPT_B = [("Außenliegender Sonnenschutz", 7696.00), ("Alternative Flächenheizung", 15408.00), ("Photovoltaikanlage", 14040.00),
          ("Batteriespeicher", 6240.00), ("Alternative Wärmeerzeugung · Differenz", 35650.00), ("Neue Dacheindeckung", 34300.00)]
 
-ADR = ["Projekt Zweiklang", "14167 Berlin-Zehlendorf"]
-meta = {"titel": "GRENFORD Renovation Memo – Projekt Zweiklang", "fusszeile": "GRENFORD PROJECTS / PROJEKT ZWEIKLANG · RENOVATION MEMO · VERTRAULICH",
-        "ausgabe": "GRENFORD_Renovation_Memo_Projekt_Zweiklang.pdf", "redaktionsstand": "10.12.2026", "agb_stand": "10.12.2026",
+ADR = ["Schreber Zwei", "14167 Berlin-Zehlendorf"]
+meta = {"titel": "GRENFORD Renovation Memo – Schreber Zwei", "fusszeile": "GRENFORD PROJECTS / SCHREBER ZWEI · RENOVATION MEMO · VERTRAULICH",
+        "ausgabe": "GRENFORD_Renovation_Memo_Schreber_Zwei.pdf", "redaktionsstand": "10.12.2026", "agb_stand": "10.12.2026",
         "bereich": "projects", "typo": "sans", "dokument": "Renovation Memo"}
 FB = "Quelle: Angebot A vom 04.12.2026 (erster Entwurf), Kostenindikation B vom 10.12.2026, GRENFORD-LV Rev. 09; GRENFORD-Auswertung."
 S = []
 
 # ---------------- Vorspann
 S.append({"modul": "titel", "id": "titel", "bild": "haus.jpg", "bild_pos": "center 45%", "dachzeile": "Renovation Memo · Angebotsvergleich",
-  "vertraulich": ["Für Kauf-", "interessenten"], "titel": ["PROJEKT", "ZWEIKLANG"], "untertitel": ["Ein Haus,", "zwei Wohnungen"],
+  "vertraulich": ["Für Kauf-", "interessenten"], "titel": ["SCHREBER", "ZWEI"], "untertitel": ["Ein Haus,", "zwei Wohnungen"],
   "kurz": ["Kernsanierung mit zweiter Wohneinheit", "Zwei Angebote, ein drittes folgt", "Was die Sanierung realistisch kostet"],
   "adresse": ADR,
   "kennzahlen": [["ca. 145 m²", "Wohnfläche*"], ["2 + 1", "Angebote"], ["365–441 Tsd. €", "netto"], ["Dez. 2026", "Erste Runde"]],
   "hinweis": "* rechnerisch aus der Plansammlung, unbestätigt · drittes Angebot (C) ausstehend"})
 S.append({"modul": "inhalt", "id": "inhalt", "bereich": "vor", "bild": "haus.jpg", "bild_pos": "center 40%", "ueberblick": "Ihr Überblick",
-  "claim": ["Das Potenzial,", "klar beziffert"], "marke": "Projekt Zweiklang · Renovation Memo", "text": ["So führt Sie das Memo", "durch die erste Runde"],
+  "claim": ["Das Potenzial,", "klar beziffert"], "marke": "Schreber Zwei · Renovation Memo", "text": ["So führt Sie das Memo", "durch die erste Runde"],
   "adresse": ADR,
   "kapitel": [{"titel": "Vorwort und Stand auf einen Blick", "sub": "Persönliche Einordnung und Zwischenergebnis", "seiten": ["vorwort", "blick"]},
               {"titel": "Das Konzept", "sub": "Sanierungsziele, offene Entscheidungen und Prozess", "seiten": ["wuensche"]},
@@ -259,7 +259,7 @@ S.append({"modul": "kontakt", "id": "kontakt", "bereich": "nach", "bild": "haus.
                ["Besichtigung und Aufmaß", "Ich stimme die Termine mit Ihnen und allen drei Baupartnern ab; danach liegen belastbare Mengen und Befunde vor."],
                ["Angebotsupdate", "Mit dem Angebot von C und den überarbeiteten Angeboten von A und B folgt das zweite Memo – auf Wunsch zugeschnitten auf die Ziele eines Käufers."]]})
 S.append({"modul": "ueber", "id": "ueber", "bereich": "nach", "bild": "haus.jpg", "bild_pos": "center"})
-S.append({"modul": "recht", "id": "recht", "bereich": "nach", "dachzeile": "GRENFORD Projects · Projekt Zweiklang", "schrift": 8.8, "zeile": 12.8,
+S.append({"modul": "recht", "id": "recht", "bereich": "nach", "dachzeile": "GRENFORD Projects · Schreber Zwei", "schrift": 8.8, "zeile": 12.8,
   "intro": ["Dieses Memo zeigt Kaufinteressenten den Sanierungsaufwand. Woher die Zahlen stammen, welche Rollen gelten und wie Sie das Memo nutzen dürfen, ist hier offengelegt.",
             "Es ersetzt keine Rechts-, Steuer-, Energie- oder Bauberatung und enthält keine Referenz- oder Bonitätsprüfung der Baupartner."],
   "bloecke": [["Kosten und Beratung", "Makler und Kaufinteressenten zahlen GRENFORD kein Honorar. Auch nach der Entscheidung für eine Baufirma bleibt die Beratung kostenlos; ich begleite die künftigen Eigentümer bis zur Fertigstellung. GRENFORD wird für die Vermittlung vom beauftragten Baupartner vergütet. Ob und wen sie beauftragen, entscheiden allein die künftigen Eigentümer."],

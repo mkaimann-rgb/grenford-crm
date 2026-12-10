@@ -1,8 +1,8 @@
 {
  "meta": {
-  "titel": "GRENFORD Renovation Memo – Projekt Zweiklang",
-  "fusszeile": "GRENFORD PROJECTS / PROJEKT ZWEIKLANG · RENOVATION MEMO · VERTRAULICH",
-  "ausgabe": "GRENFORD_Renovation_Memo_Projekt_Zweiklang.pdf",
+  "titel": "GRENFORD Renovation Memo – Schreber Zwei",
+  "fusszeile": "GRENFORD PROJECTS / SCHREBER ZWEI · RENOVATION MEMO · VERTRAULICH",
+  "ausgabe": "GRENFORD_Renovation_Memo_Schreber_Zwei.pdf",
   "redaktionsstand": "10.12.2026",
   "agb_stand": "10.12.2026",
   "bereich": "projects",
@@ -24,8 +24,8 @@
     "interessenten"
    ],
    "titel": [
-    "PROJEKT",
-    "ZWEIKLANG"
+    "SCHREBER",
+    "ZWEI"
    ],
    "untertitel": [
     "Ein Haus,",
@@ -37,7 +37,7 @@
     "Was die Sanierung realistisch kostet"
    ],
    "adresse": [
-    "Projekt Zweiklang",
+    "Schreber Zwei",
     "14167 Berlin-Zehlendorf"
    ],
    "kennzahlen": [
@@ -71,13 +71,13 @@
     "Das Potenzial,",
     "klar beziffert"
    ],
-   "marke": "Projekt Zweiklang · Renovation Memo",
+   "marke": "Schreber Zwei · Renovation Memo",
    "text": [
     "So führt Sie das Memo",
     "durch die erste Runde"
    ],
    "adresse": [
-    "Projekt Zweiklang",
+    "Schreber Zwei",
     "14167 Berlin-Zehlendorf"
    ],
    "kapitel": [
@@ -1711,7 +1711,7 @@
    "modul": "recht",
    "id": "recht",
    "bereich": "nach",
-   "dachzeile": "GRENFORD Projects · Projekt Zweiklang",
+   "dachzeile": "GRENFORD Projects · Schreber Zwei",
    "schrift": 8.8,
    "zeile": 12.8,
    "intro": [
