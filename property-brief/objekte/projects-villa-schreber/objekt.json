@@ -101,7 +101,7 @@
      "sub": "Bestand, Bauakte, Energie und Grundrisse",
      "seiten": [
       "bestand",
-      "plaene"
+      "plaene-2"
      ]
     },
     {
@@ -489,45 +489,37 @@
    "modul": "raster",
    "id": "plaene",
    "kopf": "Planungsgrundlage",
-   "dachzeile": "Grundrisse aus den Verkaufsunterlagen",
-   "titel": "Erdgeschoss und Obergeschoss",
+   "dachzeile": "Bestandsplan nach Bauakte · bemaßt",
+   "titel": "Erdgeschoss mit Anbau",
    "bloecke": [
     {
      "typ": "bild",
      "x": 51,
      "y": 420,
-     "w": 300,
-     "h": 330,
-     "bild": "plan-eg.png",
+     "w": 600,
+     "h": 336,
+     "bild": "plan-eg-bemasst.png",
      "contain": true,
      "weiss": true,
-     "pad": 6,
-     "titel": "Erdgeschoss mit Anbau und Garage"
-    },
-    {
-     "typ": "bild",
-     "x": 366,
-     "y": 420,
-     "w": 280,
-     "h": 330,
-     "bild": "plan-og.png",
-     "contain": true,
-     "weiss": true,
-     "pad": 6,
-     "titel": "Obergeschoss"
+     "pad": 8,
+     "titel": "Erdgeschoss · Hauptwohnung und Anbau (künftige 2. WE)"
     },
     {
      "typ": "kv",
-     "x": 670,
+     "x": 676,
      "y": 420,
-     "w": 186,
-     "kw": 70,
+     "w": 180,
+     "kw": 62,
      "schrift": 8.2,
-     "titel": "Flächen laut Plansammlung",
+     "titel": "Flächen · Skizzenwerte",
      "zeilen": [
       [
        "EG",
-       "104,70 m²"
+       "104,70 m² Wohnfläche"
+      ],
+      [
+       "davon Anbau",
+       "41,75 m², künftige 2. WE"
       ],
       [
        "OG",
@@ -540,30 +532,74 @@
       [
        "KG",
        "93,40 m² Grundfläche"
-      ],
-      [
-       "Anbau",
-       "41,75 m², künftige 2. WE"
       ]
      ]
     },
     {
      "typ": "text",
-     "x": 670,
+     "x": 676,
      "y": "folgt",
      "abstand": 16,
-     "w": 186,
+     "w": 180,
      "box": true,
      "schrift": 8,
      "absaetze": [
       [
+       "Lichte Höhen:",
+       "EG 2,50 m, Anbau 2,75 m, Wohnhalle mit Luftraum über 3,50 m."
+      ],
+      [
        "Planstand:",
-       "nicht maßstäblich, keine bestätigte Wohnflächenberechnung. Historische und jüngere Pläne weichen im OG voneinander ab."
+       "Wohnflächen nach WoFlV als Skizzenwerte, nicht bestätigt."
       ]
      ]
     }
    ],
-   "quelle": "Grundrisse aus den Verkaufsunterlagen, auf die Planfläche zugeschnitten; Flächen laut Plansammlung vom 28.11.2026 (GRENFORD-LV Rev. 09). Kein örtliches Aufmaß."
+   "quelle": "Bestandspläne nach Bauakte (Stand 28.11.2026), von GRENFORD digital überarbeitet und eingefärbt. Skizzen nach Bestandsunterlagen: kein Aufmaß, keine Bauvorlage, nicht maßstäblich; Maße in cm, Flächen als Skizzenwerte vor Ort prüfen."
+  },
+  {
+   "modul": "raster",
+   "id": "plaene-2",
+   "kopf": "Planungsgrundlage",
+   "dachzeile": "Bestandspläne nach Bauakte · bemaßt",
+   "titel": "Kellergeschoss und Obergeschoss",
+   "bloecke": [
+    {
+     "typ": "bild",
+     "x": 51,
+     "y": 420,
+     "w": 520,
+     "h": 336,
+     "bild": "plan-kg.png",
+     "contain": true,
+     "weiss": true,
+     "pad": 8,
+     "titel": "Kellergeschoss · Heizraum, Öltank, Zufahrt"
+    },
+    {
+     "typ": "bild",
+     "x": 590,
+     "y": 420,
+     "w": 266,
+     "h": 270,
+     "bild": "plan-og-bemasst.png",
+     "contain": true,
+     "weiss": true,
+     "pad": 8,
+     "titel": "Obergeschoss · nur Umriss"
+    },
+    {
+     "typ": "text",
+     "x": 590,
+     "y": 128,
+     "w": 266,
+     "schrift": 7.8,
+     "absaetze": [
+      "Raumaufteilung im OG nicht lesbar; lichte Höhe 2,30 m laut Schnitt 1967. Der Anbau ist nicht unterkellert."
+     ]
+    }
+   ],
+   "quelle": "Bestandspläne nach Bauakte (Stand 28.11.2026), von GRENFORD digital überarbeitet und eingefärbt. Skizzen nach Bestandsunterlagen: kein Aufmaß, keine Bauvorlage, nicht maßstäblich; Maße in cm, Flächen als Skizzenwerte vor Ort prüfen."
   },
   {
    "modul": "raster",

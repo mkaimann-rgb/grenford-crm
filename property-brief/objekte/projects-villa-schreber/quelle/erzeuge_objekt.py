@@ -57,7 +57,7 @@ S.append({"modul": "inhalt", "id": "inhalt", "bereich": "vor", "bild": "haus.jpg
   "adresse": ADR,
   "kapitel": [{"titel": "Vorwort und Stand auf einen Blick", "sub": "Persönliche Einordnung und Zwischenergebnis", "seiten": ["vorwort", "blick"]},
               {"titel": "Das Konzept", "sub": "Sanierungsziele, offene Entscheidungen und Prozess", "seiten": ["wuensche"]},
-              {"titel": "Das Haus", "sub": "Bestand, Bauakte, Energie und Grundrisse", "seiten": ["bestand", "plaene"]},
+              {"titel": "Das Haus", "sub": "Bestand, Bauakte, Energie und Grundrisse", "seiten": ["bestand", "plaene-2"]},
               {"titel": "Die Angebote", "sub": "Zwei Angebote im Porträt, Varianten EH 70 / EH 55", "seiten": ["angebot-a", "varianten"]},
               {"titel": "Die Analyse", "sub": "Kosten, Verlauf, bereinigter Vergleich, Matrix, Zahlung", "seiten": ["kosten", "zahlung"]},
               {"titel": "Der Weg zur Entscheidung", "sub": "Klärung vor der nächsten Runde und SWOT-Analyse", "seiten": ["klaerung", "einschaetzung"]},
@@ -127,15 +127,21 @@ S.append({"modul": "raster", "id": "hausdaten", "kopf": "Bauakte und Energie", "
     {"typ": "bild", "x": 51, "y": 236, "w": 640, "h": 154, "bild": "ansicht-1967.png", "contain": True, "weiss": True, "pad": 4,
      "titel": "Ansichten Norden und Osten, Bauantrag Wohnraumerweiterung 1967"}],
   "quelle": "Bauaktarchiv (Bauantrag 1937, Erweiterung 1967/68), Planausschnitt ohne Schriftfeld; Energiebedarfsausweis vom 19.03.2026. Tatsächlicher Zustand und spätere Änderungen sind nicht geprüft."})
-S.append({"modul": "raster", "id": "plaene", "kopf": "Planungsgrundlage", "dachzeile": "Grundrisse aus den Verkaufsunterlagen", "titel": "Erdgeschoss und Obergeschoss",
+S.append({"modul": "raster", "id": "plaene", "kopf": "Planungsgrundlage", "dachzeile": "Bestandsplan nach Bauakte · bemaßt", "titel": "Erdgeschoss mit Anbau",
   "bloecke": [
-    {"typ": "bild", "x": 51, "y": 420, "w": 300, "h": 330, "bild": "plan-eg.png", "contain": True, "weiss": True, "pad": 6, "titel": "Erdgeschoss mit Anbau und Garage"},
-    {"typ": "bild", "x": 366, "y": 420, "w": 280, "h": 330, "bild": "plan-og.png", "contain": True, "weiss": True, "pad": 6, "titel": "Obergeschoss"},
-    {"typ": "kv", "x": 670, "y": 420, "w": 186, "kw": 70, "schrift": 8.2, "titel": "Flächen laut Plansammlung",
-     "zeilen": [["EG", "104,70 m²"], ["OG", "39,88 m², nur Umriss"], ["Summe", "ca. 144,58 m²"], ["KG", "93,40 m² Grundfläche"], ["Anbau", "41,75 m², künftige 2. WE"]]},
-    {"typ": "text", "x": 670, "y": "folgt", "abstand": 16, "w": 186, "box": True, "schrift": 8,
-     "absaetze": [["Planstand:", "nicht maßstäblich, keine bestätigte Wohnflächenberechnung. Historische und jüngere Pläne weichen im OG voneinander ab."]]}],
-  "quelle": "Grundrisse aus den Verkaufsunterlagen, auf die Planfläche zugeschnitten; Flächen laut Plansammlung vom 28.11.2026 (GRENFORD-LV Rev. 09). Kein örtliches Aufmaß."})
+    {"typ": "bild", "x": 51, "y": 420, "w": 600, "h": 336, "bild": "plan-eg-bemasst.png", "contain": True, "weiss": True, "pad": 8, "titel": "Erdgeschoss · Hauptwohnung und Anbau (künftige 2. WE)"},
+    {"typ": "kv", "x": 676, "y": 420, "w": 180, "kw": 62, "schrift": 8.2, "titel": "Flächen · Skizzenwerte",
+     "zeilen": [["EG", "104,70 m² Wohnfläche"], ["davon Anbau", "41,75 m², künftige 2. WE"], ["OG", "39,88 m², nur Umriss"], ["Summe", "ca. 144,58 m²"], ["KG", "93,40 m² Grundfläche"]]},
+    {"typ": "text", "x": 676, "y": "folgt", "abstand": 16, "w": 180, "box": True, "schrift": 8,
+     "absaetze": [["Lichte Höhen:", "EG 2,50 m, Anbau 2,75 m, Wohnhalle mit Luftraum über 3,50 m."], ["Planstand:", "Wohnflächen nach WoFlV als Skizzenwerte, nicht bestätigt."]]}],
+  "quelle": "Bestandspläne nach Bauakte (Stand 28.11.2026), von GRENFORD digital überarbeitet und eingefärbt. Skizzen nach Bestandsunterlagen: kein Aufmaß, keine Bauvorlage, nicht maßstäblich; Maße in cm, Flächen als Skizzenwerte vor Ort prüfen."})
+S.append({"modul": "raster", "id": "plaene-2", "kopf": "Planungsgrundlage", "dachzeile": "Bestandspläne nach Bauakte · bemaßt", "titel": "Kellergeschoss und Obergeschoss",
+  "bloecke": [
+    {"typ": "bild", "x": 51, "y": 420, "w": 520, "h": 336, "bild": "plan-kg.png", "contain": True, "weiss": True, "pad": 8, "titel": "Kellergeschoss · Heizraum, Öltank, Zufahrt"},
+    {"typ": "bild", "x": 590, "y": 420, "w": 266, "h": 270, "bild": "plan-og-bemasst.png", "contain": True, "weiss": True, "pad": 8, "titel": "Obergeschoss · nur Umriss"},
+    {"typ": "text", "x": 590, "y": 128, "w": 266, "schrift": 7.8,
+     "absaetze": ["Raumaufteilung im OG nicht lesbar; lichte Höhe 2,30 m laut Schnitt 1967. Der Anbau ist nicht unterkellert."]}],
+  "quelle": "Bestandspläne nach Bauakte (Stand 28.11.2026), von GRENFORD digital überarbeitet und eingefärbt. Skizzen nach Bestandsunterlagen: kein Aufmaß, keine Bauvorlage, nicht maßstäblich; Maße in cm, Flächen als Skizzenwerte vor Ort prüfen."})
 
 # ---------------- Die Angebote
 def angebot(pid, buchst, unter, titel, intro, zeilen, xs, klaeren, summe, netto, art):
