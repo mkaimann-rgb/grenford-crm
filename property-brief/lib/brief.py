@@ -1103,7 +1103,7 @@ def b_spanne(b):
     n = len(b['items']); st = b.get('abstand', 26)
     v = lo
     while v <= hi:
-        s += VL(X(v), y + 4, y - st * n + 6, '#e7e2da', .5) + T(X(v) - 20, y - st * n - 2, 'N', 7.4, 9, GREY, f'{v} €', w=40, extra='text-align:center')
+        s += VL(X(v), y + 4, y - st * n + 6, '#e7e2da', .5) + T(X(v) - 20, y - st * n - 2, 'N', 7.4, 9, GREY, f'{v}' + b.get('einheit', ' €'), w=40, extra='text-align:center')
         v += step
     for lab, a, z, txt, *kind in b['items']:
         h_ = kind and kind[0] == 'h'
