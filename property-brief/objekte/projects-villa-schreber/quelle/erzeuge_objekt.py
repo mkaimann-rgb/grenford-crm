@@ -60,7 +60,7 @@ S.append({"modul": "inhalt", "id": "inhalt", "bereich": "vor", "bild": "haus.jpg
               {"titel": "Das Haus", "sub": "Bestand, Bauakte, Energie und Grundrisse", "seiten": ["bestand", "plaene"]},
               {"titel": "Die Angebote", "sub": "Zwei Angebote im Porträt, Varianten EH 70 / EH 55", "seiten": ["angebot-a", "varianten"]},
               {"titel": "Die Analyse", "sub": "Kosten, Verlauf, bereinigter Vergleich, Matrix, Zahlung", "seiten": ["kosten", "zahlung"]},
-              {"titel": "Der Weg zur Entscheidung", "sub": "Klärung, Angebot C und Einschätzung", "seiten": ["klaerung", "einschaetzung"]},
+              {"titel": "Der Weg zur Entscheidung", "sub": "Klärung vor der nächsten Runde und SWOT-Analyse", "seiten": ["klaerung", "einschaetzung"]},
               {"titel": "Kontakt und Anhang", "sub": "Nächster Schritt, GRENFORD, Transparenz und AGB", "seiten": ["kontakt", "agb"]}]})
 S.append({"modul": "vorwort", "id": "vorwort", "bereich": "vor", "dachzeile": "Persönlich für Sie", "titel": "Ein Haus, zwei Wohnungen, ein Plan",
   "gruss": "Ihr Marco Kaimann",
@@ -244,13 +244,27 @@ S.append({"modul": "raster", "id": "klaerung", "kopf": "Klärung vor der nächst
     {"typ": "text", "x": 51, "y": "folgt", "abstand": 20, "w": 805, "box": True, "schrift": 8.6,
      "absaetze": [["Gemeinsame Basis:", "Budgetrahmen und EH-Ziel festlegen, Schadstoff- und Feuchteprüfung, Tragwerk bei Eingriffen, Genehmigung der zweiten Wohneinheit (Baugenehmigungspflicht nach § 59 BauO Bln, Stand 12/2026) sowie Energieberatung und Förderfähigkeit. Ergebnisse gelten erst nach schriftlicher Rückmeldung der Baupartner."]]}],
   "quelle": FB + " Begleitmail A vom 04.12.2026."})
-S.append({"modul": "raster", "id": "einschaetzung", "kopf": "Einschätzung", "dachzeile": "Nach der ersten Runde · für Ihre Kaufinteressenten", "titel": "Realistischer Rahmen: 490–540 Tsd. € brutto",
+S.append({"modul": "raster", "id": "einschaetzung", "kopf": "SWOT-Analyse", "dachzeile": "Villa Schreber · Sanierung mit zweiter Wohneinheit",
+  "titel": "Realistischer Rahmen: 490–540 Tsd. € brutto",
+  "intro": "Stärken und Schwächen liegen im Haus und in den vorliegenden Angeboten, Chancen und Risiken im Vorhaben. Die Analyse wird mit dem Angebot von C aktualisiert.",
   "bloecke": [
-    {"typ": "matrix", "x": 51, "y": 412, "w": 805, "h": 336, "schrift": 9.0,
-     "zellen": [{"titel": "Baupartner A · niedrigste Summe", "akzent": True, "punkte": [["Für A spricht", "die niedrigste Summe, Parkett, Kellerabdichtung im Preis und 5 Jahre Gewährleistung."], ["Zu klären:", "Entwurf ohne EH-Varianten und zweite WE; Bindung an eine Förderzusage."], [e(A, 2), "brutto, bereinigt " + e(A_ber * MWST) + "."]]},
-                {"titel": "Baupartner B · vollständigste Gliederung", "punkte": [["Für B spricht", "die vollständige Gliederung nach LV, beide EH-Varianten, zweite WE und Planungsbudget."], ["Aber:", "unverbindlicher Richtwert; Kellerabdichtung nur als Bedarf, Vinyl statt Parkett."], [e(B, 2), "brutto für EH 70."]]},
-                {"titel": "Baupartner C · Angebot folgt", "punkte": [["Angekündigt,", "noch nicht eingereicht."], ["Wir ergänzen", "C im Angebotsupdate mit derselben Auswertung."], ["Bis dahin", "keine Vorentscheidung."]]},
-                {"titel": "Für Kaufinteressenten", "akzent": True, "punkte": [["01 · Konzept besprechen", "EH 70 oder EH 55, zweite Wohneinheit, eigener Budgetrahmen."], ["02 · Besichtigung", "mit den Baupartnern: Aufmaß und Befund vor Ort."], ["03 · Angebotsupdate", "mit drei vergleichbaren Angeboten als Grundlage für Kauf und Finanzierung."]]}]}],
+    {"typ": "matrix", "x": 51, "y": 372, "w": 805, "h": 300, "schrift": 8.6, "zeilen_titel": ["Intern", "Extern"], "spalten_titel": ["Hilfreich", "Hinderlich"],
+     "zellen": [{"titel": "Stärken", "akzent": True, "punkte": [
+                   ["Solide Substanz:", "Massivbau von 1937, Bauakte mit Statik und Genehmigung des Anbaus vollständig."],
+                   ["Zwei Wohnungen angelegt:", "Anbau mit Bad und eigenem Zugang als Basis der zweiten Wohneinheit."],
+                   ["Kosten beziffert:", f"zwei Angebote mit Wärmepumpe, vergleichbar {t(br(A_ber))}–{t(br(B_ber))} Tsd. € brutto."]]},
+                {"titel": "Schwächen", "punkte": [
+                   ["Energie:", "Effizienzklasse G, 244,19 kWh/(m²·a), Ölheizung."],
+                   ["Mengen offen:", "KG und OG nur teilweise bemaßt, Wohnfläche nicht bestätigt."],
+                   ["Noch unverbindlich:", "A ist ein erster Entwurf ohne EH-Varianten und zweite Wohneinheit, B ein Richtwert."]]},
+                {"titel": "Chancen", "akzent": True, "punkte": [
+                   ["Energetischer Sprung:", "von G auf Effizienzhaus 70 oder 55; EH 55 kostet bei B nur 23.623,55 € brutto mehr."],
+                   ["Zweite Wohneinheit:", "Raum für Mehrgenerationen, Homeoffice oder Vermietung."],
+                   ["Wettbewerb:", "Angebot C folgt; Förderfähigkeit über Energieberatung prüfen."]]},
+                {"titel": "Risiken", "punkte": [
+                   ["Befund:", f"Bedarfsleistungen bis {e(br(BEDARF_B))} brutto (Tragwerk, Schadstoffe, Kellerabdichtung)."],
+                   ["Genehmigung:", "zweite Wohneinheit baugenehmigungspflichtig (§ 59 BauO Bln, Stand 12/2026)."],
+                   ["Vertrag:", "A bindet den Vertrag an eine Förderzusage; Endpreis erst nach Aufmaß."]]}]}],
   "quelle": "Keine Referenz- oder Bonitätsprüfung der Baupartner; kein Angebot ist als passender Endpreis bestätigt. Die künftigen Eigentümer beauftragen direkt; GRENFORD übernimmt keine Bauleitung und keine Abnahme."})
 
 # ---------------- Anhang

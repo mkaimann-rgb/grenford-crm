@@ -122,7 +122,7 @@
     },
     {
      "titel": "Der Weg zur Entscheidung",
-     "sub": "Klärung, Angebot C und Einschätzung",
+     "sub": "Klärung vor der nächsten Runde und SWOT-Analyse",
      "seiten": [
       "klaerung",
       "einschaetzung"
@@ -1580,85 +1580,94 @@
   {
    "modul": "raster",
    "id": "einschaetzung",
-   "kopf": "Einschätzung",
-   "dachzeile": "Nach der ersten Runde · für Ihre Kaufinteressenten",
+   "kopf": "SWOT-Analyse",
+   "dachzeile": "Villa Schreber · Sanierung mit zweiter Wohneinheit",
    "titel": "Realistischer Rahmen: 490–540 Tsd. € brutto",
+   "intro": "Stärken und Schwächen liegen im Haus und in den vorliegenden Angeboten, Chancen und Risiken im Vorhaben. Die Analyse wird mit dem Angebot von C aktualisiert.",
    "bloecke": [
     {
      "typ": "matrix",
      "x": 51,
-     "y": 412,
+     "y": 372,
      "w": 805,
-     "h": 336,
-     "schrift": 9.0,
+     "h": 300,
+     "schrift": 8.6,
+     "zeilen_titel": [
+      "Intern",
+      "Extern"
+     ],
+     "spalten_titel": [
+      "Hilfreich",
+      "Hinderlich"
+     ],
      "zellen": [
       {
-       "titel": "Baupartner A · niedrigste Summe",
+       "titel": "Stärken",
        "akzent": true,
        "punkte": [
         [
-         "Für A spricht",
-         "die niedrigste Summe, Parkett, Kellerabdichtung im Preis und 5 Jahre Gewährleistung."
+         "Solide Substanz:",
+         "Massivbau von 1937, Bauakte mit Statik und Genehmigung des Anbaus vollständig."
         ],
         [
-         "Zu klären:",
-         "Entwurf ohne EH-Varianten und zweite WE; Bindung an eine Förderzusage."
+         "Zwei Wohnungen angelegt:",
+         "Anbau mit Bad und eigenem Zugang als Basis der zweiten Wohneinheit."
         ],
         [
-         "434.761,12 €",
-         "brutto, bereinigt 486.966 €."
+         "Kosten beziffert:",
+         "zwei Angebote mit Wärmepumpe, vergleichbar 487,0–536,8 Tsd. € brutto."
         ]
        ]
       },
       {
-       "titel": "Baupartner B · vollständigste Gliederung",
+       "titel": "Schwächen",
        "punkte": [
         [
-         "Für B spricht",
-         "die vollständige Gliederung nach LV, beide EH-Varianten, zweite WE und Planungsbudget."
+         "Energie:",
+         "Effizienzklasse G, 244,19 kWh/(m²·a), Ölheizung."
         ],
         [
-         "Aber:",
-         "unverbindlicher Richtwert; Kellerabdichtung nur als Bedarf, Vinyl statt Parkett."
+         "Mengen offen:",
+         "KG und OG nur teilweise bemaßt, Wohnfläche nicht bestätigt."
         ],
         [
-         "501.505,39 €",
-         "brutto für EH 70."
+         "Noch unverbindlich:",
+         "A ist ein erster Entwurf ohne EH-Varianten und zweite Wohneinheit, B ein Richtwert."
         ]
        ]
       },
       {
-       "titel": "Baupartner C · Angebot folgt",
-       "punkte": [
-        [
-         "Angekündigt,",
-         "noch nicht eingereicht."
-        ],
-        [
-         "Wir ergänzen",
-         "C im Angebotsupdate mit derselben Auswertung."
-        ],
-        [
-         "Bis dahin",
-         "keine Vorentscheidung."
-        ]
-       ]
-      },
-      {
-       "titel": "Für Kaufinteressenten",
+       "titel": "Chancen",
        "akzent": true,
        "punkte": [
         [
-         "01 · Konzept besprechen",
-         "EH 70 oder EH 55, zweite Wohneinheit, eigener Budgetrahmen."
+         "Energetischer Sprung:",
+         "von G auf Effizienzhaus 70 oder 55; EH 55 kostet bei B nur 23.623,55 € brutto mehr."
         ],
         [
-         "02 · Besichtigung",
-         "mit den Baupartnern: Aufmaß und Befund vor Ort."
+         "Zweite Wohneinheit:",
+         "Raum für Mehrgenerationen, Homeoffice oder Vermietung."
         ],
         [
-         "03 · Angebotsupdate",
-         "mit drei vergleichbaren Angeboten als Grundlage für Kauf und Finanzierung."
+         "Wettbewerb:",
+         "Angebot C folgt; Förderfähigkeit über Energieberatung prüfen."
+        ]
+       ]
+      },
+      {
+       "titel": "Risiken",
+       "punkte": [
+        [
+         "Befund:",
+         "Bedarfsleistungen bis 64.653 € brutto (Tragwerk, Schadstoffe, Kellerabdichtung)."
+        ],
+        [
+         "Genehmigung:",
+         "zweite Wohneinheit baugenehmigungspflichtig (§ 59 BauO Bln, Stand 12/2026)."
+        ],
+        [
+         "Vertrag:",
+         "A bindet den Vertrag an eine Förderzusage; Endpreis erst nach Aufmaß."
         ]
        ]
       }
