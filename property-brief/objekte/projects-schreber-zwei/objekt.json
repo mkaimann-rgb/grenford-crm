@@ -50,8 +50,8 @@
      "Angebote"
     ],
     [
-     "365–441 Tsd. €",
-     "netto"
+     "435–525 Tsd. €",
+     "brutto"
     ],
     [
      "Dez. 2026",
@@ -157,7 +157,7 @@
    "kopf": "Auf einen Blick",
    "dachzeile": "Der Stand nach der ersten Runde",
    "titel": "Zwei Angebote, ein drittes folgt",
-   "intro": "A liegt in der Summe niedriger, deckt aber die zweite Wohneinheit, die Fachplanung und die EH-Varianten noch nicht ab. Auf gleichen Umfang gebracht beträgt der Abstand zu B rund 42 Tsd. € netto.",
+   "intro": "A liegt in der Summe niedriger, deckt aber die zweite Wohneinheit, die Fachplanung und die EH-Varianten noch nicht ab. Auf gleichen Umfang gebracht beträgt der Abstand zu B rund 50 Tsd. € brutto.",
    "bloecke": [
     {
      "typ": "kpi",
@@ -194,30 +194,30 @@
      "w": 560,
      "lw": 130,
      "achse": [
-      350,
-      550,
+      400,
+      650,
       50
      ],
      "einheit": " Tsd. €",
-     "titel": "Netto in Tsd. €: Angebot bis vergleichbarer Umfang bzw. inkl. Bedarf",
+     "titel": "Brutto in Tsd. €: Angebot bis vergleichbarer Umfang bzw. inkl. Bedarf",
      "items": [
       [
        "Baupartner A",
-       365.3,
-       409.2,
-       "365,3 – 409,2"
+       434.8,
+       487.0,
+       "434,8 – 487,0"
       ],
       [
        "Baupartner B · EH 70",
-       421.4,
-       475.8,
-       "421,4 – 475,8"
+       501.5,
+       566.2,
+       "501,5 – 566,2"
       ],
       [
        "Baupartner B · EH 55",
-       441.3,
-       495.6,
-       "441,3 – 495,6"
+       525.1,
+       589.8,
+       "525,1 – 589,8"
       ]
      ]
     },
@@ -593,7 +593,7 @@
        20
       ]
      ],
-     "text": "Netto 365.345,48 €"
+     "text": "inkl. 19 % Umsatzsteuer"
     },
     {
      "typ": "text",
@@ -638,42 +638,42 @@
      "vw": 90,
      "bh": 9,
      "schrift": 8,
-     "titel": "Größte Kostengruppen netto",
+     "titel": "Größte Kostengruppen brutto",
      "items": [
       [
        "Gebäudehülle: Fassade, Dach, Kellerdecke",
-       85106.69,
-       "85.107 €"
+       101276.9611,
+       "101.277 €"
       ],
       [
        "Heizung, Wärmepumpe & Lüftung",
-       55711.04,
-       "55.711 €"
+       66296.1376,
+       "66.296 €"
       ],
       [
        "Fenster & Türen",
-       43000.87,
-       "43.001 €"
+       51171.0353,
+       "51.171 €"
       ],
       [
        "Elektro",
-       34202.75,
-       "34.203 €"
+       40701.2725,
+       "40.701 €"
       ],
       [
        "Sanitär, Stränge & Küchenanschluss",
-       30915.22,
-       "30.915 €"
+       36789.1118,
+       "36.789 €"
       ],
       [
        "Kelleraußenabdichtung",
-       28416.96,
-       "28.417 €"
+       33816.1824,
+       "33.816 €"
       ],
       [
        "Rückbau & Trockenbau",
-       24776.67,
-       "24.777 €"
+       29484.237299999997,
+       "29.484 €"
       ]
      ]
     },
@@ -721,7 +721,7 @@
        20
       ]
      ],
-     "text": "Netto 421.433,10 €"
+     "text": "inkl. 19 % Umsatzsteuer"
     },
     {
      "typ": "text",
@@ -766,42 +766,42 @@
      "vw": 90,
      "bh": 9,
      "schrift": 8,
-     "titel": "Größte Kostengruppen netto",
+     "titel": "Größte Kostengruppen brutto",
      "items": [
       [
        "Gebäudehülle: Fassade, Dach, Kellerdecke",
-       83952.98,
-       "83.953 €"
+       99904.0462,
+       "99.904 €"
       ],
       [
        "Heizung, Wärmepumpe & Lüftung",
-       56430.0,
-       "56.430 €"
+       67151.7,
+       "67.152 €"
       ],
       [
        "Elektro",
-       55233.72,
-       "55.234 €"
+       65728.1268,
+       "65.728 €"
       ],
       [
        "Sanitär, Stränge & Küchenanschluss",
-       48763.92,
-       "48.764 €"
+       58029.06479999999,
+       "58.029 €"
       ],
       [
        "Fenster & Türen",
-       44938.25,
-       "44.938 €"
+       53476.517499999994,
+       "53.477 €"
       ],
       [
        "Maler & Lack",
-       40748.66,
-       "40.749 €"
+       48490.9054,
+       "48.491 €"
       ],
       [
        "Rückbau & Trockenbau",
-       28258.12,
-       "28.258 €"
+       33627.1628,
+       "33.627 €"
       ]
      ]
     },
@@ -815,7 +815,7 @@
      "schrift": 8.2,
      "titel": "Vor dem nächsten Schritt",
      "absaetze": [
-      "Ortstermin und EH-Ziel festlegen, dann verbindliches Angebot anfordern. Bodenbelag (Vinyl zu 35 €/m²) und Materialbudgets mit den Wünschen der Käufer abgleichen."
+      "Ortstermin und EH-Ziel festlegen, dann verbindliches Angebot anfordern. Bodenbelag (Vinyl zu 41,65 €/m² brutto) und Materialbudgets mit den Wünschen der Käufer abgleichen."
      ]
     }
    ],
@@ -827,7 +827,7 @@
    "kopf": "Varianten und Optionen",
    "dachzeile": "Baupartner B · EH 70, EH 55, Bedarf und Wahl",
    "titel": "Was EH 55 mehr kostet",
-   "intro": "B weist beide energetischen Ziele vollständig aus. EH 55 kostet 19.851,72 € netto mehr; Bedarfsleistungen und Optionen stehen außerhalb der Summen.",
+   "intro": "B weist beide energetischen Ziele vollständig aus. EH 55 kostet 23.623,55 € brutto mehr; Bedarfsleistungen und Optionen stehen außerhalb der Summen.",
    "bloecke": [
     {
      "typ": "hstack",
@@ -836,57 +836,57 @@
      "w": 805,
      "lw": 120,
      "sw": 110,
-     "max": 470000,
+     "max": 560000,
      "bh": 30,
      "abstand": 54,
-     "titel": "Zusammensetzung netto, €",
+     "titel": "Zusammensetzung brutto, €",
      "zeilen": [
       [
        "EH 70",
        [
         [
-         240931.12,
+         286708.0328,
          "navy",
-         "Gemeinsame Sanierung 240,9 Tsd."
+         "Gemeinsame Sanierung 286,7 Tsd."
         ],
         [
-         162866.98,
+         193811.70620000002,
          "acc",
-         "Paket EH 70 162,9"
+         "Paket EH 70 193,8"
         ],
         [
-         17635.0,
+         20985.649999999998,
          "mid",
          "2. WE"
         ]
        ],
-       "421.433 €"
+       "501.505 €"
       ],
       [
        "EH 55",
        [
         [
-         240931.12,
+         286708.0328,
          "navy",
-         "Gemeinsame Sanierung 240,9 Tsd."
+         "Gemeinsame Sanierung 286,7 Tsd."
         ],
         [
-         162866.98,
+         193811.70620000002,
          "acc",
-         "Paket EH 70 162,9"
+         "Paket EH 70 193,8"
         ],
         [
-         17635.0,
+         20985.649999999998,
          "mid",
          "2. WE"
         ],
         [
-         19851.72,
+         23623.55,
          "light",
          "EH 55"
         ]
        ],
-       "441.285 €"
+       "525.129 €"
       ]
      ]
     },
@@ -906,24 +906,24 @@
      ],
      "kopf": [
       "Bedarf nach Befund",
-      "netto"
+      "brutto"
      ],
      "zeilen": [
       [
        "Tragwerk, Labor und Genehmigung",
-       "10.699,00 €"
+       "12.731,81 €"
       ],
       [
        "Instandsetzung nach Bauteilbefund",
-       "13.962,00 €"
+       "16.614,78 €"
       ],
       [
        "Kelleraußenabdichtung und Erdarbeiten",
-       "29.669,64 €"
+       "35.306,87 €"
       ],
       [
        "Summe Bedarf",
-       "54.330,64 €"
+       "64.653,46 €"
       ]
      ],
      "hervorheben": [
@@ -946,43 +946,43 @@
      ],
      "kopf": [
       "Wahlleistungen",
-      "netto"
+      "brutto"
      ],
      "zeilen": [
       [
        "Außenliegender Sonnenschutz",
-       "7.696,00 €"
+       "9.158,24 €"
       ],
       [
        "Alternative Flächenheizung",
-       "15.408,00 €"
+       "18.335,52 €"
       ],
       [
        "Photovoltaikanlage",
-       "14.040,00 €"
+       "16.707,60 €"
       ],
       [
        "Batteriespeicher",
-       "6.240,00 €"
+       "7.425,60 €"
       ],
       [
        "Alternative Wärmeerzeugung · Differenz",
-       "35.650,00 €"
+       "42.423,50 €"
       ],
       [
        "Neue Dacheindeckung",
-       "34.300,00 €"
+       "40.817,00 €"
       ]
      ]
     }
    ],
-   "quelle": "Kostenindikation B, Gesamtübersicht und Variantenseiten; unverbindliche Richtwerte. Wärmeerzeugung: nur Differenz zur Wärmepumpe. Energetische Zielerreichung und Förderfähigkeit sind nicht bestätigt."
+   "quelle": "Kostenindikation B, Gesamtübersicht und Variantenseiten; unverbindliche Richtwerte, brutto inkl. 19 % USt (aus den Nettoangaben gerechnet). Wärmeerzeugung: nur Differenz zur Wärmepumpe. Energetische Zielerreichung und Förderfähigkeit sind nicht bestätigt."
   },
   {
    "modul": "raster",
    "id": "kosten",
    "kopf": "Der Kostenvergleich",
-   "dachzeile": "Gemeinsame Kostengruppen · netto",
+   "dachzeile": "Gemeinsame Kostengruppen · brutto",
    "titel": "Wofür wird kalkuliert?",
    "bloecke": [
     {
@@ -998,7 +998,7 @@
      "zh": 21,
      "schrift": 8.6,
      "hervorheben": [
-      "Summe netto"
+      "Summe brutto"
      ],
      "kopf": [
       "Leistungsgruppe",
@@ -1008,78 +1008,78 @@
      "zeilen": [
       [
        "Baustelle & Gerüst",
-       "7.108,61 €",
-       "9.341,50 €"
+       "8.459,25 €",
+       "11.116,39 €"
       ],
       [
        "Bestandsaufnahme & Fachplanung",
        "—",
-       "15.600,00 €"
+       "18.564,00 €"
       ],
       [
        "Rückbau & Trockenbau",
-       "24.776,67 €",
-       "28.258,12 €"
+       "29.484,24 €",
+       "33.627,16 €"
       ],
       [
        "Gebäudehülle: Fassade, Dach, Kellerdecke",
-       "85.106,69 €",
-       "83.952,98 €"
+       "101.276,96 €",
+       "99.904,05 €"
       ],
       [
        "Heizung, Wärmepumpe & Lüftung",
-       "55.711,04 €",
-       "56.430,00 €"
+       "66.296,14 €",
+       "67.151,70 €"
       ],
       [
        "Sanitär, Stränge & Küchenanschluss",
-       "30.915,22 €",
-       "48.763,92 €"
+       "36.789,11 €",
+       "58.029,06 €"
       ],
       [
        "Elektro",
-       "34.202,75 €",
-       "55.233,72 €"
+       "40.701,27 €",
+       "65.728,13 €"
       ],
       [
        "Fliesen",
-       "11.716,65 €",
-       "5.642,00 €"
+       "13.942,81 €",
+       "6.713,98 €"
       ],
       [
        "Böden & Sockelleisten",
-       "21.760,87 €",
-       "8.453,95 €"
+       "25.895,44 €",
+       "10.060,20 €"
       ],
       [
        "Maler & Lack",
-       "22.629,15 €",
-       "40.748,66 €"
+       "26.928,69 €",
+       "48.490,91 €"
       ],
       [
        "Fenster & Türen",
-       "43.000,87 €",
-       "44.938,25 €"
+       "51.171,04 €",
+       "53.476,52 €"
       ],
       [
        "Kelleraußenabdichtung",
-       "28.416,96 €",
+       "33.816,18 €",
        "—"
       ],
       [
        "Zweite Wohneinheit · Zusatz",
        "—",
-       "17.635,00 €"
+       "20.985,65 €"
       ],
       [
        "Außenflächen & Bauabschluss",
        "—",
-       "6.435,00 €"
+       "7.657,65 €"
       ],
       [
-       "Summe netto",
-       "365.345,48 €",
-       "421.433,10 €"
+       "Summe brutto",
+       "434.761,12 €",
+       "501.505,39 €"
       ]
      ],
      "markiere": [
@@ -1136,6 +1136,7 @@
        "Lesehilfe:",
        "Gemeinsame Gruppen machen die Kosten lesbar. Sie schaffen noch keinen identischen Leistungsumfang."
       ],
+      "Alle Beträge brutto inkl. 19 % USt, aus den Nettoangaben gerechnet; Rundungsdifferenzen möglich.",
       "Deutliche Unterschiede: Elektro und Maler bei B höher, Böden bei A (Parkett statt Vinyl). Die Kellerabdichtung ist bei A enthalten, bei B nur Bedarf.",
       "Hinterlegt: höherer Betrag je Zeile. „—“ heißt nicht ausgewiesen, nicht 0 €."
      ]
@@ -1147,7 +1148,7 @@
    "modul": "raster",
    "id": "verlauf",
    "kopf": "Der Kostenverlauf",
-   "dachzeile": "Kumulierte Nettokosten · Gewerkefolge",
+   "dachzeile": "Kumulierte Bruttokosten · Gewerkefolge",
    "titel": "Wo die Kosten auseinandergehen",
    "bloecke": [
     {
@@ -1156,10 +1157,10 @@
      "y": 410,
      "w": 805,
      "h": 250,
-     "titel": "Kumulierte Nettokosten in Tsd. €",
+     "titel": "Kumulierte Bruttokosten in Tsd. €",
      "achse": [
       0,
-      450,
+      550,
       50
      ],
      "kategorien": [
@@ -1183,44 +1184,44 @@
        "name": "Baupartner A",
        "farbe": "navy",
        "werte": [
-        7.1,
-        7.1,
-        31.9,
-        117.0,
-        172.7,
-        203.6,
-        237.8,
-        249.5,
-        271.3,
-        293.9,
-        336.9,
-        365.3,
-        365.3,
-        365.3
+        8.5,
+        8.5,
+        37.9,
+        139.2,
+        205.5,
+        242.3,
+        283.0,
+        296.9,
+        322.8,
+        349.8,
+        400.9,
+        434.8,
+        434.8,
+        434.8
        ],
-       "ende": "A 365,3",
+       "ende": "A 434,8",
        "dy": 8
       },
       {
        "name": "Baupartner B · EH 70",
        "farbe": "acc",
        "werte": [
-        9.3,
-        24.9,
-        53.2,
-        137.2,
-        193.6,
-        242.3,
-        297.6,
-        303.2,
-        311.7,
-        352.4,
-        397.4,
-        397.4,
-        415.0,
-        421.4
+        11.1,
+        29.7,
+        63.3,
+        163.2,
+        230.4,
+        288.4,
+        354.1,
+        360.8,
+        370.9,
+        419.4,
+        472.9,
+        472.9,
+        493.8,
+        501.5
        ],
-       "ende": "B 421,4"
+       "ende": "B 501,5"
       }
      ]
     }
@@ -1233,7 +1234,7 @@
    "kopf": "Bereinigter Vergleich",
    "dachzeile": "Gleicher Umfang, vergleichbare Summe",
    "titel": "Was jedes Angebot vollständig kostet",
-   "intro": "Die Angebote decken nicht denselben Umfang ab. Ergänzt man, was nur einer ausweist, mit dem Ansatz des anderen, schrumpft der Abstand von 56 auf rund 42 Tsd. € netto.",
+   "intro": "Die Angebote decken nicht denselben Umfang ab. Ergänzt man, was nur einer ausweist, mit dem Ansatz des anderen, schrumpft der Abstand von 67 auf rund 50 Tsd. € brutto.",
    "bloecke": [
     {
      "typ": "hstack",
@@ -1242,52 +1243,52 @@
      "w": 805,
      "lw": 150,
      "sw": 110,
-     "max": 470000,
+     "max": 560000,
      "bh": 30,
      "abstand": 58,
-     "titel": "Angebot netto und indikative Ergänzungen, €",
+     "titel": "Angebot brutto und indikative Ergänzungen, €",
      "zeilen": [
       [
        "Baupartner A",
        [
         [
-         365345.48,
+         434761.12,
          "navy",
-         "Angebot 365,3 Tsd."
+         "Angebot 434,8 Tsd."
         ],
         [
-         15600.0,
+         18564.0,
          "acc",
          "Planung"
         ],
         [
-         17635.0,
+         20985.649999999998,
          "mid",
          "2. WE"
         ],
         [
-         10635.0,
+         12655.65,
          "light",
          "Außen, Kessel"
         ]
        ],
-       "409.215 €"
+       "486.966 €"
       ],
       [
        "Baupartner B · EH 70",
        [
         [
-         421433.1,
+         501505.39,
          "navy",
-         "Kostenindikation 421,4 Tsd."
+         "Kostenindikation 501,5 Tsd."
         ],
         [
-         29669.64,
+         35306.8716,
          "mid",
          "Kellerabdichtung"
         ]
        ],
-       "451.103 €"
+       "536.812 €"
       ]
      ]
     },
@@ -1301,8 +1302,8 @@
      "gap": 12,
      "items": [
       {
-       "wert": "41.887 €",
-       "label": "Abstand B zu A, bereinigt netto"
+       "wert": "49.846 €",
+       "label": "Abstand B zu A, bereinigt brutto"
       },
       {
        "wert": "486.966 €",
@@ -1317,7 +1318,7 @@
     }
    ],
    "quelle": [
-    "GRENFORD-Auswertung, indikativ: Ergänzungen A laut B (Fachplanung 15.600 €, zweite WE 17.635 €, Außenflächen 6.435 €, Kessel- und Tankrückbau 4.200 €); Ergänzung B: Kelleraußenabdichtung laut Bedarf B (29.669,64 €), jeweils netto.",
+    "GRENFORD-Auswertung, indikativ, brutto inkl. 19 % USt: Ergänzungen A laut B (Fachplanung 18.564,00 €, zweite WE 20.985,65 €, Außenflächen 7.657,65 €, Kessel- und Tankrückbau 4.998,00 €); Ergänzung B: Kelleraußenabdichtung laut Bedarf B (35.306,87 €).",
     "Qualitätsunterschiede (z. B. Parkett gegenüber Vinyl, Lüftungskonzept) sind nicht bereinigt. Keine Wertung der Qualität."
    ]
   },
@@ -1360,11 +1361,11 @@
      ],
      "zeilen": [
       [
-       "Summe netto",
+       "Summe brutto",
        "gut",
-       "365,3 Tsd. €, bereinigt 409,2 Tsd. €",
+       "434,8 Tsd. €, bereinigt 487,0 Tsd. €",
        "Mittel",
-       "EH 70 421,4 Tsd. €, EH 55 441,3 Tsd. €"
+       "EH 70 501,5 Tsd. €, EH 55 525,1 Tsd. €"
       ],
       [
        "Verbindlichkeit",
@@ -1385,28 +1386,28 @@
        "Prüfen",
        "Noch nicht enthalten",
        "gut",
-       "Zusatzaufwand 17.635 € netto"
+       "Zusatzaufwand 20.985,65 € brutto"
       ],
       [
        "Fachplanung, Energie",
        "Prüfen",
        "Nicht ausgewiesen",
        "gut",
-       "Planungsbudget 15.600 € netto"
+       "Planungsbudget 18.564,00 € brutto"
       ],
       [
        "Kellerabdichtung",
        "gut",
        "Enthalten, Menge geschätzt",
        "Mittel",
-       "Nur Bedarf, 29.669,64 € netto"
+       "Nur Bedarf, 35.306,87 € brutto"
       ],
       [
        "Böden",
        "gut",
        "Parkett, 138,5 m²",
        "Mittel",
-       "Vinyl, 177,67 m² zu 35 €/m²"
+       "Vinyl, 177,67 m² zu 41,65 €/m² brutto"
       ],
       [
        "Heizung",
@@ -1581,7 +1582,7 @@
    "id": "einschaetzung",
    "kopf": "Einschätzung",
    "dachzeile": "Nach der ersten Runde · für Ihre Kaufinteressenten",
-   "titel": "Realistischer Rahmen: 410–450 Tsd. € netto",
+   "titel": "Realistischer Rahmen: 490–540 Tsd. € brutto",
    "bloecke": [
     {
      "typ": "matrix",

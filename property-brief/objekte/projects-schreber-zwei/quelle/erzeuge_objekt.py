@@ -26,7 +26,9 @@ NB = [1470.00 + 7871.50, 15600.00, 20529.62 + 7728.50, 30100.00 + 27860.00 + 181
 assert abs(sum(NA) - AN) < .01, sum(NA)
 assert abs(sum(NB) - BN) < .01, sum(NB)
 cum = lambda xs: [round(v / 1000, 1) for v in itertools.accumulate(xs)]
-def zelle(v): return '—' if v == 0 else e(v, 2)
+def zelle(v): return '—' if v == 0 else e(v * MWST, 2)
+br = lambda v: v * MWST                                     # Endverbraucher: immer brutto inkl. 19 % USt
+NAb, NBb = [br(v) for v in NA], [br(v) for v in NB]
 
 # Bereinigung auf gleichen Umfang (netto): A ergänzt um Positionen, die nur B ausweist; B ergänzt um Kellerabdichtung (Bedarf)
 PLAN, WE2, AUSSEN, TANK, KELLER_B = 15600.00, 17635.00, 6435.00, 4200.00, 29669.64
@@ -48,7 +50,7 @@ S.append({"modul": "titel", "id": "titel", "bild": "haus.jpg", "bild_pos": "cent
   "vertraulich": ["Für Kauf-", "interessenten"], "titel": ["SCHREBER", "ZWEI"], "untertitel": ["Ein Haus,", "zwei Wohnungen"],
   "kurz": ["Kernsanierung mit zweiter Wohneinheit", "Zwei Angebote, ein drittes folgt", "Was die Sanierung realistisch kostet"],
   "adresse": ADR,
-  "kennzahlen": [["ca. 145 m²", "Wohnfläche*"], ["2 + 1", "Angebote"], ["365–441 Tsd. €", "netto"], ["Dez. 2026", "Erste Runde"]],
+  "kennzahlen": [["ca. 145 m²", "Wohnfläche*"], ["2 + 1", "Angebote"], ["435–525 Tsd. €", "brutto"], ["Dez. 2026", "Erste Runde"]],
   "hinweis": "* rechnerisch aus der Plansammlung, unbestätigt · drittes Angebot (C) ausstehend"})
 S.append({"modul": "inhalt", "id": "inhalt", "bereich": "vor", "bild": "haus.jpg", "bild_pos": "center 40%", "ueberblick": "Ihr Überblick",
   "claim": ["Das Potenzial,", "klar beziffert"], "marke": "Schreber Zwei · Renovation Memo", "text": ["So führt Sie das Memo", "durch die erste Runde"],
@@ -67,17 +69,17 @@ S.append({"modul": "vorwort", "id": "vorwort", "bereich": "vor", "dachzeile": "P
   "rechts": "Ein ehrliches Wort vorab: Beide Unterlagen sind noch keine Festpreise. Mengen beruhen auf Plänen und Schätzungen; Aufmaß, Schadstoff- und Feuchtebefund sowie die Wahl zwischen EH 70 und EH 55 entscheiden über die Endsumme.",
   "schluss": "Die künftigen Eigentümer entscheiden, wen sie beauftragen. Ich berate sie dabei und begleite sie bis zur Fertigstellung – für Sie und Ihre Kaufinteressenten ist meine Begleitung kostenfrei."})
 S.append({"modul": "raster", "id": "blick", "bereich": "vor", "kopf": "Auf einen Blick", "dachzeile": "Der Stand nach der ersten Runde", "titel": "Zwei Angebote, ein drittes folgt",
-  "intro": "A liegt in der Summe niedriger, deckt aber die zweite Wohneinheit, die Fachplanung und die EH-Varianten noch nicht ab. Auf gleichen Umfang gebracht beträgt der Abstand zu B rund 42 Tsd. € netto.",
+  "intro": "A liegt in der Summe niedriger, deckt aber die zweite Wohneinheit, die Fachplanung und die EH-Varianten noch nicht ab. Auf gleichen Umfang gebracht beträgt der Abstand zu B rund 50 Tsd. € brutto.",
   "bloecke": [
     {"typ": "kpi", "x": 51, "y": 384, "w": 560, "h": 64, "groesse": 21, "gap": 12,
      "items": [{"wert": e(A), "label": "Baupartner A · brutto", "text": "Erster Entwurf, ohne EH-Trennung und zweite WE"},
                {"wert": e(B), "label": "Baupartner B · EH 70 · brutto", "stil": "hell", "text": f"Kostenindikation; EH 55: {e(B55)}"},
                {"wert": "folgt", "label": "Baupartner C", "text": "Angebot angekündigt, noch nicht eingereicht"}]},
-    {"typ": "spanne", "x": 51, "y": "folgt", "abstand": 30, "w": 560, "lw": 130, "achse": [350, 550, 50], "einheit": " Tsd. €", "abstand": 30,
-     "titel": "Netto in Tsd. €: Angebot bis vergleichbarer Umfang bzw. inkl. Bedarf",
-     "items": [["Baupartner A", round(AN/1000, 1), round(A_ber/1000, 1), f"{t(AN)} – {t(A_ber)}"],
-               ["Baupartner B · EH 70", round(BN/1000, 1), round((BN + BEDARF_B)/1000, 1), f"{t(BN)} – {t(BN + BEDARF_B)}"],
-               ["Baupartner B · EH 55", round(B55N/1000, 1), round((B55N + BEDARF_B)/1000, 1), f"{t(B55N)} – {t(B55N + BEDARF_B)}"]]},
+    {"typ": "spanne", "x": 51, "y": "folgt", "abstand": 30, "w": 560, "lw": 130, "achse": [400, 650, 50], "einheit": " Tsd. €", "abstand": 30,
+     "titel": "Brutto in Tsd. €: Angebot bis vergleichbarer Umfang bzw. inkl. Bedarf",
+     "items": [["Baupartner A", round(A/1000, 1), round(br(A_ber)/1000, 1), f"{t(A)} – {t(br(A_ber))}"],
+               ["Baupartner B · EH 70", round(B/1000, 1), round(br(BN + BEDARF_B)/1000, 1), f"{t(B)} – {t(br(BN + BEDARF_B))}"],
+               ["Baupartner B · EH 55", round(B55/1000, 1), round(br(B55N + BEDARF_B)/1000, 1), f"{t(B55)} – {t(br(B55N + BEDARF_B))}"]]},
     {"typ": "dunkel", "x": 640, "y": 384, "w": 216, "h": 300, "titel": "Unsere Einschätzung", "abstand": 74,
      "werte": [["A · B", "Beide weiterverfolgen", 34, "o"], ["C", "Angebot abwarten", 30]],
      "text": "Noch keine Vorentscheidung: erst Besichtigung und Aufmaß, dann vergleichbare Angebote aller drei Partner."}],
@@ -141,11 +143,11 @@ def angebot(pid, buchst, unter, titel, intro, zeilen, xs, klaeren, summe, netto,
     return {"modul": "raster", "id": pid, "kopf": f"Angebot {buchst}", "dachzeile": f"Anonymisierter Baupartner · {unter}", "titel": titel,
       "bloecke": [
         {"typ": "dunkel", "x": 51, "y": 420, "w": 220, "h": 362, "oben": 112, "abstand": 150,
-         "werte": [[buchst, unter, 96, "o"], [e(summe, 2), art, 20]], "text": f"Netto {e(netto, 2)}"},
+         "werte": [[buchst, unter, 96, "o"], [e(summe, 2), art, 20]], "text": "inkl. 19 % Umsatzsteuer"},
         {"typ": "text", "x": 300, "y": 420, "w": 556, "schrift": 9.2, "absaetze": [intro]},
         {"typ": "kv", "x": 300, "y": "folgt", "abstand": 8, "w": 556, "kw": 86, "schrift": 8.4, "zeilen": zeilen},
-        {"typ": "balken", "x": 300, "y": "folgt", "abstand": 16, "w": 556, "lw": 190, "vw": 90, "bh": 9, "abstand": 15.5, "schrift": 8, "titel": "Größte Kostengruppen netto",
-         "items": [[k, v, e(v)] for k, v in top]},
+        {"typ": "balken", "x": 300, "y": "folgt", "abstand": 16, "w": 556, "lw": 190, "vw": 90, "bh": 9, "abstand": 15.5, "schrift": 8, "titel": "Größte Kostengruppen brutto",
+         "items": [[k, br(v), e(br(v))] for k, v in top]},
         {"typ": "text", "x": 300, "y": "folgt", "abstand": 10, "w": 556, "box": True, "schrift": 8.2, "titel": "Vor dem nächsten Schritt", "absaetze": [klaeren]}],
       "quelle": "Die Beträge geben den dokumentierten Stand wieder; die Zuordnung zu Kostengruppen ist eine GRENFORD-Auswertung. Technische Eignung und tatsächliche Ausführung sind damit nicht bestätigt. Umsatzsteuer 19 %."}
 S.append(angebot("angebot-a", "A", "Erster Entwurf mit Materialliste", "Erster Entwurf, Festpreis angekündigt",
@@ -159,61 +161,61 @@ S.append(angebot("angebot-b", "B", "Kostenindikation nach LV", "Nach LV gegliede
   [["Grundlage", "Rechenfläche 257,27 m² in 21 Bereichen; Planmaße, vorläufige Mengen, mittlere Ausstattung mit Materialbudgets"],
    ["Konditionen", "Unverbindlicher Richtwert; 10 % bei Beauftragung, 90 % nach Baufortschritt; 5 Jahre Gewährleistung"],
    ["Termin", "Ausführungstermin und Zahlungsplan erst im verbindlichen Folgeangebot nach Ortstermin"]], NB,
-  "Ortstermin und EH-Ziel festlegen, dann verbindliches Angebot anfordern. Bodenbelag (Vinyl zu 35 €/m²) und Materialbudgets mit den Wünschen der Käufer abgleichen.", B, BN, "EH 70 · brutto"))
+  "Ortstermin und EH-Ziel festlegen, dann verbindliches Angebot anfordern. Bodenbelag (Vinyl zu 41,65 €/m² brutto) und Materialbudgets mit den Wünschen der Käufer abgleichen.", B, BN, "EH 70 · brutto"))
 S.append({"modul": "raster", "id": "varianten", "kopf": "Varianten und Optionen", "dachzeile": "Baupartner B · EH 70, EH 55, Bedarf und Wahl", "titel": "Was EH 55 mehr kostet",
-  "intro": "B weist beide energetischen Ziele vollständig aus. EH 55 kostet 19.851,72 € netto mehr; Bedarfsleistungen und Optionen stehen außerhalb der Summen.",
+  "intro": "B weist beide energetischen Ziele vollständig aus. EH 55 kostet 23.623,55 € brutto mehr; Bedarfsleistungen und Optionen stehen außerhalb der Summen.",
   "bloecke": [
-    {"typ": "hstack", "x": 51, "y": 372, "w": 805, "lw": 120, "sw": 110, "max": 470000, "bh": 30, "abstand": 54, "titel": "Zusammensetzung netto, €",
-     "zeilen": [["EH 70", [[240931.12, "navy", "Gemeinsame Sanierung 240,9 Tsd."], [162866.98, "acc", "Paket EH 70 162,9"], [17635.00, "mid", "2. WE"]], e(BN)],
-                ["EH 55", [[240931.12, "navy", "Gemeinsame Sanierung 240,9 Tsd."], [162866.98, "acc", "Paket EH 70 162,9"], [17635.00, "mid", "2. WE"], [19851.72, "light", "EH 55"]], e(B55N)]]},
+    {"typ": "hstack", "x": 51, "y": 372, "w": 805, "lw": 120, "sw": 110, "max": 560000, "bh": 30, "abstand": 54, "titel": "Zusammensetzung brutto, €",
+     "zeilen": [["EH 70", [[br(240931.12), "navy", f"Gemeinsame Sanierung {t(br(240931.12))} Tsd."], [br(162866.98), "acc", f"Paket EH 70 {t(br(162866.98))}"], [br(17635.00), "mid", "2. WE"]], e(B)],
+                ["EH 55", [[br(240931.12), "navy", f"Gemeinsame Sanierung {t(br(240931.12))} Tsd."], [br(162866.98), "acc", f"Paket EH 70 {t(br(162866.98))}"], [br(17635.00), "mid", "2. WE"], [23623.55, "light", "EH 55"]], e(B55)]]},
     {"typ": "tabelle", "x": 51, "y": 222, "w": 390, "breiten": [270, 120], "zh": 17.5, "schrift": 8.2, "links": [0],
-     "kopf": ["Bedarf nach Befund", "netto"],
-     "zeilen": [["Tragwerk, Labor und Genehmigung", e(10699, 2)], ["Instandsetzung nach Bauteilbefund", e(13962, 2)],
-                ["Kelleraußenabdichtung und Erdarbeiten", e(29669.64, 2)], ["Summe Bedarf", e(BEDARF_B, 2)]], "hervorheben": ["Summe Bedarf"]},
+     "kopf": ["Bedarf nach Befund", "brutto"],
+     "zeilen": [["Tragwerk, Labor und Genehmigung", e(br(10699), 2)], ["Instandsetzung nach Bauteilbefund", e(br(13962), 2)],
+                ["Kelleraußenabdichtung und Erdarbeiten", e(br(29669.64), 2)], ["Summe Bedarf", e(br(BEDARF_B), 2)]], "hervorheben": ["Summe Bedarf"]},
     {"typ": "tabelle", "x": 466, "y": 222, "w": 390, "breiten": [270, 120], "zh": 17.5, "schrift": 8.2, "links": [0],
-     "kopf": ["Wahlleistungen", "netto"], "zeilen": [[k, e(v, 2)] for k, v in OPT_B]}],
-  "quelle": "Kostenindikation B, Gesamtübersicht und Variantenseiten; unverbindliche Richtwerte. Wärmeerzeugung: nur Differenz zur Wärmepumpe. Energetische Zielerreichung und Förderfähigkeit sind nicht bestätigt."})
+     "kopf": ["Wahlleistungen", "brutto"], "zeilen": [[k, e(br(v), 2)] for k, v in OPT_B]}],
+  "quelle": "Kostenindikation B, Gesamtübersicht und Variantenseiten; unverbindliche Richtwerte, brutto inkl. 19 % USt (aus den Nettoangaben gerechnet). Wärmeerzeugung: nur Differenz zur Wärmepumpe. Energetische Zielerreichung und Förderfähigkeit sind nicht bestätigt."})
 
 # ---------------- Die Analyse
-S.append({"modul": "raster", "id": "kosten", "kopf": "Der Kostenvergleich", "dachzeile": "Gemeinsame Kostengruppen · netto", "titel": "Wofür wird kalkuliert?",
+S.append({"modul": "raster", "id": "kosten", "kopf": "Der Kostenvergleich", "dachzeile": "Gemeinsame Kostengruppen · brutto", "titel": "Wofür wird kalkuliert?",
   "bloecke": [
-    {"typ": "tabelle", "x": 51, "y": 420, "w": 560, "breiten": [280, 140, 140], "zh": 21, "schrift": 8.6, "hervorheben": ["Summe netto"],
+    {"typ": "tabelle", "x": 51, "y": 420, "w": 560, "breiten": [280, 140, 140], "zh": 21, "schrift": 8.6, "hervorheben": ["Summe brutto"],
      "kopf": ["Leistungsgruppe", "A", "B · EH 70"],
-     "zeilen": [[k, zelle(a), zelle(b)] for k, a, b in zip(KG, NA, NB)] + [["Summe netto", e(AN, 2), e(BN, 2)]],
+     "zeilen": [[k, zelle(a), zelle(b)] for k, a, b in zip(KG, NA, NB)] + [["Summe brutto", e(A, 2), e(B, 2)]],
      "markiere": [[i, 1 + [a, b].index(max(a, b))] for i, (a, b) in enumerate(zip(NA, NB)) if min(a, b) > 0]},
     {"typ": "text", "x": 640, "y": 420, "w": 216, "schrift": 8.4,
      "absaetze": [["Lesehilfe:", "Gemeinsame Gruppen machen die Kosten lesbar. Sie schaffen noch keinen identischen Leistungsumfang."],
-                  "Deutliche Unterschiede: Elektro und Maler bei B höher, Böden bei A (Parkett statt Vinyl). Die Kellerabdichtung ist bei A enthalten, bei B nur Bedarf.",
+                  "Alle Beträge brutto inkl. 19 % USt, aus den Nettoangaben gerechnet; Rundungsdifferenzen möglich.", "Deutliche Unterschiede: Elektro und Maler bei B höher, Böden bei A (Parkett statt Vinyl). Die Kellerabdichtung ist bei A enthalten, bei B nur Bedarf.",
                   "Hinterlegt: höherer Betrag je Zeile. „—“ heißt nicht ausgewiesen, nicht 0 €."]}],
   "quelle": FB})
-S.append({"modul": "raster", "id": "verlauf", "kopf": "Der Kostenverlauf", "dachzeile": "Kumulierte Nettokosten · Gewerkefolge", "titel": "Wo die Kosten auseinandergehen",
+S.append({"modul": "raster", "id": "verlauf", "kopf": "Der Kostenverlauf", "dachzeile": "Kumulierte Bruttokosten · Gewerkefolge", "titel": "Wo die Kosten auseinandergehen",
   "bloecke": [
-    {"typ": "linie", "x": 51, "y": 410, "w": 805, "h": 250, "titel": "Kumulierte Nettokosten in Tsd. €", "achse": [0, 450, 50], "kategorien": G,
-     "serien": [{"name": "Baupartner A", "farbe": "navy", "werte": cum(NA), "ende": "A " + t(AN), "dy": 8},
-                {"name": "Baupartner B · EH 70", "farbe": "acc", "werte": cum(NB), "ende": "B " + t(BN)}]}],
+    {"typ": "linie", "x": 51, "y": 410, "w": 805, "h": 250, "titel": "Kumulierte Bruttokosten in Tsd. €", "achse": [0, 550, 50], "kategorien": G,
+     "serien": [{"name": "Baupartner A", "farbe": "navy", "werte": cum(NAb), "ende": "A " + t(A), "dy": 8},
+                {"name": "Baupartner B · EH 70", "farbe": "acc", "werte": cum(NBb), "ende": "B " + t(B)}]}],
   "quelle": "GRENFORD-Auswertung der Werte von Seite {seite:kosten}; Reihenfolge entspricht einer typischen Bauabfolge, keine Terminplanung."})
 S.append({"modul": "raster", "id": "bereinigt", "kopf": "Bereinigter Vergleich", "dachzeile": "Gleicher Umfang, vergleichbare Summe", "titel": "Was jedes Angebot vollständig kostet",
-  "intro": "Die Angebote decken nicht denselben Umfang ab. Ergänzt man, was nur einer ausweist, mit dem Ansatz des anderen, schrumpft der Abstand von 56 auf rund 42 Tsd. € netto.",
+  "intro": "Die Angebote decken nicht denselben Umfang ab. Ergänzt man, was nur einer ausweist, mit dem Ansatz des anderen, schrumpft der Abstand von 67 auf rund 50 Tsd. € brutto.",
   "bloecke": [
-    {"typ": "hstack", "x": 51, "y": 372, "w": 805, "lw": 150, "sw": 110, "max": 470000, "bh": 30, "abstand": 58, "titel": "Angebot netto und indikative Ergänzungen, €",
-     "zeilen": [["Baupartner A", [[AN, "navy", "Angebot 365,3 Tsd."], [PLAN, "acc", "Planung"], [WE2, "mid", "2. WE"], [AUSSEN + TANK, "light", "Außen, Kessel"]], e(A_ber)],
-                ["Baupartner B · EH 70", [[BN, "navy", "Kostenindikation 421,4 Tsd."], [KELLER_B, "mid", "Kellerabdichtung"]], e(B_ber)]]},
+    {"typ": "hstack", "x": 51, "y": 372, "w": 805, "lw": 150, "sw": 110, "max": 560000, "bh": 30, "abstand": 58, "titel": "Angebot brutto und indikative Ergänzungen, €",
+     "zeilen": [["Baupartner A", [[A, "navy", f"Angebot {t(A)} Tsd."], [br(PLAN), "acc", "Planung"], [br(WE2), "mid", "2. WE"], [br(AUSSEN + TANK), "light", "Außen, Kessel"]], e(br(A_ber))],
+                ["Baupartner B · EH 70", [[B, "navy", f"Kostenindikation {t(B)} Tsd."], [br(KELLER_B), "mid", "Kellerabdichtung"]], e(br(B_ber))]]},
     {"typ": "kpi", "x": 51, "y": 196, "w": 805, "h": 54, "groesse": 20, "gap": 12,
-     "items": [{"wert": e(B_ber - A_ber), "label": "Abstand B zu A, bereinigt netto"}, {"wert": e(A_ber * MWST), "label": "A bereinigt brutto", "stil": "hell"},
+     "items": [{"wert": e(br(B_ber - A_ber)), "label": "Abstand B zu A, bereinigt brutto"}, {"wert": e(A_ber * MWST), "label": "A bereinigt brutto", "stil": "hell"},
                {"wert": e(B_ber * MWST), "label": "B EH 70 bereinigt brutto"}]}],
-  "quelle": ["GRENFORD-Auswertung, indikativ: Ergänzungen A laut B (Fachplanung 15.600 €, zweite WE 17.635 €, Außenflächen 6.435 €, Kessel- und Tankrückbau 4.200 €); Ergänzung B: Kelleraußenabdichtung laut Bedarf B (29.669,64 €), jeweils netto.",
+  "quelle": [f"GRENFORD-Auswertung, indikativ, brutto inkl. 19 % USt: Ergänzungen A laut B (Fachplanung {e(br(PLAN), 2)}, zweite WE {e(br(WE2), 2)}, Außenflächen {e(br(AUSSEN), 2)}, Kessel- und Tankrückbau {e(br(TANK), 2)}); Ergänzung B: Kelleraußenabdichtung laut Bedarf B ({e(br(KELLER_B), 2)}).",
              "Qualitätsunterschiede (z. B. Parkett gegenüber Vinyl, Lüftungskonzept) sind nicht bereinigt. Keine Wertung der Qualität."]})
 S.append({"modul": "raster", "id": "matrix", "kopf": "Entscheidungsmatrix", "dachzeile": "Konditionen und Leistungen im direkten Vergleich", "titel": "Wo jeder Partner heute steht",
   "bloecke": [
     {"typ": "tabelle", "x": 51, "y": 420, "w": 805, "breiten": [165, 64, 256, 64, 256], "links": [0, 2, 4], "tags": [1, 3], "zh": 30, "schrift": 8.2,
      "kopf": ["Kriterium", "A", "", "B", ""],
-     "zeilen": [["Summe netto", "gut", "365,3 Tsd. €, bereinigt 409,2 Tsd. €", "Mittel", "EH 70 421,4 Tsd. €, EH 55 441,3 Tsd. €"],
+     "zeilen": [["Summe brutto", "gut", f"{t(A)} Tsd. €, bereinigt {t(br(A_ber))} Tsd. €", "Mittel", f"EH 70 {t(B)} Tsd. €, EH 55 {t(B55)} Tsd. €"],
                 ["Verbindlichkeit", "Mittel", "Erster Entwurf, Festpreis angekündigt, 30 Tage", "Prüfen", "Unverbindlicher Richtwert"],
                 ["Gliederung nach LV", "Prüfen", "Eigene Gliederung, EH-Trennung folgt", "gut", "Nach LV Rev. 09, EH 70 / 55 getrennt"],
-                ["Zweite Wohneinheit", "Prüfen", "Noch nicht enthalten", "gut", "Zusatzaufwand 17.635 € netto"],
-                ["Fachplanung, Energie", "Prüfen", "Nicht ausgewiesen", "gut", "Planungsbudget 15.600 € netto"],
-                ["Kellerabdichtung", "gut", "Enthalten, Menge geschätzt", "Mittel", "Nur Bedarf, 29.669,64 € netto"],
-                ["Böden", "gut", "Parkett, 138,5 m²", "Mittel", "Vinyl, 177,67 m² zu 35 €/m²"],
+                ["Zweite Wohneinheit", "Prüfen", "Noch nicht enthalten", "gut", f"Zusatzaufwand {e(br(WE2), 2)} brutto"],
+                ["Fachplanung, Energie", "Prüfen", "Nicht ausgewiesen", "gut", f"Planungsbudget {e(br(PLAN), 2)} brutto"],
+                ["Kellerabdichtung", "gut", "Enthalten, Menge geschätzt", "Mittel", f"Nur Bedarf, {e(br(KELLER_B), 2)} brutto"],
+                ["Böden", "gut", "Parkett, 138,5 m²", "Mittel", "Vinyl, 177,67 m² zu 41,65 €/m² brutto"],
                 ["Heizung", "gut", "Wärmepumpe, 14 neue Heizkörper", "gut", "Wärmepumpe, Verteilung und Lüftung"],
                 ["Konditionen", "Mittel", "10 / 90, 5 Jahre, Bindung an Förderzusage", "gut", "10 / 90, 5 Jahre; Termin folgt"]]}],
   "quelle": "GRENFORD-Einordnung auf Basis der Unterlagen; keine Referenz- oder Bonitätsprüfung. „Prüfen“ heißt: vor der nächsten Runde schriftlich klären, nicht ausgeschlossen. Angebot C wird ergänzt, sobald es vorliegt."})
@@ -242,7 +244,7 @@ S.append({"modul": "raster", "id": "klaerung", "kopf": "Klärung vor der nächst
     {"typ": "text", "x": 51, "y": "folgt", "abstand": 20, "w": 805, "box": True, "schrift": 8.6,
      "absaetze": [["Gemeinsame Basis:", "Budgetrahmen und EH-Ziel festlegen, Schadstoff- und Feuchteprüfung, Tragwerk bei Eingriffen, Genehmigung der zweiten Wohneinheit (Baugenehmigungspflicht nach § 59 BauO Bln, Stand 12/2026) sowie Energieberatung und Förderfähigkeit. Ergebnisse gelten erst nach schriftlicher Rückmeldung der Baupartner."]]}],
   "quelle": FB + " Begleitmail A vom 04.12.2026."})
-S.append({"modul": "raster", "id": "einschaetzung", "kopf": "Einschätzung", "dachzeile": "Nach der ersten Runde · für Ihre Kaufinteressenten", "titel": "Realistischer Rahmen: 410–450 Tsd. € netto",
+S.append({"modul": "raster", "id": "einschaetzung", "kopf": "Einschätzung", "dachzeile": "Nach der ersten Runde · für Ihre Kaufinteressenten", "titel": "Realistischer Rahmen: 490–540 Tsd. € brutto",
   "bloecke": [
     {"typ": "matrix", "x": 51, "y": 412, "w": 805, "h": 336, "schrift": 9.0,
      "zellen": [{"titel": "Baupartner A · niedrigste Summe", "akzent": True, "punkte": [["Für A spricht", "die niedrigste Summe, Parkett, Kellerabdichtung im Preis und 5 Jahre Gewährleistung."], ["Zu klären:", "Entwurf ohne EH-Varianten und zweite WE; Bindung an eine Förderzusage."], [e(A, 2), "brutto, bereinigt " + e(A_ber * MWST) + "."]]},
