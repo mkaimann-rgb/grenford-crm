@@ -1,8 +1,8 @@
 {
  "meta": {
-  "titel": "GRENFORD Renovation Memo – Schreberstraße 22",
-  "fusszeile": "GRENFORD PROJECTS / SCHREBERSTRASSE 22 · RENOVATION MEMO · VERTRAULICH",
-  "ausgabe": "GRENFORD_Renovation_Memo_Schreberstrasse_22.pdf",
+  "titel": "GRENFORD Renovation Memo – Projekt Zweiklang",
+  "fusszeile": "GRENFORD PROJECTS / PROJEKT ZWEIKLANG · RENOVATION MEMO · VERTRAULICH",
+  "ausgabe": "GRENFORD_Renovation_Memo_Projekt_Zweiklang.pdf",
   "redaktionsstand": "10.12.2026",
   "agb_stand": "10.12.2026",
   "bereich": "projects",
@@ -20,24 +20,24 @@
    "bild_pos": "center 45%",
    "dachzeile": "Renovation Memo · Angebotsvergleich",
    "vertraulich": [
-    "Persönlich",
-    "Vertraulich"
+    "Für Kauf-",
+    "interessenten"
    ],
    "titel": [
-    "SCHREBER-",
-    "STRASSE"
+    "PROJEKT",
+    "ZWEIKLANG"
    ],
    "untertitel": [
-    "Kernsanierung mit",
-    "zweiter Wohneinheit"
+    "Ein Haus,",
+    "zwei Wohnungen"
    ],
    "kurz": [
-    "Zwei Angebote, anonymisiert A / B",
-    "Ein drittes Angebot folgt",
-    "Kosten, Umfang und Konditionen"
+    "Kernsanierung mit zweiter Wohneinheit",
+    "Zwei Angebote, ein drittes folgt",
+    "Was die Sanierung realistisch kostet"
    ],
    "adresse": [
-    "Schreberstraße 22",
+    "Projekt Zweiklang",
     "14167 Berlin-Zehlendorf"
    ],
    "kennzahlen": [
@@ -66,18 +66,18 @@
    "bereich": "vor",
    "bild": "haus.jpg",
    "bild_pos": "center 40%",
-   "ueberblick": "Euer Überblick",
+   "ueberblick": "Ihr Überblick",
    "claim": [
-    "Euer Haus,",
-    "klar im Überblick"
+    "Das Potenzial,",
+    "klar beziffert"
    ],
-   "marke": "Schreberstraße 22 · Renovation Memo",
+   "marke": "Projekt Zweiklang · Renovation Memo",
    "text": [
-    "So führt euch das Memo",
+    "So führt Sie das Memo",
     "durch die erste Runde"
    ],
    "adresse": [
-    "Schreberstraße 22",
+    "Projekt Zweiklang",
     "14167 Berlin-Zehlendorf"
    ],
    "kapitel": [
@@ -90,8 +90,8 @@
      ]
     },
     {
-     "titel": "Eure Richtung",
-     "sub": "Wünsche, offene Entscheidungen und Prozess",
+     "titel": "Das Konzept",
+     "sub": "Sanierungsziele, offene Entscheidungen und Prozess",
      "seiten": [
       "wuensche"
      ]
@@ -142,13 +142,13 @@
    "modul": "vorwort",
    "id": "vorwort",
    "bereich": "vor",
-   "dachzeile": "Persönlich für euch",
+   "dachzeile": "Persönlich für Sie",
    "titel": "Ein Haus, zwei Wohnungen, ein Plan",
-   "gruss": "Euer Marco",
-   "lead": "Auf Basis unseres Leistungsverzeichnisses liegen die ersten Rückmeldungen der Baupartner vor. Dieses Renovation Memo ordnet sie für euch ein – als Grundlage für Besichtigung, Aufmaß und die nächste Angebotsrunde.",
-   "links": "Wir vergleichen anonymisiert als A und B. Baupartner C hat sein Angebot noch nicht eingereicht; es folgt in Kürze und wird im Angebotsupdate ergänzt. A ist ein erster Entwurf, B eine unverbindliche Kostenindikation.",
+   "gruss": "Ihr Marco Kaimann",
+   "lead": "Wer dieses Haus kauft, will wissen, was die Sanierung kostet. Dieses Renovation Memo ordnet die ersten Angebote für Sie und Ihre Kaufinteressenten ein.",
+   "links": "Grundlage ist unser Leistungsverzeichnis zur Kernsanierung mit zweiter Wohneinheit. Wir vergleichen anonymisiert als A und B; das Angebot von C folgt in Kürze und wird im Angebotsupdate ergänzt.",
    "rechts": "Ein ehrliches Wort vorab: Beide Unterlagen sind noch keine Festpreise. Mengen beruhen auf Plänen und Schätzungen; Aufmaß, Schadstoff- und Feuchtebefund sowie die Wahl zwischen EH 70 und EH 55 entscheiden über die Endsumme.",
-   "schluss": "Ihr entscheidet, wen ihr beauftragt. Ich berate euch dabei und bleibe bis zur Fertigstellung an eurer Seite – für euch ist meine Begleitung kostenfrei."
+   "schluss": "Die künftigen Eigentümer entscheiden, wen sie beauftragen. Ich berate sie dabei und begleite sie bis zur Fertigstellung – für Sie und Ihre Kaufinteressenten ist meine Begleitung kostenfrei."
   },
   {
    "modul": "raster",
@@ -250,10 +250,10 @@
   {
    "modul": "raster",
    "id": "wuensche",
-   "kopf": "Eure Richtung",
-   "dachzeile": "Das habt ihr GRENFORD anvertraut",
-   "titel": "Euer Ziel, eure Vorgaben",
-   "intro": "Diese Ziele bilden die Grundlage unseres Leistungsverzeichnisses (Rev. 09 vom 01.12.2026), auf dem alle Baupartner kalkulieren.",
+   "kopf": "Das Konzept",
+   "dachzeile": "Worauf die Angebote beruhen",
+   "titel": "Ziele des Sanierungskonzepts",
+   "intro": "Diese Ziele bilden die Grundlage unseres Leistungsverzeichnisses (Rev. 09 vom 01.12.2026), auf dem alle Baupartner kalkulieren. Käufer können sie nach eigenen Wünschen anpassen.",
    "bloecke": [
     {
      "typ": "kv",
@@ -297,7 +297,7 @@
        "o"
       ]
      ],
-     "text": "Energetisches Ziel EH 70 oder EH 55, zweite Wohneinheit und Budgetrahmen gemeinsam festlegen."
+     "text": "Energetisches Ziel EH 70 oder EH 55, zweite Wohneinheit und Budgetrahmen legen die künftigen Eigentümer fest."
     },
     {
      "typ": "schritte",
@@ -308,7 +308,7 @@
       [
        "01 · Erledigt",
        "Aufnehmen",
-       "Wünsche, Bauakte und Energieausweis erfasst"
+       "Konzept, Bauakte und Energieausweis erfasst"
       ],
       [
        "02 · Erledigt",
@@ -328,12 +328,12 @@
       [
        "05 · Danach",
        "Entscheiden",
-       "Angebotsupdate mit allen drei"
+       "Angebotsupdate für Käufer"
       ]
      ]
     }
    ],
-   "quelle": "Grundlage: GRENFORD-LV Rev. 09 vom 01.12.2026 und persönliche Gespräche. Förderfähigkeit und energetische Zielerreichung sind durch Fachplanung zu bestätigen; dieses Memo sichert sie nicht zu."
+   "quelle": "Grundlage: GRENFORD-LV Rev. 09 vom 01.12.2026. Förderfähigkeit und energetische Zielerreichung sind durch Fachplanung zu bestätigen; dieses Memo sichert sie nicht zu."
   },
   {
    "modul": "bildseite",
@@ -370,8 +370,8 @@
    ],
    "dachzeile": "Bestandsaufnahme",
    "titel": [
-    "Euer Haus,",
-    "euer Ausgangspunkt"
+    "Das Haus,",
+    "der Ausgangspunkt"
    ],
    "text": "Freistehendes Einfamilienhaus von 1937 mit Garage und eingeschossigem Anbau von 1967/68 im Berliner Südwesten. Der Anbau mit Schlafraum, Bad und Flur ist der Ausgangspunkt für die zweite Wohneinheit.",
    "kennzahlen": [
@@ -687,7 +687,7 @@
      "schrift": 8.2,
      "titel": "Vor dem nächsten Schritt",
      "absaetze": [
-      "Besichtigung und Aufmaß abstimmen, OG- und Anbaumaße liefern. Fachplanung, Kessel- und Tankrückbau sowie Außenflächen ergänzen lassen. Die vorgesehene Bindung an eine Förderzusage (BEG) klären."
+      "Besichtigung und Aufmaß abstimmen, OG- und Anbaumaße nachreichen. Fachplanung, Kessel- und Tankrückbau sowie Außenflächen ergänzen lassen. Die vorgesehene Bindung an eine Förderzusage (BEG) klären."
      ]
     }
    ],
@@ -815,7 +815,7 @@
      "schrift": 8.2,
      "titel": "Vor dem nächsten Schritt",
      "absaetze": [
-      "Ortstermin und EH-Ziel festlegen, dann verbindliches Angebot anfordern. Bodenbelag (Vinyl zu 35 €/m²) und Materialbudgets mit euren Wünschen abgleichen."
+      "Ortstermin und EH-Ziel festlegen, dann verbindliches Angebot anfordern. Bodenbelag (Vinyl zu 35 €/m²) und Materialbudgets mit den Wünschen der Käufer abgleichen."
      ]
     }
    ],
@@ -1431,7 +1431,7 @@
    "modul": "raster",
    "id": "zahlung",
    "kopf": "Zahlung und Absicherung",
-   "dachzeile": "Was ihr wann zahlt",
+   "dachzeile": "Was wann fällig wird",
    "titel": "Zahlungspläne im Vergleich",
    "bloecke": [
     {
@@ -1580,8 +1580,8 @@
    "modul": "raster",
    "id": "einschaetzung",
    "kopf": "Einschätzung",
-   "dachzeile": "Nach der ersten Runde · für eure Planung",
-   "titel": "Beide weiterführen, C abwarten",
+   "dachzeile": "Nach der ersten Runde · für Ihre Kaufinteressenten",
+   "titel": "Realistischer Rahmen: 410–450 Tsd. € netto",
    "bloecke": [
     {
      "typ": "matrix",
@@ -1644,27 +1644,27 @@
        ]
       },
       {
-       "titel": "Eure nächsten Schritte",
+       "titel": "Für Kaufinteressenten",
        "akzent": true,
        "punkte": [
         [
-         "01 · Ziel und Budget",
-         "festlegen: EH 70 oder EH 55, zweite Wohneinheit, Budgetrahmen."
+         "01 · Konzept besprechen",
+         "EH 70 oder EH 55, zweite Wohneinheit, eigener Budgetrahmen."
         ],
         [
          "02 · Besichtigung",
-         "mit allen Baupartnern: Aufmaß und Befund vor Ort."
+         "mit den Baupartnern: Aufmaß und Befund vor Ort."
         ],
         [
          "03 · Angebotsupdate",
-         "mit drei vergleichbaren Angeboten – dann entscheidet ihr."
+         "mit drei vergleichbaren Angeboten als Grundlage für Kauf und Finanzierung."
         ]
        ]
       }
      ]
     }
    ],
-   "quelle": "Keine Referenz- oder Bonitätsprüfung der Baupartner; kein Angebot ist als passender Endpreis bestätigt. Ihr beauftragt direkt; GRENFORD übernimmt keine Bauleitung und keine Abnahme."
+   "quelle": "Keine Referenz- oder Bonitätsprüfung der Baupartner; kein Angebot ist als passender Endpreis bestätigt. Die künftigen Eigentümer beauftragen direkt; GRENFORD übernimmt keine Bauleitung und keine Abnahme."
   },
   {
    "modul": "kontakt",
@@ -1674,29 +1674,29 @@
    "bild_pos": "60% center",
    "kopf": "Nächster Schritt &amp; Kontakt",
    "claim": [
-    "Euer Haus,",
-    "euer nächster",
-    "Schritt"
+    "Ein Haus,",
+    "zwei Wohnungen,",
+    "ein Plan"
    ],
-   "dachzeile": "Euer Vorhaben gemeinsam umsetzen",
+   "dachzeile": "Das Vorhaben gemeinsam umsetzen",
    "titel": [
     "Gemeinsam",
     "weiterplanen"
    ],
-   "box_label": "Euer Ansprechpartner",
+   "box_label": "Ihr Ansprechpartner",
    "box_titel": "Marco Kaimann, Founder &amp; Strategic Advisor",
    "schritte": [
     [
-     "Ziel und Budget festlegen",
-     "Wir entscheiden gemeinsam über EH 70 oder EH 55, die zweite Wohneinheit und euren Budgetrahmen."
+     "Konzept vorstellen",
+     "Gern erläutere ich Ihren Kaufinteressenten das Konzept, die Varianten EH 70 und EH 55 und die zweite Wohneinheit – persönlich oder per Videocall."
     ],
     [
      "Besichtigung und Aufmaß",
-     "Ich stimme die Termine mit allen drei Baupartnern ab; danach liegen belastbare Mengen und Befunde vor."
+     "Ich stimme die Termine mit Ihnen und allen drei Baupartnern ab; danach liegen belastbare Mengen und Befunde vor."
     ],
     [
      "Angebotsupdate",
-     "Mit dem Angebot von C und den überarbeiteten Angeboten von A und B erhaltet ihr das zweite Memo als Entscheidungsgrundlage."
+     "Mit dem Angebot von C und den überarbeiteten Angeboten von A und B folgt das zweite Memo – auf Wunsch zugeschnitten auf die Ziele eines Käufers."
     ]
    ]
   },
@@ -1711,17 +1711,17 @@
    "modul": "recht",
    "id": "recht",
    "bereich": "nach",
-   "dachzeile": "GRENFORD Projects · Schreberstraße 22",
+   "dachzeile": "GRENFORD Projects · Projekt Zweiklang",
    "schrift": 8.8,
    "zeile": 12.8,
    "intro": [
-    "Dieses Memo dient der Entscheidungsvorbereitung. Woher die Zahlen stammen, welche Rollen gelten und wie ihr das Memo nutzen dürft, ist hier offengelegt.",
+    "Dieses Memo zeigt Kaufinteressenten den Sanierungsaufwand. Woher die Zahlen stammen, welche Rollen gelten und wie Sie das Memo nutzen dürfen, ist hier offengelegt.",
     "Es ersetzt keine Rechts-, Steuer-, Energie- oder Bauberatung und enthält keine Referenz- oder Bonitätsprüfung der Baupartner."
    ],
    "bloecke": [
     [
      "Kosten und Beratung",
-     "Ihr zahlt GRENFORD kein Honorar. Auch nach eurer Entscheidung für eine Baufirma bleibt die Beratung kostenlos: Ich beantworte eure Fragen und stehe euch bis zur Fertigstellung zur Seite. GRENFORD wird für die Vermittlung vom beauftragten Baupartner vergütet. Ob und wen ihr beauftragt, entscheidet allein ihr."
+     "Makler und Kaufinteressenten zahlen GRENFORD kein Honorar. Auch nach der Entscheidung für eine Baufirma bleibt die Beratung kostenlos; ich begleite die künftigen Eigentümer bis zur Fertigstellung. GRENFORD wird für die Vermittlung vom beauftragten Baupartner vergütet. Ob und wen sie beauftragen, entscheiden allein die künftigen Eigentümer."
     ],
     [
      "Angebote und Auswertung",
@@ -1729,11 +1729,11 @@
     ],
     [
      "Rolle und Verantwortung",
-     "Ihr beauftragt die Baufirma direkt. Angebot, Bauausführung, Gewährleistung und die Haftung dafür liegen bei der Baufirma; ebenso laufen die Zahlungen nur zwischen euch und ihr. GRENFORD übernimmt keine Bauleitung und keine Abnahme und gibt keine Erklärungen für euch oder die Baufirma ab."
+     "Die künftigen Eigentümer beauftragen die Baufirma direkt. Angebot, Bauausführung, Gewährleistung und Haftung liegen bei der Baufirma; Zahlungen laufen nur zwischen Bauherr und Baufirma. GRENFORD übernimmt keine Bauleitung und keine Abnahme. Das Memo ist kein Bestandteil des Kaufvertrags und keine Beschaffenheitsangabe zum Objekt."
     ],
     [
      "Vertraulichkeit und Urheberrecht",
-     "Dieses Memo ist für die Bauherrschaft der Schreberstraße 22 erstellt. Inhalt, Gestaltung, Texte, Diagramme und Auswertungen sind urheberrechtlich geschützt (© GRENFORD). Eine Weitergabe an Dritte, insbesondere an Baufirmen, ist nur mit Zustimmung zulässig; zur Verschwiegenheit verpflichtete Berater sind ausgenommen."
+     "Dieses Memo ist für den beauftragten Makler und dessen Kaufinteressenten erstellt; die Weitergabe an ernsthafte Kaufinteressenten und deren Berater ist ausdrücklich erlaubt. Inhalt, Gestaltung, Texte, Diagramme und Auswertungen sind urheberrechtlich geschützt (© GRENFORD). Eine Weitergabe an Baufirmen oder eine Veröffentlichung ist nur mit Zustimmung zulässig."
     ]
    ]
   },
