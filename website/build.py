@@ -366,9 +366,9 @@ def founder_bio():
         'Drei Beispiele: Bei einem Fix-&amp;-Flip-Vorhaben ergeben Wertermittlung, Renovation Memo und Property Brief zusammen Einkaufswert, Sanierungskosten und '
         'erzielbaren Verkaufspreis. Ein Zinshaus mit Sanierungsbedarf erhält im Investment Brief Kosten aus Originalangeboten von Baufirmen. Und wer eine geerbte Wohnung '
         'verkauft, sieht mit Wertermittlung und Property Brief, ob sich eine Auffrischung vor dem Verkauf lohnt.',
-        'Geführt wird GRENFORD von Marco Kaimann. Er bringt Erfahrung aus einem großen Berliner Maklerhaus, aus Immobilienmarktdaten und aus Transaktionen '
-        'für Investoren mit. Für Spezialfragen arbeitet GRENFORD mit Sachverständigen, Architekten und Finanzierern zusammen. Off-Market-Mandate, Angebote der '
-        'Baufirmen und Ihre Ziele werden vertraulich behandelt.']
+        'Geführt wird GRENFORD von Marco Kaimann. Seine Stationen reichen von einem großen Berliner Maklerhaus über den B2B-Vertrieb von Immobilienmarktdaten '
+        'bis zur Akquise und Transaktion von Off-Market-Projektentwicklungen für Investoren. Für Spezialfragen arbeitet GRENFORD mit Sachverständigen, '
+        'Architekten und Finanzierern zusammen. Off-Market-Mandate, Angebote der Baufirmen und Ihre Ziele werden vertraulich behandelt.']
     return ('<section class="founder founder-bio" id="marco"><figure>' + img('marco-kaimann.jpg', 'Marco Kaimann, Gründer von GRENFORD', '(max-width:760px) 88vw, 350px', 'loading="lazy"') +
             '</figure><div><h2 class="serif">Die Geschäftsidee</h2><p class="founder-role">Marco Kaimann, Gründer von GRENFORD</p>'
             + ''.join(f'<p>{p}</p>' for p in paras) +
