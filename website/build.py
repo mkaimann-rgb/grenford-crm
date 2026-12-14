@@ -337,7 +337,7 @@ def process(k=None):
 
 
 def founder():
-    return ('<section class="founder" id="marco"><figure>' + img('marco-kaimann.jpg', 'Marco Kaimann, Gründer von GRENFORD', '(max-width:760px) 88vw, 350px', 'loading="lazy"') +
+    return ('<section class="founder" id="marco"><figure>' + img('marco-kaimann.jpg', 'Porträt Marco Kaimann', '(max-width:760px) 88vw, 350px', 'loading="lazy"') +
             '</figure><div><h2 class="serif">Drei Bereiche, ein Ansprechpartner.</h2>'
             '<p>GRENFORD verbindet Investment, Property und Projects. Berührt ein Vorhaben mehr als einen Bereich, etwa Kauf, Sanierung und Verkauf bei einem Fix-&amp;-Flip-Objekt, greifen Wertermittlung, Renovation Memo und Property Brief ineinander, betreut von einem festen Ansprechpartner. Für Spezialfragen arbeitet GRENFORD mit einem eingespielten Netzwerk aus Sachverständigen, Architekten, Baufirmen und Finanzierern.</p>'
             f'<a class="text-link" href="{page("ueber-grenford")}#marco">Zur Geschäftsidee <span aria-hidden="true">↗</span></a>'
@@ -354,23 +354,21 @@ def idea():
              'Position für Position. Den Auftrag vergeben Sie direkt.')]
     items = ''.join(f'<article><h3>{E(t)}</h3><p>{E(x)}</p></article>' for t, x in cols)
     return ('<section class="values idea" id="idee"><div class="section-head"><h2 class="serif">Die Idee hinter GRENFORD</h2>'
-            '<p>Ein Ansprechpartner für drei Bereiche: Investment, Property und Projects.</p></div>'
+            '<p>Was GRENFORD in den drei Bereichen übernimmt.</p></div>'
             f'<div class="idea-grid">{items}</div></section>')
 
 
 def founder_bio():
     """Über GRENFORD: neben dem Portrait die Geschäftsidee als Fließtext, wie die Bereiche aufgebaut sind und sich verbinden lassen."""
     paras = [
-        'GRENFORD ist in drei Geschäftsbereiche gegliedert: <strong>Investment</strong> für Verkauf und Ankauf von Anlageimmobilien mit Investment Brief und Investment Memo, '
-        '<strong>Property</strong> für Wohnungen und Häuser mit dem Property Brief und <strong>Projects</strong> für Sanierungen mit dem Renovation Memo, das Bauangebote '
-        'vergleichbar macht. Die <strong>Wertermittlung</strong> verbindet alle drei: Sie zeigt den Wert heute und nach einer Sanierung.',
-        'Jeder Bereich funktioniert für sich, der eigentliche Gedanke liegt aber in der Verbindung. Je nach Vorhaben greifen die Bausteine ineinander: Bei einem Fix-&amp;-Flip-Geschäft ergeben Wertermittlung, '
-        'Renovation Memo und Property Brief zusammen Einkaufswert, Sanierungskosten und erzielbaren Verkaufspreis. Ein Anlageobjekt mit Sanierungsbedarf stützt sich mit '
-        'Investment Brief oder Investment Memo und Renovation Memo auf belastbare Angebote statt auf Schätzungen. Und wer eine geerbte Wohnung verkauft, sieht mit Wertermittlung und '
-        'Property Brief, ob sich eine Auffrischung vor dem Verkauf lohnt.',
-        'Dabei haben Sie einen festen Ansprechpartner. Geführt wird GRENFORD von Marco Kaimann, mit Erfahrung aus einem großen Berliner Maklerhaus, aus '
-        'Immobilienmarktdaten und aus Transaktionen für private und institutionelle Investoren. Für Spezialfragen arbeitet GRENFORD mit Sachverständigen, '
-        'Architekten und Finanzierern zusammen. Vertrauliches bleibt vertraulich: Off-Market-Mandate, Angebote der Baufirmen und Ihre Ziele verlassen GRENFORD nicht.']
+        'Die drei Bereiche funktionieren jeweils für sich. Die Geschäftsidee liegt in ihrer Verbindung: Eine Immobilie hat einen Wert, oft einen Sanierungsbedarf '
+        'und irgendwann einen Käufer. Dafür greifen bei GRENFORD die <strong>Wertermittlung</strong>, das <strong>Renovation Memo</strong> und die Unterlagen für Verkauf und Ankauf ineinander.',
+        'Drei Beispiele: Bei einem Fix-&amp;-Flip-Vorhaben ergeben Wertermittlung, Renovation Memo und Property Brief zusammen Einkaufswert, Sanierungskosten und '
+        'erzielbaren Verkaufspreis. Ein Zinshaus mit Sanierungsbedarf erhält im Investment Brief Kosten aus Originalangeboten von Baufirmen. Und wer eine geerbte Wohnung '
+        'verkauft, sieht mit Wertermittlung und Property Brief, ob sich eine Auffrischung vor dem Verkauf lohnt.',
+        'Geführt wird GRENFORD von Marco Kaimann. Er bringt Erfahrung aus einem großen Berliner Maklerhaus, aus Immobilienmarktdaten und aus Transaktionen '
+        'für Investoren mit. Für Spezialfragen arbeitet GRENFORD mit Sachverständigen, Architekten und Finanzierern zusammen. Off-Market-Mandate, Angebote der '
+        'Baufirmen und Ihre Ziele werden vertraulich behandelt.']
     return ('<section class="founder founder-bio" id="marco"><figure>' + img('marco-kaimann.jpg', 'Marco Kaimann, Gründer von GRENFORD', '(max-width:760px) 88vw, 350px', 'loading="lazy"') +
             '</figure><div><h2 class="serif">Die Geschäftsidee</h2><p class="founder-role">Marco Kaimann, Gründer von GRENFORD</p>'
             + ''.join(f'<p>{p}</p>' for p in paras) +
