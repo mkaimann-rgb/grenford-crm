@@ -347,7 +347,7 @@ def founder():
 def idea():
     """Über GRENFORD: warum es GRENFORD gibt und was es anders macht."""
     cols = [('Investment', 'Für Eigentümer, die ein Zinshaus, Hotel oder Grundstück vertraulich verkaufen, und für Investoren, die solche Objekte suchen. GRENFORD begleitet den gesamten Prozess: von der Erstberatung über den Investment Brief oder das Investment Memo bis zum Abschluss beim Notar. Auch nach dem Abschluss bleibt GRENFORD Ihr Ansprechpartner.'),
-            ('Property', 'Für den Verkauf und Kauf von Wohnungen und Häusern. GRENFORD übernimmt den gesamten Prozess: Erstberatung, Preis, Unterlagen, Property Brief, Besichtigungen und Verhandlung bis zum Notartermin. Auch nach dem Kauf oder Verkauf ist GRENFORD weiter für Sie da.'),
+            ('Property', 'Für den Verkauf und Kauf von Wohnungen und Häusern. GRENFORD übernimmt den gesamten Prozess: Erstberatung, Preisfindung, Aufbereitung der Unterlagen, Property Brief, Besichtigungen und Verhandlung bis zum Notartermin. Auch nach dem Kauf oder Verkauf ist GRENFORD weiter für Sie da.'),
             ('Projects', 'Für Eigentümer vor einer Sanierung. GRENFORD holt mindestens drei Originalangebote ein, vergleicht sie im Renovation Memo Position für Position und steht Ihnen als Sanierungsberater zur Seite. Auch nach Ihrer Entscheidung für eine Baufirma begleitet GRENFORD Sie beratend bis zur Fertigstellung der Baustelle.')]
     items = ''.join(f'<article><h3>{E(t)}</h3><p>{E(x)}</p></article>' for t, x in cols)
     return ('<section class="values idea" id="idee"><div class="section-head"><h2 class="serif">Die Idee hinter GRENFORD</h2>'
