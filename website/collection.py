@@ -24,7 +24,7 @@ def _mandate(i, d):
             f'<span class="mandate-region">{E(d["region"])}</span><h3>{E(d["title"])}</h3><p>{E(d["desc"])}</p>'
             f'<span class="mandate-status"><i></i>{E(d["status"])}</span>'
             f'<button class="collection-enquire" type="button" data-enquire="investment-interest" data-object="{E(d["title"] + " · " + d["region"], quote=True)}">'
-            f'Investment Memo anfragen <span aria-hidden="true">↗</span></button></article>')
+            f'Unterlagen anfragen <span aria-hidden="true">↗</span></button></article>')
 
 
 def _property(i, d):

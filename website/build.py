@@ -52,7 +52,7 @@ def request(intent, label, kind='button'):
 # Großmenü je Bereich: Bild, Sprungziele der Seite, rechts das Memo als nächster Schritt
 MEGA = {
     'investment': (['Leistung', '#leistung'], ['Objekt einordnen', '#bewertung'], ['Ankaufsprofil', '#bewertung-investment-search'],
-                   ['Off-Market-Angebote', '#collection'], ['Investment Memo', '#memo'], ['Fragen', '#fragen']),
+                   ['Off-Market-Angebote', '#collection'], ['Investment Brief und Memo', '#memo'], ['Fragen', '#fragen']),
     'property': (['Leistung', '#leistung'], ['Immobilie bewerten', '#bewertung'], ['Suchprofil hinterlegen', '#bewertung-property-search'],
                  ['Immobilien im Angebot', '#collection'], ['Property Brief', '#memo'], ['Fragen', '#fragen']),
     'projects': (['Leistung', '#leistung'], ['Wert nach Sanierung', '#bewertung'], ['Vergütung', '#verguetung'],
@@ -77,7 +77,7 @@ def mega(k):
     cta, wid = VALUE_CTA[k]
     return (f'<div class="mega"><div class="mega-inner"><figure>' + img(pic, '', '320px', 'loading="lazy"') + f'<figcaption>GRENFORD / {d["label"].upper()}</figcaption></figure>'
             f'<div class="mega-links"><strong>{d["label"]}</strong><ul>{links}</ul></div>'
-            f'<div class="mega-memo"><strong>{E(d["memo"])}</strong><p>{E(d["memoLead"])}</p>'
+            f'<div class="mega-memo"><strong>{E(d["brief"] + " und Memo" if d.get("brief") else d["memo"])}</strong><p>{E(d["memoLead"])}</p>'
             f'<a class="button" href="{page(k)}#bewertung-{wid}">{cta} <span aria-hidden="true">↗</span></a></div></div></div>')
 
 
@@ -108,7 +108,7 @@ def header(active):
 def footer():
     a = SITE['address']
     cols = {
-        'investment': [('Leistung', '#leistung'), ('Objekt einordnen', '#bewertung'), ('Ankaufsprofil', '#bewertung-investment-search'), ('Investment Memo', '#memo')],
+        'investment': [('Leistung', '#leistung'), ('Objekt einordnen', '#bewertung'), ('Ankaufsprofil', '#bewertung-investment-search'), ('Brief und Memo', '#memo')],
         'property': [('Immobilie bewerten', '#bewertung'), ('Suchprofil', '#bewertung-property-search'), ('Immobilien im Angebot', '#collection'), ('Property Brief', '#memo')],
         'projects': [('Wert nach Sanierung', '#bewertung'), ('Vergütung', '#verguetung'), ('Vorher & Nachher', '#beforeafter'), ('Renovation Memo', '#memo')],
     }
@@ -274,29 +274,48 @@ def pathways():
         desc, audience = copy[k]
         h += (f'<a class="pathway pathway-{k}" href="{page(k)}"><figure class="pathway-media">'
               + img(pics[k], '', '(max-width:760px) 88vw, 30vw', 'loading="lazy"') + '<span class="pathway-arrow" aria-hidden="true">↗</span></figure>'
-              f'<div class="pathway-body"><small>{audience}</small><h3>{d["label"]}</h3><p>{desc}</p>'
-              f'<span class="pathway-result">Am Ende erhalten Sie {"den" if k == "property" else "das"} <strong>{d["memo"]}</strong></span></div></a>')
+              f'<div class="pathway-body"><small>{audience}</small><h3>{d["label"]}</h3><p>{desc}</p>' +
+              (f'<span class="pathway-result">Am Ende erhalten Sie den <strong>{d["brief"]}</strong> oder das <strong>{d["memo"]}</strong></span></div></a>' if d.get('brief') else
+                 f'<span class="pathway-result">Am Ende erhalten Sie {"den" if k == "property" else "das"} <strong>{d["memo"]}</strong></span></div></a>'))
     return h + '</div></section>'
 
 
-def paper(k):
+def paper(k, name=None, lead=None, extra=''):
     d = D[k]
-    return (f'<div class="memo-paper memo-paper--{k}" role="img" aria-label="Schematische Vorschau: {d["memo"]}"><div class="paper-top"><span>GRENFORD<br>{d["label"].upper()}</span><span>ENTSCHEIDUNGS-<br>GRUNDLAGE</span></div>'
-            f'<div class="paper-center"><h3>{d["memo"].replace(" ", "<br>", 1)}</h3><p>{d["memoLead"]}</p></div>'
+    name, lead = name or d['memo'], lead or d['memoLead']
+    return (f'<div class="memo-paper memo-paper--{k}{extra}" role="img" aria-label="Schematische Vorschau: {name}"><div class="paper-top"><span>GRENFORD<br>{d["label"].upper()}</span><span>ENTSCHEIDUNGS-<br>GRUNDLAGE</span></div>'
+            f'<div class="paper-center"><h3>{name.replace(" ", "<br>", 1)}</h3><p>{lead}</p></div>'
             '<div class="paper-bottom"><span>Vertraulich</span><span class="paper-logo" aria-hidden="true"></span></div></div>')
+
+
+def formats(k):
+    """Investment: zwei Formate nach GRENFORD-Standard (Investment Brief, Investment Memo)."""
+    cards = ''.join(f'<article><h3>{E(n)}</h3><p class="fmt-for">{E(w)}</p><dl><div><dt>Typische Objekte</dt><dd>{E(o)}</dd></div>'
+                    f'<div><dt>Kern</dt><dd>{E(c)}</dd></div></dl></article>' for n, w, o, c in D[k]['formats'])
+    return f'<div class="memo-formats">{cards}</div>'
 
 
 def memos(k):
     d = D[k]
     chapters = ''.join(f'<article><div><h4>{E(a)}</h4><p>{E(b)}</p></div></article>' for a, b in d['chapters'])
+    if d.get('brief'):  # Investment: Brief und Memo
+        lead = ('Zwei Formate, ein Standard: der Investment Brief für vermietete Mehrfamilienhäuser und private Kapitalanleger, das Investment Memo für '
+                'Projektentwicklungen und professionelle Investoren. Zahlen, Optionen und offene Punkte stehen schriftlich nebeneinander, sodass Sie sie auch mit Bank oder Steuerberater besprechen können.')
+        papers = ('<div class="memo-papers">' + paper(k, d['brief'], 'Bestand, Rendite und Finanzierung.', ' memo-paper--brief') + paper(k) + '</div>')
+        cta = 'Brief oder Memo besprechen'
+    else:
+        lead = (f'{"Ein schriftlicher" if d["memo"].endswith("Brief") else "Ein schriftliches"} {d["memo"]}: Zahlen, Optionen und offene Punkte auf wenigen Seiten, '
+                f'sodass Sie {"ihn" if d["memo"].endswith("Brief") else "es"} auch mit Familie, Bank oder Steuerberater besprechen können.')
+        papers, cta = paper(k), d['memo'] + ' besprechen'
     return ('<section class="memo-studio" id="memo"><div class="section-head"><h2 class="serif">Was Sie am Ende in der Hand haben</h2>'
-            f'<p>{"Ein schriftlicher" if d["memo"].endswith("Brief") else "Ein schriftliches"} {d["memo"]}: Zahlen, Optionen und offene Punkte auf wenigen Seiten, sodass Sie {"ihn" if d["memo"].endswith("Brief") else "es"} auch mit Familie, Bank oder Steuerberater besprechen können.</p></div>'
-            '<div class="memo-detail-layout">' + paper(k) + f'<div class="memo-reading"><h3>Das steht drin</h3>'
-            + chapters + request(d['intent'], d['memo'] + ' besprechen') + '<small>Umfang und Inhalte werden individuell vereinbart. Schematische Produktvorschau.</small></div></div></section>')
+            f'<p>{lead}</p></div>'
+            + (formats(k) if d.get('formats') else '') +
+            '<div class="memo-detail-layout">' + papers + f'<div class="memo-reading"><h3>Das steht drin</h3>'
+            + chapters + request(d['intent'], cta) + '<small>Umfang und Inhalte werden individuell vereinbart. Schematische Produktvorschau.</small></div></div></section>')
 
 
 PROCESS_INTRO = {None: 'Jedes Mandat läuft in derselben Reihenfolge ab. Wie viel davon Sie brauchen, entscheiden Sie.',
-                 'investment': 'Vom vertraulichen Erstgespräch bis zur Beurkundung, mit dem Investment Memo als Grundlage.',
+                 'investment': 'Vom vertraulichen Erstgespräch bis zur Beurkundung, mit dem Investment Brief oder dem Investment Memo als Grundlage.',
                  'property': 'Vom ersten Gespräch bis zum Notartermin, mit dem Property Brief als Grundlage.',
                  'projects': 'Von der Leistungsbeschreibung bis zur Fertigstellung, mit dem Renovation Memo als Grundlage.'}
 
@@ -305,7 +324,7 @@ def process(k=None):
     # Je Schritt: Titel, Beschreibung, was Sie in diesem Schritt konkret erhalten
     steps = D[k]['steps'] if k else [('Verstehen', 'Ihr Vorhaben, Ihre Wünsche und Ihre Ziele kennenlernen.', 'Ein Erstgespräch, kostenfrei'),
                                      ('Einordnen', 'Rahmen, Unterlagen und Möglichkeiten zusammenbringen.', 'Eine erste Einschätzung und die Liste fehlender Unterlagen'),
-                                     ('Analysieren', 'Informationen und Unterschiede verständlich machen.', 'Ihr Memo: Investment Memo, Property Brief oder Renovation Memo'),
+                                     ('Analysieren', 'Informationen und Unterschiede verständlich machen.', 'Ihre Grundlage: Investment Brief oder Memo, Property Brief oder Renovation Memo'),
                                      ('Entscheiden', 'Eine fundierte Richtung und die nächsten Schritte festlegen.', 'Ihre Entscheidung, schriftlich festgehalten'),
                                      ('Begleiten', 'Bis zum Notartermin oder zur Fertigstellung, im vereinbarten Umfang.', 'Einen Ansprechpartner bis zum Abschluss')]
     items = ''.join(f'<li><span>{i:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><p class="step-gets"><small>Sie erhalten</small>{E(c)}</p></li>'
@@ -326,7 +345,7 @@ def idea():
     """Über GRENFORD: warum es GRENFORD gibt und was es anders macht."""
     cols = [('Das Problem', 'Exposés sollen verkaufen, Bauangebote sollen den Auftrag gewinnen, Kennzahlen stehen ohne Zusammenhang. Wer entscheiden muss, '
              'bekommt viele Unterlagen, aber selten ein vollständiges Bild.'),
-            ('Die Antwort', 'GRENFORD bereitet jede Entscheidung schriftlich vor: im Investment Memo, im Property Brief oder im Renovation Memo. Zahlen, Optionen und '
+            ('Die Antwort', 'GRENFORD bereitet jede Entscheidung schriftlich vor: im Investment Brief oder Investment Memo, im Property Brief oder im Renovation Memo. Zahlen, Optionen und '
              'offene Punkte stehen nebeneinander, auch die, die gegen einen schnellen Abschluss sprechen.'),
             ('Der Unterschied', 'Auch GRENFORD wird bei Abschluss vergütet. Bevor abgeschlossen wird, liegt aber eine Grundlage vor, die Sie prüfen, weitergeben '
              'und mit Bank, Familie oder Steuerberater besprechen können. Die Entscheidung bleibt bei Ihnen.')]
@@ -339,12 +358,12 @@ def idea():
 def founder_bio():
     """Über GRENFORD: neben dem Portrait die Geschäftsidee als Fließtext, wie die Bereiche aufgebaut sind und sich verbinden lassen."""
     paras = [
-        'GRENFORD ist in drei Geschäftsbereiche gegliedert: <strong>Investment</strong> für Verkauf und Ankauf von Anlageimmobilien mit dem Investment Memo, '
+        'GRENFORD ist in drei Geschäftsbereiche gegliedert: <strong>Investment</strong> für Verkauf und Ankauf von Anlageimmobilien mit Investment Brief und Investment Memo, '
         '<strong>Property</strong> für Wohnungen und Häuser mit dem Property Brief und <strong>Projects</strong> für Sanierungen mit dem Renovation Memo, das Bauangebote '
         'vergleichbar macht. Die <strong>Wertermittlung</strong> verbindet alle drei: Sie zeigt den Wert heute und nach einer Sanierung.',
         'Jeder Bereich funktioniert für sich, der eigentliche Gedanke liegt aber in der Verbindung. Je nach Vorhaben greifen die Bausteine ineinander: Bei einem Fix-&amp;-Flip-Geschäft ergeben Wertermittlung, '
         'Renovation Memo und Property Brief zusammen Einkaufswert, Sanierungskosten und erzielbaren Verkaufspreis. Ein Anlageobjekt mit Sanierungsbedarf stützt sich mit '
-        'Investment Memo und Renovation Memo auf belastbare Angebote statt auf Schätzungen. Und wer eine geerbte Wohnung verkauft, sieht mit Wertermittlung und '
+        'Investment Brief oder Investment Memo und Renovation Memo auf belastbare Angebote statt auf Schätzungen. Und wer eine geerbte Wohnung verkauft, sieht mit Wertermittlung und '
         'Property Brief, ob sich eine Auffrischung vor dem Verkauf lohnt.',
         'Dabei haben Sie einen festen Ansprechpartner. Geführt wird GRENFORD von Marco Kaimann, mit Erfahrung aus einem großen Berliner Maklerhaus, aus '
         'Immobilienmarktdaten und aus Transaktionen für private und institutionelle Investoren. Für Spezialfragen arbeitet GRENFORD mit Sachverständigen, '
@@ -407,7 +426,7 @@ def subpage(k):
     primary = (f'<a class="button" href="{p_key}">{p_label}<span aria-hidden="true">↓</span></a>' if p_key.startswith('#') else
                f'<a class="button" href="#bewertung-{p_key}" data-wz-open="{p_key}">{p_label}<span aria-hidden="true">↓</span></a>')
     if not sec:
-        second = f'<a class="text-link" href="#memo">{d["memo"]} ↓</a>'
+        second = f'<a class="text-link" href="#memo">{d.get("brief", "") + " und Memo" if d.get("brief") else d["memo"]} ↓</a>'
     elif sec[1].startswith('#'):  # einfacher Sprung, z. B. Property → ausgewählte Immobilien
         second = f'<a class="text-link" href="{sec[1]}">{sec[0]} <span aria-hidden="true">↓</span></a>'
     else:
@@ -423,7 +442,7 @@ def subpage(k):
              + {'investment': 'Objekt einordnen', 'property': 'Bewertung & Suchprofil', 'projects': 'Wert nach Sanierung'}[k] + '</a>'
              + ('<a href="#verguetung">Vergütung</a>' if k == 'projects' else '')
              + {'investment': '<a href="#collection">Off-Market</a>', 'property': '<a href="#collection">Immobilien</a><a href="#kombination">Nach dem Kauf</a>', 'projects': '<a href="#beforeafter">Vorher & Nachher</a>'}[k]
-             + f'<a href="#memo">{d["memo"]}</a><a href="#ablauf">5-Point Process</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>')
+             + f'<a href="#memo">{"Brief und Memo" if d.get("brief") else d["memo"]}</a><a href="#ablauf">5-Point Process</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>')
     intros = {
         'investment': ('Verkaufen oder ankaufen', 'Eigentümer begleitet GRENFORD beim Verkauf an passende Investoren. Käufer beauftragen GRENFORD, nach Anlageimmobilien zu suchen, die ihrem Profil entsprechen.',
                        'Verkaufen', 'Objekt und Ziele einordnen, dann gezielt einzelne Investoren ansprechen. Off-Market oder als Verkauf eines Gesamtobjekts beziehungsweise Portfolios.',
@@ -465,7 +484,7 @@ def valuation_teaser():
 def valuation_section(k):
     heads = {
         'investment': ('', 'Objekt einordnen lassen oder Ankaufsprofil hinterlegen',
-                       'Für Eigentümer, Bauträger und Investoren: Eckdaten in wenigen Schritten, vertraulich behandelt. Daraus entsteht die Grundlage für Ihr Investment Memo.'),
+                       'Für Eigentümer, Bauträger und Investoren: Eckdaten in wenigen Schritten, vertraulich behandelt. Daraus entsteht die Grundlage für Ihren Investment Brief oder Ihr Investment Memo.'),
         'property': ('', 'Was ist Ihre Immobilie wert?',
                      'Wer verkaufen möchte, erhält eine Einschätzung des Werts. Wer sucht, hinterlegt ein Suchprofil und hört von passenden Immobilien, bevor sie inseriert werden.'),
         'projects': ('', 'Was kostet die Sanierung, und was bringt sie?',
@@ -608,7 +627,7 @@ def ueber():
     body += ('<nav class="section-nav" aria-label="Seitenabschnitte"><a href="#idee">Die Idee</a><a href="#marco">Geschäftsidee</a><a href="#video">Video</a><a href="#felder">Bereiche</a>'
              f'<a href="{page("bewerten")}">Wertermittlung ↗</a><a href="{page("ratgeber")}">Ratgeber ↗</a><a href="#kontakt">Kontakt</a></nav>')
     body += idea() + '<div class="personal-approach">' + founder_bio() + '</div>' + founder_video()
-    links = [(page('investment'), 'Investment', 'Für Eigentümer, Investoren und Bauträger', 'Investment Memo'),
+    links = [(page('investment'), 'Investment', 'Für Eigentümer, Investoren und Bauträger', 'Investment Brief und Memo'),
              (page('property'), 'Property', 'Für Eigentümer, Käufer und private Kapitalanleger', 'Property Brief'),
              (page('projects'), 'Projects', 'Für Eigentümer vor einer Sanierung', 'Renovation Memo'),
              (page('bewerten'), 'Wertermittlung', 'Persönlich eingeschätzt und kostenfrei', 'Wertermittlung starten'),
@@ -685,7 +704,7 @@ INVEST_SERVICES = [
     ('Objekt- und Transaktionsanalyse', 'Was ist das Objekt wert, und für wen ist es interessant?',
      'Mieten, Leerstand, Bewirtschaftungskosten, Zustand und Lage ergeben zusammen den Wert, den ein Investor tatsächlich zahlt. '
      'GRENFORD rechnet das Objekt so, wie ein Käufer es rechnen würde, und zeigt, wo Reserven liegen: Mietanpassungen, Ausbau, Aufteilung oder eine andere Nutzung. '
-     'Das Ergebnis steht im Investment Memo und ist die Grundlage für Preis und Käuferkreis. Hat das Objekt Investitionsbedarf, liefert das Renovation Memo '
+     'Das Ergebnis steht im Investment Brief oder Investment Memo und ist die Grundlage für Preis und Käuferkreis. Hat das Objekt Investitionsbedarf, liefert das Renovation Memo '
      'den Capex aus Originalangeboten von Baufirmen statt aus Pauschalwerten.'),
     ('Grundstücks- und Projektanalyse', 'Was darf gebaut werden, und rechnet sich das?',
      'Bei Grundstücken und Projektentwicklungen beginnt der Wert beim Planungsrecht. Gemeinsam mit Architekten und Gutachtern aus dem Partnernetz '

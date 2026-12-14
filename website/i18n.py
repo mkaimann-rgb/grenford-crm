@@ -15,7 +15,7 @@ missing = {}  # deutscher Text -> erste Seite, auf der er fehlt
 _DONE = set(EN.values())  # bereits englisch (z. B. <title> nach der Meta-Übersetzung)
 
 # Texte ohne Buchstaben, Eigennamen und Adressen bleiben, wie sie sind
-_SKIP = re.compile(r'^[\W\d_]*$|^(GRENFORD|Marco Kaimann|STAYNAMIC|kontakt@grenford\.de|Investment|Property|Projects|Investment Memo|Property Brief|Renovation Memo|'
+_SKIP = re.compile(r'^[\W\d_]*$|^(GRENFORD|Marco Kaimann|STAYNAMIC|kontakt@grenford\.de|Investment|Property|Projects|Investment Memo|Investment Brief|Property Brief|Renovation Memo|'
                    r'GRENFORD / INVESTMENT|GRENFORD / PROPERTY|GRENFORD / PROJECTS|MARCO KAIMANN / GRÜNDER|WhatsApp|E-Mail|DE|EN|Off-Market|Core|Core\+|Value-Add|Opportunistic|'
                    r'Senior Living|Serviced Apartments|Asset Deal|Share Deal|Family Office|Multi-Tenant|Ist-Miete p\. a\.)$')
 _ATTR = re.compile(r'(\s(?:alt|aria-label|placeholder|title|data-label|data-confirm|data-error|data-success)=")([^"]*)(")')
@@ -104,7 +104,7 @@ JS_REPLACE = [
 ]
 
 # Zeichenketten, die Skripte mit Formularwerten vergleichen (value-Attribute bleiben deutsch): nicht übersetzen
-NO_JS = {'Suchprofil im Kundenauftrag', 'Immobilie / Portfolio verkaufen', 'Investment Memo / Objektinformationen', 'Immobilie verkaufen',
+NO_JS = {'Suchprofil im Kundenauftrag', 'Immobilie / Portfolio verkaufen', 'Investment Brief oder Memo / Objektinformationen', 'Immobilie verkaufen',
          'Kaufinteresse / Property Brief', 'Sanierung / Innenumbau planen'}
 
 _NUM = re.compile(r'\d{1,3}(?:\.\d{3})+|\d+,\d+')

@@ -44,7 +44,7 @@ if (endpointMeta) FORM_ENDPOINT = endpointMeta.content.trim();
 const MAIL = (document.querySelector('meta[name="grenford-email"]') || {}).content || 'kontakt@grenford.de';
 
 // Texte wie auf der veröffentlichten Seite.
-const TITLES = { investment: 'Request Investment Memo', property: 'Request Property Brief', projects: 'Request Renovation Memo' };
+const TITLES = { investment: 'Request Investment Brief or Memo', property: 'Request Property Brief', projects: 'Request Renovation Memo' };
 const LEADS = {
   '': 'Six short questions. The first conversation is free of charge.',
   investment: 'Six short questions about your property or acquisition profile, treated confidentially.',
@@ -63,7 +63,7 @@ const SUBJECT = { investment: 'investment', property: 'property', projects: 'ren
 const INTENT = {
   'investment-search': ['investment', 'Suchprofil im Kundenauftrag'],
   'investment-offer': ['investment', 'Immobilie / Portfolio verkaufen'],
-  'investment-interest': ['investment', 'Investment Memo / Objektinformationen'],
+  'investment-interest': ['investment', 'Investment Brief oder Memo / Objektinformationen'],
   'property-sell': ['property', 'Immobilie verkaufen'],
   'property-buy': ['property', 'Kaufinteresse / Property Brief'],
   'projects': ['projects', 'Sanierung / Innenumbau planen']

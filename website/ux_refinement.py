@@ -11,14 +11,14 @@ from paths import SITE, page, img
 
 E = html.escape
 LABELS = {'investment': 'Investment', 'property': 'Property', 'projects': 'Projects'}
-MEMO = {'investment': 'Investment Memo', 'property': 'Property Brief', 'projects': 'Renovation Memo'}
+MEMO = {'investment': 'Investment Brief oder Memo', 'property': 'Property Brief', 'projects': 'Renovation Memo'}
 ASSETS = {
     'investment': ['Boutique-Hotel bis 50 Zimmer', 'Zinshaus / Mehrfamilienhaus', 'Grundstück', 'Kleine Logistikhalle', 'Büro', 'Serviced Apartments', 'Senior Living', 'Sonstiges'],
     'property': ['Wohnung', 'Einfamilienhaus', 'Reihenhaus', 'Kleines Grundstück', 'Gewerbeeinheit bis 100 m²', 'Sonstiges'],
     'projects': ['Wohnung', 'Haus', 'Bad', 'Neubau-Innenausbau', 'Ferienimmobilie', 'Sonstiges'],
 }
 INTENTS = {
-    'investment': ['Investment Memo / Objektinformationen', 'Immobilie / Portfolio verkaufen', 'Suchprofil im Kundenauftrag'],
+    'investment': ['Investment Brief oder Memo / Objektinformationen', 'Immobilie / Portfolio verkaufen', 'Suchprofil im Kundenauftrag'],
     'property': ['Immobilie verkaufen', 'Kaufinteresse / Property Brief'],
     'projects': ['Sanierung / Innenumbau planen', 'Bauangebote vergleichen'],
 }
@@ -144,7 +144,7 @@ MAP_SKETCH = (
 def contact(subject=None, company=False, lead=None):
     """Kontakt: auf jeder Seite derselbe Block. Links Person und direkte Wege samt Lageskizze, rechts die kurze Nachricht."""
     a = SITE['address']
-    subjects = [('general', 'Allgemeine Anfrage'), ('investment', 'Investment Memo anfragen'), ('property', 'Property Brief anfragen'), ('renovation', 'Renovation Memo anfragen')]
+    subjects = [('general', 'Allgemeine Anfrage'), ('investment', 'Investment Brief oder Memo anfragen'), ('property', 'Property Brief anfragen'), ('renovation', 'Renovation Memo anfragen')]
     options = ''.join(f'<option value="{v}"{" selected" if v == subject else ""}>{label}</option>' for v, label in subjects)
     firm = ('<label class="ux-full">Unternehmen (optional)<input name="company" id="contact-company" autocomplete="organization" maxlength="180"></label>'
             if company else '')

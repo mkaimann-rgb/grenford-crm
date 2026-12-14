@@ -500,7 +500,7 @@ ARTICLES += [
   'key': ['Der Faktor bezieht sich auf die angesetzte Miete; prüfen Sie, wie viel davon belegt ist.',
           'Investitionsbedarf der ersten Jahre gehört in den Einstandspreis, nicht in die Zukunft.',
           'Offene Prüfpunkte gehören als Vorbehalt oder Abschlag ins Kaufangebot.'],
-  'next': ('Transaktion besprechen', 'investment', '#bewertung-investment-search', 'Ankaufsprofil hinterlegen oder ein konkretes Objekt vertraulich einordnen lassen. Die Prüfung fasst GRENFORD im Investment Memo zusammen.'),
+  'next': ('Transaktion besprechen', 'investment', '#bewertung-investment-search', 'Ankaufsprofil hinterlegen oder ein konkretes Objekt vertraulich einordnen lassen. Die Prüfung fasst GRENFORD im Investment Brief oder Investment Memo zusammen.'),
   'related': ['off-market-oder-oeffentlich', 'markt', 'bodenrichtwert-verstehen'],
   'review': ['Rechenbeispiel fiktiv; Darstellung der Kennzahlen (Faktor, Bruttoanfangsrendite) fachlich prüfen',
              'Hinweise zu Grunderwerbsteuer Berlin, sozialen Erhaltungsgebieten, Vorkaufsrecht und Mietrecht vor Veröffentlichung juristisch bzw. steuerlich prüfen lassen'],

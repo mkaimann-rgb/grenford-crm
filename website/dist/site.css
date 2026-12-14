@@ -1948,3 +1948,20 @@ body.page-property .memo-studio .button:hover *{color:#fff!important}
 @media(max-width:900px){.dl-grid,.dl-matrix{grid-template-columns:1fr;gap:34px}.dl-kpis,.dl-money{grid-template-columns:1fr 1fr;row-gap:22px}
  .dl-hard{grid-template-columns:1fr 1fr}.dl-timeline{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--blue);padding:0 0 0 24px}
  .dl-timeline li::before{top:22px;left:-33px}.dl-conf{position:static;display:inline-block;margin-bottom:14px}.dl-sec{padding:70px 6%}}
+
+/* ---------------------------------------------------------------- Investment: zwei Formate (Investment Brief, Investment Memo) */
+.memo-formats{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:45px}
+.memo-formats article{border-top:2px solid var(--orange-light);padding:22px 0 0}
+.memo-formats h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.04em;color:var(--paper);margin:0 0 8px}
+.memo-formats .fmt-for{font-size:13px;color:var(--orange-light);margin:0 0 16px}
+.memo-formats dl{margin:0}.memo-formats dl div{border-top:1px solid #ffffff30;padding:11px 0;display:grid;grid-template-columns:130px 1fr;gap:14px}
+.memo-formats dt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#c8d1d7}
+.memo-formats dd{margin:0;font-size:13px;color:var(--paper)}
+.memo-papers{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:end}
+.memo-papers .memo-paper{aspect-ratio:.74;padding:22px;box-shadow:8px 8px 0 #1c1d20}
+.memo-papers .paper-center h3{font-size:clamp(30px,3vw,44px)!important;line-height:.95}
+.memo-papers .paper-center p{font-size:10px}
+.memo-papers .paper-logo{width:70px;height:44px}
+.memo-paper--brief{background:#dcebe7!important;--edition-ink:#24534c;--edition-mark:#2e6b62;--edition-line:#24534c40}
+.memo-paper--brief .paper-center h3{color:#24534c!important}
+@media(max-width:760px){.memo-formats{grid-template-columns:1fr;gap:22px}.memo-formats dl div{grid-template-columns:1fr;gap:4px}.memo-papers{gap:14px}.memo-papers .memo-paper{padding:16px;min-height:0}.memo-papers .paper-center h3{font-size:28px!important}}
