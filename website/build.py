@@ -299,8 +299,8 @@ def memos(k):
     d = D[k]
     chapters = ''.join(f'<article><div><h4>{E(a)}</h4><p>{E(b)}</p></div></article>' for a, b in d['chapters'])
     if d.get('brief'):  # Investment: Brief und Memo
-        lead = ('Zwei Formate, ein Standard: der Investment Brief für vermietete Mehrfamilienhäuser und private Kapitalanleger, das Investment Memo für '
-                'Projektentwicklungen und professionelle Investoren. Zahlen, Optionen und offene Punkte stehen schriftlich nebeneinander, sodass Sie sie auch mit Bank oder Steuerberater besprechen können.')
+        lead = ('Zwei Formate, ein Standard. Welches Format ein Objekt erhält, entscheidet seine Art: der Investment Brief für vermietete Bestandsobjekte, '
+                'das Investment Memo für Grundstücke, Projektentwicklungen, Hotels, Logistik und Portfolios. Zahlen, Optionen und offene Punkte stehen schriftlich nebeneinander, sodass Sie sie auch mit Bank oder Steuerberater besprechen können.')
         papers = ('<div class="memo-papers">' + paper(k, d['brief'], 'Bestand, Rendite und Finanzierung.', ' memo-paper--brief') + paper(k) + '</div>')
         cta = 'Brief oder Memo besprechen'
     else:
