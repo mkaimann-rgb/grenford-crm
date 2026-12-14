@@ -346,15 +346,15 @@ def founder():
 
 def idea():
     """Über GRENFORD: warum es GRENFORD gibt und was es anders macht."""
-    cols = [('Der Ausgangspunkt', 'Bei Kauf, Verkauf, Anlage oder Sanierung einer Immobilie kommen viele Unterlagen zusammen: Objektdaten, Angebote, Pläne '
-             'und Kennzahlen. GRENFORD führt sie zusammen.'),
-            ('Die Arbeitsweise', 'Jede Entscheidung wird schriftlich vorbereitet: im Investment Brief oder Investment Memo, im Property Brief oder im Renovation Memo. '
-             'Zahlen, Optionen und offene Punkte stehen übersichtlich nebeneinander.'),
-            ('Ihre Grundlage', 'Sie erhalten eine Unterlage, die Sie in Ruhe prüfen und mit Bank, Familie oder Steuerberater besprechen können. '
-             'Die Entscheidung treffen Sie.')]
+    cols = [('Investment', 'Für Eigentümer, die ein Zinshaus, Hotel oder Grundstück vertraulich verkaufen möchten, und für Investoren, die solche Objekte suchen. '
+             'Jedes Objekt wird im Investment Brief oder Investment Memo aufbereitet.'),
+            ('Property', 'Für den Verkauf und Kauf von Wohnungen und Häusern. GRENFORD kümmert sich um Preis, Unterlagen und Besichtigungen. '
+             'Der Property Brief stellt die Immobilie vor, die Begleitung reicht bis zum Notar.'),
+            ('Projects', 'Für Eigentümer vor einer Sanierung. GRENFORD holt Angebote auf gemeinsamer Grundlage ein und vergleicht sie im Renovation Memo '
+             'Position für Position. Den Auftrag vergeben Sie direkt.')]
     items = ''.join(f'<article><h3>{E(t)}</h3><p>{E(x)}</p></article>' for t, x in cols)
     return ('<section class="values idea" id="idee"><div class="section-head"><h2 class="serif">Die Idee hinter GRENFORD</h2>'
-            '<p>Wie GRENFORD arbeitet und was Sie erhalten.</p></div>'
+            '<p>Ein Ansprechpartner für drei Bereiche: Investment, Property und Projects.</p></div>'
             f'<div class="idea-grid">{items}</div></section>')
 
 
