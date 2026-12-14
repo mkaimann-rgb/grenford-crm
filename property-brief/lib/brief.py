@@ -812,7 +812,8 @@ def m_agb(d, obj):
     k = obj['kosten']
     agb = open(os.path.join(SHARED, d.get('datei', 'agb.html'))).read().replace('{{courtage_satz}}', k.get('agb_courtage', ''))
     p = re.findall(r'<h4>.*?</p>', agb)
-    t1, t2 = d.get('teilung', [3, 7]); cols = [''.join(p[0:t1]), ''.join(p[t1:t2]), ''.join(p[t2:])]
+    m = re.search(r'<!--\s*teilung:\s*(\d+)\s*,\s*(\d+)\s*-->', agb)  # Spaltenaufteilung je AGB-Datei, Objekt kann überschreiben
+    t1, t2 = d.get('teilung', [int(m.group(1)), int(m.group(2))] if m else [3, 7]); cols = [''.join(p[0:t1]), ''.join(p[t1:t2]), ''.join(p[t2:])]
     return (chrome('Anhang · Allgemeine Geschäftsbedingungen') + head(d.get('dachzeile', 'GRENFORD Property · Immobilienvermittlung'), 'Allgemeine Geschäftsbedingungen.', 29, 32, 438)
             + T(51, 417, 'N', 8, 11.6, GREY, f'Marco Kaimann, Einzelunternehmer, Geschäftsbezeichnung GRENFORD · Kurfürstendamm 96, 10709 Berlin · mkaimann@grenford.de · Stand: {obj["meta"]["agb_stand"]}')
             + ''.join(f'<div class="t agb" style="left:{x}pt;top:{H-399:.1f}pt;width:255pt;{d.get("stil", "")}">{c}</div>' for x, c in zip((51, 324, 597), cols)))

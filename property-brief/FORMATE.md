@@ -178,12 +178,15 @@ Die Annahmen stehen oben in `quelle/erzeuge_objekt.py`. Alle Kennzahlen werden d
 
 Pflichten gegenüber Verbrauchern (beide Investment-AGB):
 
+- **Einordnung des Käufers:** Beide Investment-AGB enthalten in § 1 die Einordnung nach § 13/§ 14 BGB (Zweck des Erwerbs, nicht Vermögen oder Kaufpreis). Der Käufer gibt sie bei Abschluss des Maklervertrags in Textform an; auf der Website ist „Sie handeln als“ (Privatperson/Unternehmen) in allen Anfrageformularen Pflicht. In der Maklervertragsvorlage dazu ein Ankreuzfeld mit Firma, Register und wirtschaftlich Berechtigtem.
 - **Widerrufsrecht:** Maklerverträge per E-Mail, Telefon oder außerhalb der Geschäftsräume sind Fernabsatz- bzw. Außergeschäftsraumverträge (§§ 312b, 312c, 312g, 355 BGB; BGH, Urteil vom 07.07.2016, I ZR 30/15). Mit dem Maklervertrag immer Widerrufsbelehrung und Muster-Widerrufsformular senden. Soll GRENFORD vor Ablauf der 14 Tage tätig werden (z. B. Adresse und Unterlagen senden), braucht es die ausdrückliche Bitte des Verbrauchers und seine Bestätigung, dass er bei vollständiger Erfüllung sein Widerrufsrecht verliert (§ 356 Abs. 4, § 357a BGB). Ohne Belehrung verlängert sich die Widerrufsfrist auf bis zu 12 Monate und 14 Tage, und die Provision kann entfallen.
 - **Preisangabe:** Gegenüber Verbrauchern immer den Gesamtbetrag inklusive Mehrwertsteuer nennen (§ 3 PAngV), also „5,0 % zzgl. MwSt., insgesamt 5,95 %“ bzw. „6,00 % zzgl. MwSt., insgesamt 7,14 %“.
 - **Gerichtsstand und Formklauseln:** Gerichtsstand Berlin nur gegenüber Kaufleuten (§ 38 ZPO); keine Schriftformklausel, die mündliche Individualabreden aushebelt (§ 305b BGB).
 - **Haftung:** Haftungsbegrenzung nur im Rahmen von § 309 Nr. 7 BGB (unbeschränkt bei Vorsatz, grober Fahrlässigkeit, Leben, Körper, Gesundheit).
 - **Geldwäsche:** Identifizierung des Käufers und des wirtschaftlich Berechtigten nach dem GwG, spätestens sobald ein ernsthaftes Kaufinteresse besteht.
 - **Verbraucherschlichtung:** Hinweis im Impressum vorhanden („nicht bereit oder verpflichtet“, § 36 VSBG); als Einzelunternehmer mit höchstens 10 Beschäftigten keine Teilnahmepflicht. Einen Link auf die EU-OS-Plattform nicht mehr verwenden; die Plattform wurde 2025 eingestellt.
+
+Layout: Die AGB-Seite verteilt die Paragrafen auf drei Spalten. Die Aufteilung steht als Kommentar in der AGB-Datei (`<!-- teilung: 2,6 -->` beim Investment Memo, Standard 3,7); ein Objekt kann sie mit `"teilung"` überschreiben. Neue Investment Memos verwenden die Standardschrift der AGB-Seite (kein `"stil"` mit 7,9 pt), sonst reicht der Platz nicht.
 
 Bestehende Dokumente (z. B. Investment Memo MonteSana, B2B-Hinweis im Disclaimer) bleiben unverändert. Neue Memos verwenden den neutralen Hinweis „nur für den freigeschalteten Empfänger“.
 
