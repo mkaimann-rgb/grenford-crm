@@ -1,0 +1,58 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>STAYNAMIC Fragen und Kontakt</title>
+<meta name="claude:search" content="Website-Entwurf für STAYNAMIC by Grenford: digitale Gästekommunikation, Landingpage und Gästeguide für Ferienhausvermieter, erzählt von einem Vermieter am Beispiel des Beach House Usedom. Unterseiten für Geschichte, Pakete und Preise, Extras sowie Fragen und Kontakt. Plakatartige Gestaltung in Petrol, Sand und Ocker mit eingefärbten Fotos eines reetgedeckten Ferienhauses und einem runden Stempel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="style.css">
+</head><body><header><div class="bar">
+<a class="brand" href="index.html"><img src="img/logo.png" alt="" width="34" height="34"><span><b>STAYNAMIC</b><small>by Grenford</small></span></a>
+<nav class="main" id="nav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="geschichte.html">Geschichte</a><a href="pakete.html">Pakete</a><a href="extras.html">Extras</a><a href="fragen.html" aria-current=page>Fragen und Kontakt</a></nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+<a class="btn" href="fragen.html#kontakt">Gespräch vereinbaren</a>
+</div></header>
+<main><section class="poster sub"><div class="duo"><img src="img/beach-house-schlafen.webp" alt="" style="object-position:50% 55%"></div><div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+<g class="ring"><text font-family="Poppins,sans-serif" font-size="15.5" font-weight="600" letter-spacing="3.1" fill="currentColor"><textPath href="#c">VON VERMIETER FÜR VERMIETER · USEDOM SEIT 2022 ·</textPath></text></g>
+<circle cx="100" cy="100" r="52" fill="currentColor"/><path d="M72 108 L100 84 L128 108 M80 101 V122 H120 V101" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="inner"><h1>Fragen und Kontakt.<span class="en">Questions and contact.</span></h1><p class="lead">Die häufigsten Fragen, kurz beantwortet. Und wenn Ihre fehlt: Ein Vermieter antwortet Ihnen in der Regel innerhalb von 24 Stunden.</p></div></section>
+<section class="band"><div class="wrap faq">
+<div><h2>Häufige Fragen<span class="en">FAQ</span></h2></div>
+<div><details open><summary>Was kostet STAYNAMIC?</summary><p>Das Presence-Paket kostet 299 € netto pro Jahr. Das Eigentümer-Paket kostet einmalig 1.290 € netto für die Einrichtung der kompletten Gästekommunikation; das Presence-Paket ist enthalten. Musikpaket, Shopify-Kanal und weitere Extras kommen gesondert dazu.</p></details><details><summary>Was ist der Unterschied zwischen den Paketen?</summary><p>Das Presence-Paket macht Ihr Haus sichtbar: Landingpage, Gästeguide, Buchungsseite und Social-Media-Platzierung. Das Eigentümer-Paket richtet zusätzlich bis zu 16 Mailvorlagen in Deutsch und Englisch ein, mit Corporate Design, PDF-Vorlagen, GiroCodes und Versandautomatisierung.</p></details><details><summary>Welche Mails sind enthalten?</summary><p>8 standardisierte Hauptmailings, 5 situationsabhängige Mailings und bis zu 3 individuelle Zusatzmailings, also bis zu 16 Vorlagen oder 32 Sprachfassungen pro Eigentümer. Welche Automatisierungen eingerichtet werden, hängt davon ab, was Ihr Buchungssystem technisch erlaubt.</p></details><details><summary>Müssen meine Gäste eine App installieren?</summary><p>Nein. Landingpage und Gästeguide laufen im Browser. Gäste öffnen den Guide per Link oder QR-Code, auf jedem Gerät.</p></details><details><summary>Muss ich Airbnb oder Booking.com verlassen?</summary><p>Nein. STAYNAMIC ergänzt die Plattformen. Ziel ist, dass mehr Gäste direkt bei Ihnen anfragen und wiederkommen.</p></details><details><summary>Kann ich meine eigene Domain nutzen?</summary><p>Ja, als Zusatz-Feature. Ihre Domain wird direkt mit Landingpage und Gästeguide verbunden.</p></details><details><summary>Wer steckt hinter STAYNAMIC?</summary><p>Marco Kaimann, Vermieter des Beach House Usedom seit 2022 und Gründer von GRENFORD. STAYNAMIC ist eine Marke von GRENFORD mit Sitz in Berlin.</p></details></div>
+</div></section>
+<section class="band petrol contact" id="kontakt"><div class="wrap">
+<div><h2>Sprechen wir über Ihr Haus.<span class="en">Let’s talk about your place.</span></h2>
+<p class="lead">Kostenlos, rund 15 Minuten und ohne Verkaufsdruck.</p>
+<div class="ways"><a href="mailto:hello@staynamic.com">E-Mail<span>hello@staynamic.com</span></a><a href="https://wa.me/491724259087">WhatsApp<span>+49 172 4259087</span></a><a href="https://www.instagram.com/staynamic/">Instagram<span>@staynamic</span></a><div>Adresse<span>Kurfürstendamm 96, 10709 Berlin</span></div></div></div>
+<form id="f" novalidate>
+<label for="f-name">Name<input id="f-name" autocomplete="name" required></label>
+<label for="f-mail">E-Mail<input id="f-mail" type="email" autocomplete="email" required></label>
+<label for="f-paket">Interesse<select id="f-paket"><option>Eigentümer-Paket (1.290 €)</option><option>Presence-Paket (299 € pro Jahr)</option><option>Extras</option><option>Noch unsicher</option></select></label>
+<label for="f-msg">Ihr Haus<textarea id="f-msg" rows="4" placeholder="Ort, Größe, wie Sie heute vermieten"></textarea></label>
+<button class="btn" type="submit">Anfrage als E-Mail öffnen</button>
+<p class="ok" id="f-ok" hidden>Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie an hello@staynamic.com.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap">
+<div><b>STAYNAMIC by Grenford</b>Digitale Gästekommunikation für Ferienhäuser.<br>Kurfürstendamm 96, 10709 Berlin</div>
+<div><b>Seiten</b><a href="index.html">Start</a><a href="geschichte.html">Geschichte</a><a href="pakete.html">Pakete</a><a href="extras.html">Extras</a><a href="fragen.html">Fragen und Kontakt</a></div>
+<div><b>Kontakt</b><a href="mailto:hello@staynamic.com">hello@staynamic.com</a><a href="https://wa.me/491724259087">WhatsApp +49 172 4259087</a><a href="https://www.instagram.com/staynamic/">Instagram @staynamic</a></div>
+<div><b>Rechtliches</b><a href="https://www.staynamic.com/legal#imprint">Impressum</a><a href="https://www.staynamic.com/legal#privacy">Datenschutz</a><a href="https://www.staynamic.com/legal#terms">AGB</a></div>
+<p class="copy">© 2026 STAYNAMIC by Grenford · Alle Preise netto zuzüglich gesetzlicher Mehrwertsteuer.</p>
+</div></footer>
+<script>
+{
+  const b = document.querySelector('.menu'), n = document.getElementById('nav');
+  b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); n.classList.toggle('open', o); b.textContent = o ? 'Schließen' : 'Menü'; });
+  const g = document.getElementById('grid16');
+  if (g) {
+    const k = [...Array(8).fill(['e1', 'Haupt']), ...Array(5).fill(['e2', 'Situativ']), ...Array(3).fill(['e3', 'Individuell'])];
+    g.innerHTML = k.map(([c, t], i) => `<div class="env ${c}"><b>${i + 1}</b><span>${t}</span><i><span>DE</span><span>EN</span></i></div>`).join('');
+  }
+  const f = document.getElementById('f');
+  if (f) f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    if (!v('f-name')) return document.getElementById('f-name').focus();
+    if (!v('f-mail')) return document.getElementById('f-mail').focus();
+    document.getElementById('f-ok').hidden = false;
+    location.href = 'mailto:hello@staynamic.com?subject=' + encodeURIComponent('Anfrage STAYNAMIC: ' + v('f-paket')) + '&body=' + encodeURIComponent('Name: ' + v('f-name') + '\nE-Mail: ' + v('f-mail') + '\nInteresse: ' + v('f-paket') + '\n\n' + v('f-msg'));
+  });
+}
+</script>
+</body></html>
