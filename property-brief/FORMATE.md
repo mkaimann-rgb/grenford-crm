@@ -176,6 +176,26 @@ Die Annahmen stehen oben in `quelle/erzeuge_objekt.py`. Alle Kennzahlen werden d
 | `shared/agb_investment_brief.html` | Investment Brief | 6,00 % zzgl. MwSt. (7,14 %) | Unternehmer und Verbraucher. §§ 656a–656d BGB nicht bei Mehrfamilien- und Wohn- und Geschäftshäusern; zwingend bei einzelner Wohnung oder Einfamilienhaus (auch vermietet) an Verbraucher, dann Käufercourtage höchstens wie Verkäufer und erst nach dessen Zahlung fällig |
 | `shared/agb_investment.html` | Investment Memo | 5,0 % zzgl. MwSt. (5,95 %) | Unternehmer und Verbraucher. §§ 656a–656d BGB nicht bei Grundstücken, Entwicklungen, Hotel, Logistik, Gewerbe, Portfolios; Ausnahme wie oben |
 
+### Courtage: Verbraucher und Unternehmen
+
+Die Höhe ist gesetzlich nicht festgelegt. GRENFORD verlangt von Verbrauchern und Unternehmen **denselben Satz**; der Unterschied liegt nur in den Regeln drumherum.
+
+| Fall | Käufer ist Verbraucher | Käufer ist Unternehmen |
+|---|---|---|
+| Investment Brief, Mehrfamilienhaus / Wohn- und Geschäftshaus | 6,00 % zzgl. MwSt., **insgesamt 7,14 %**; keine Halbteilung | 6,00 % zzgl. MwSt. |
+| Investment Brief, einzelne (auch vermietete) Wohnung oder Einfamilienhaus | **Halbteilung** (§§ 656c, 656d BGB): höchstens wie der Verkäufer, fällig erst nach dessen Zahlung; Maklervertrag in Textform (§ 656a BGB) | 6,00 % zzgl. MwSt. |
+| Investment Memo: Grundstück, Entwicklung, Hotel, Logistik, Gewerbe, Portfolio | 5,0 % zzgl. MwSt., **insgesamt 5,95 %**; keine Halbteilung | 5,0 % zzgl. MwSt. |
+| Property Brief: Wohnung oder Haus | **Halbteilung**, Satz je Objekt (`kosten.agb_courtage`) | frei vereinbar |
+
+Regeln:
+
+- Die Courtage entsteht nur bei Erfolg: wirksamer Kaufvertrag durch Nachweis oder Vermittlung (§ 652 BGB). Keine erfolgsunabhängige Provision, keine Reservierungsgebühr, kein pauschaler Aufwendungsersatz und keine pauschale Folge- oder Vorkenntnisprovision per AGB.
+- Gegenüber Verbrauchern immer den Gesamtbetrag inklusive MwSt. nennen (§ 3 PAngV), in Dokument, E-Mail und Maklervertrag.
+- Ohne ordnungsgemäße Widerrufsbelehrung kann ein Verbraucher den Maklervertrag widerrufen und die Courtage entfällt.
+- Mehrwertsteuer: Für Verbraucher ist sie Kosten. Unternehmen können sie nur als Vorsteuer abziehen, wenn das Objekt umsatzsteuerpflichtig genutzt wird (z. B. Gewerbe mit Option nach § 9 UStG), bei Wohnvermietung in der Regel nicht.
+- **Prüfpunkt:** Unbebaute Grundstücke an Verbraucher, die darauf ein Einfamilienhaus bauen wollen. Ob die Halbteilung dann gilt, ist umstritten (überwiegend: nein). Vor Abschluss anwaltlich klären.
+- Die Investment-Courtage wird auf der Website nicht genannt; sie steht im Brief bzw. Memo, in den AGB und im Maklervertrag.
+
 Pflichten gegenüber Verbrauchern (beide Investment-AGB):
 
 - **Einordnung des Käufers:** Beide Investment-AGB enthalten in § 1 die Einordnung nach § 13/§ 14 BGB (Zweck des Erwerbs, nicht Vermögen oder Kaufpreis). Der Käufer gibt sie bei Abschluss des Maklervertrags in Textform an; auf der Website ist „Sie handeln als“ (Privatperson/Unternehmen) in allen Anfrageformularen Pflicht. In der Maklervertragsvorlage dazu ein Ankreuzfeld mit Firma, Register und wirtschaftlich Berechtigtem.
