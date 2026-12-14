@@ -290,8 +290,11 @@ def paper(k, name=None, lead=None, extra=''):
 
 def formats(k):
     """Investment: zwei Formate nach GRENFORD-Standard (Investment Brief, Investment Memo)."""
+    def combo(n, x):
+        return ('<div class="fmt-combo"><p class="combo-chips"><b class="combo-investment">' + E(n) + '</b><i aria-hidden="true">+</i>'
+                '<b class="combo-projects">Renovation Memo</b></p><p>' + E(x) + '</p></div>')
     cards = ''.join(f'<article><h3>{E(n)}</h3><p class="fmt-for">{E(w)}</p><dl><div><dt>Typische Objekte</dt><dd>{E(o)}</dd></div>'
-                    f'<div><dt>Kern</dt><dd>{E(c)}</dd></div></dl></article>' for n, w, o, c in D[k]['formats'])
+                    f'<div><dt>Kern</dt><dd>{E(c)}</dd></div></dl>' + (combo(n, x[0]) if x else '') + '</article>' for n, w, o, c, *x in D[k]['formats'])
     return f'<div class="memo-formats">{cards}</div>'
 
 

@@ -1965,3 +1965,6 @@ body.page-property .memo-studio .button:hover *{color:#fff!important}
 .memo-paper--brief{background:#dcebe7!important;--edition-ink:#24534c;--edition-mark:#2e6b62;--edition-line:#24534c40}
 .memo-paper--brief .paper-center h3{color:#24534c!important}
 @media(max-width:760px){.memo-formats{grid-template-columns:1fr;gap:22px}.memo-formats dl div{grid-template-columns:1fr;gap:4px}.memo-papers{gap:14px}.memo-papers .memo-paper{padding:16px;min-height:0}.memo-papers .paper-center h3{font-size:28px!important}}
+.combo-investment{color:#24534c;background:#dcebe7;border-color:#2e6b62}
+.memo-formats .fmt-combo{border-top:1px solid #ffffff30;padding-top:14px}.memo-formats .fmt-combo p:last-child{font-size:13px;color:#c8d1d7;margin:10px 0 0}
+.memo-formats .combo-chips i{color:#c8d1d7}
