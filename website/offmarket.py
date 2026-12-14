@@ -99,7 +99,6 @@ def home_offers():
 
 
 def dialog():
-    types = ['Privatinvestor', 'Family Office', 'Institutioneller Investor', 'Projektentwickler / Bauträger', 'Sonstiges']
     tickets = ['bis 5 Mio. €', '5–15 Mio. €', '15–30 Mio. €', 'über 30 Mio. €']
     opt = lambda xs: ''.join(f'<option>{E(x)}</option>' for x in xs)
     return ('<dialog class="om-dialog" id="om-dialog" aria-labelledby="om-title"><form ' + _form_attrs('om-form') + '>'
@@ -111,7 +110,7 @@ def dialog():
             '<label>E-Mail-Adresse *<input name="email" type="email" required autocomplete="email" maxlength="200"></label>'
             '<label>Telefon (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="60"></label>'
             '<label>Unternehmen (optional)<input name="company" autocomplete="organization" maxlength="180"></label>'
-            f'<label>Investorentyp *<select name="Investorentyp" required><option value="">Bitte wählen</option>{opt(types)}</select></label>'
+            '<label>Sie handeln als *<select name="Status" required><option value="">Bitte wählen</option><option>Privatperson (Verbraucher)</option><option>Unternehmen (Unternehmer)</option></select><small class="ux-hint">Rechtlich nötig für Widerrufsbelehrung und Provisionsangaben.</small></label>'
             f'<label>Ticketgröße (optional)<select name="Ticket"><option value="">Noch offen</option>{opt(tickets)}</select></label></div>'
             '<label class="om-nda"><input type="checkbox" name="NDA" required> Ich bin bereit, vor Erhalt der Unterlagen eine Vertraulichkeitsvereinbarung zu unterzeichnen. *</label>'
             + _spam_trap() +

@@ -150,7 +150,7 @@ if (strategic) {
       ['Schwerpunkte', selected('Themen-' + c).join(', ') || 'Im Gespräch klären'], ['Standort / Suchregion', val('Region')],
       ['Budget / Preisrahmen', val('Rahmen') || 'Noch offen'], ['Zeitrahmen', val('Zeitrahmen') || 'Noch offen'], ['Größe', val('Groesse') || 'Noch offen'],
       ['Weitere Angaben', val('Beschreibung') || 'Keine ergänzenden Angaben'], ['Name', val('Name')], ['E-Mail', val('Email')],
-      ['Telefon', val('Telefon') || 'Nicht angegeben'], ['Unternehmen', val('Unternehmen') || 'Nicht angegeben']];
+      ['Telefon', val('Telefon') || 'Nicht angegeben'], ['Unternehmen', val('Unternehmen') || 'Nicht angegeben'], ['Handelt als', val('Status')]];
     document.getElementById('inquiry-review').replaceChildren(...rows.flatMap(([label, text]) => [el('dt', { textContent: label }), el('dd', { textContent: text })]));
     return rows;
   }
@@ -304,7 +304,7 @@ if (omDialog) {
     const invalid = firstInvalid(form);
     if (invalid) return fail(invalid, error, invalid.type === 'checkbox' ? 'Bitte bestätigen Sie die Vertraulichkeitsvereinbarung.' : invalidMessage(invalid));
     const fd = new FormData(form);
-    const rows = [['Objekt', fd.get('Objekt')], ['Investorentyp', fd.get('Investorentyp')], ['Ticketgröße', fd.get('Ticket') || 'Noch offen'],
+    const rows = [['Objekt', fd.get('Objekt')], ['Handelt als', fd.get('Status')], ['Ticketgröße', fd.get('Ticket') || 'Noch offen'],
       ['Unternehmen', (fd.get('company') || '').trim() || 'Nicht angegeben'], ['Vertraulichkeitsvereinbarung', 'Bereit zu unterzeichnen']];
     const data = { name: fd.get('name').trim(), email: fd.get('email').trim(), phone: (fd.get('phone') || '').trim(), subject: 'investment',
       message: 'Off-Market · Unterlagen anfordern\n\n' + rows.map(([a, b]) => a + ': ' + b).join('\n') };
@@ -336,7 +336,7 @@ if (quick) {
     const fd = new FormData(quick);
     const company = (fd.get('company') || '').trim();
     const data = { name: fd.get('name').trim(), email: fd.get('email').trim(), phone: fd.get('phone').trim(), subject: fd.get('subject'),
-      message: (company ? 'Unternehmen: ' + company + '\n\n' : '') + fd.get('message').trim() };
+      message: 'Handelt als: ' + fd.get('status') + (company ? '\nUnternehmen: ' + company : '') + '\n\n' + fd.get('message').trim() };
     const finish = () => {
       showSuccess(result, 'Vielen Dank. Ihre Nachricht wurde übermittelt. GRENFORD meldet sich innerhalb von 48 Stunden bei Ihnen.');
       button.hidden = true;

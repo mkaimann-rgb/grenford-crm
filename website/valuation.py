@@ -314,6 +314,9 @@ def _contact_step(wid, w, total):
             f'<label class="wz-field w2" for="wz-{wid}-email"><span>E-Mail *</span><input id="wz-{wid}-email" type="email" name="Email" autocomplete="email" required></label>'
             f'<label class="wz-field w2" for="wz-{wid}-tel"><span>Telefon (optional)</span><input id="wz-{wid}-tel" type="tel" name="Telefon" autocomplete="tel"></label>'
             + company +
+            f'<div class="wz-group w4" data-row="Handelt als"><span class="wz-label" id="wz-{wid}-status-l">Sie handeln als *</span><div class="wz-chips" role="radiogroup" aria-labelledby="wz-{wid}-status-l">'
+            + ''.join(f'<label class="wz-option"><input type="radio" name="Status" value="{v}" required><span class="wz-box"><span>{v}</span></span></label>'
+                      for v in ('Privatperson (Verbraucher)', 'Unternehmen (Unternehmer)')) + '</div><small class="ux-hint">Rechtlich nötig für Widerrufsbelehrung und Provisionsangaben.</small></div>'
             f'<div class="wz-group w4"><span class="wz-label" id="wz-{wid}-weg-l">Rückmeldung am liebsten per</span><div class="wz-chips" role="group" aria-labelledby="wz-{wid}-weg-l">'
             + ''.join(f'<label class="wz-option"><input type="radio" name="Kontaktweg" value="{v}"{" checked" if i == 0 else ""}><span class="wz-box"><span>{v}</span></span></label>'
                       for i, v in enumerate(('E-Mail', 'Telefon', 'Video-Termin'))) + '</div></div>'

@@ -1634,3 +1634,5 @@ body.page-property .memo-studio .button:hover *{color:#fff!important}
 .combo-investment{color:#24534c;background:#dcebe7;border-color:#2e6b62}
 .memo-formats .fmt-combo{border-top:1px solid #ffffff30;padding-top:14px}.memo-formats .fmt-combo p:last-child{font-size:13px;color:#c8d1d7;margin:10px 0 0}
 .memo-formats .combo-chips i{color:#c8d1d7}
+.ux-hint{display:block;margin-top:6px;font-size:11px;line-height:1.4;color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none}
+.wz-field select{width:100%}

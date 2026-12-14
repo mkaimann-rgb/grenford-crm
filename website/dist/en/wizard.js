@@ -125,7 +125,7 @@ document.querySelectorAll('form[data-wizard]').forEach(form => {
   async function submit() {
     if (sending || sent) return;
     const field = name => ((form.elements.namedItem(name) || {}).value || '').trim();
-    const extra = [['Company', field('Company')], ['Rolle', checked('Rolle').join('')], ['Nachricht', field('Nachricht')]]
+    const extra = [['Handelt als', checked('Status').join('')], ['Company', field('Company')], ['Rolle', checked('Rolle').join('')], ['Nachricht', field('Nachricht')]]
       .filter(pair => pair[1]).map(pair => pair[0] + ': ' + pair[1]);
     const data = {
       name: field('Name'), email: field('Email'), phone: field('Phone'), subject: form.dataset.subject,
