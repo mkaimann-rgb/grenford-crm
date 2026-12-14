@@ -346,15 +346,15 @@ def founder():
 
 def idea():
     """Über GRENFORD: warum es GRENFORD gibt und was es anders macht."""
-    cols = [('Das Problem', 'Exposés sollen verkaufen, Bauangebote sollen den Auftrag gewinnen, Kennzahlen stehen ohne Zusammenhang. Wer entscheiden muss, '
-             'bekommt viele Unterlagen, aber selten ein vollständiges Bild.'),
-            ('Die Antwort', 'GRENFORD bereitet jede Entscheidung schriftlich vor: im Investment Brief oder Investment Memo, im Property Brief oder im Renovation Memo. Zahlen, Optionen und '
-             'offene Punkte stehen nebeneinander, auch die, die gegen einen schnellen Abschluss sprechen.'),
-            ('Der Unterschied', 'Auch GRENFORD wird bei Abschluss vergütet. Bevor abgeschlossen wird, liegt aber eine Grundlage vor, die Sie prüfen, weitergeben '
-             'und mit Bank, Familie oder Steuerberater besprechen können. Die Entscheidung bleibt bei Ihnen.')]
+    cols = [('Der Ausgangspunkt', 'Bei Kauf, Verkauf, Anlage oder Sanierung einer Immobilie kommen viele Unterlagen zusammen: Objektdaten, Angebote, Pläne '
+             'und Kennzahlen. GRENFORD führt sie zusammen.'),
+            ('Die Arbeitsweise', 'Jede Entscheidung wird schriftlich vorbereitet: im Investment Brief oder Investment Memo, im Property Brief oder im Renovation Memo. '
+             'Zahlen, Optionen und offene Punkte stehen übersichtlich nebeneinander.'),
+            ('Ihre Grundlage', 'Sie erhalten eine Unterlage, die Sie in Ruhe prüfen und mit Bank, Familie oder Steuerberater besprechen können. '
+             'Die Entscheidung treffen Sie.')]
     items = ''.join(f'<article><h3>{E(t)}</h3><p>{E(x)}</p></article>' for t, x in cols)
     return ('<section class="values idea" id="idee"><div class="section-head"><h2 class="serif">Die Idee hinter GRENFORD</h2>'
-            '<p>Warum GRENFORD gegründet wurde und was es von einem klassischen Makler unterscheidet.</p></div>'
+            '<p>Wie GRENFORD arbeitet und was Sie erhalten.</p></div>'
             f'<div class="idea-grid">{items}</div></section>')
 
 
@@ -595,18 +595,6 @@ def bewerten():
     return shell('bewerten', SITE['pages']['bewerten'], body, ld=(faq_data(faqs), service, crumbs('bewerten', 'Wertermittlung')))
 
 
-def founder_video():
-    """Über GRENFORD: Vorstellungsvideo. Startet nur auf Klick (preload=none), Vorschaubild statt Vorladen."""
-    return ('<section class="founder-video" id="video"><div class="section-head"><h2>Marco Kaimann im Video</h2>'
-            '<p>In unter einer Minute: wer hinter GRENFORD steht, wie GRENFORD arbeitet und was die drei Bereiche Investment, Property und Projects verbindet.</p></div>'
-            '<div class="fv-frame"><video class="fv-video" controls preload="none" playsinline width="1280" height="640" '
-            f'poster="{asset("video/grenford-marco-kaimann-poster.jpg")}" aria-label="Video: Marco Kaimann stellt GRENFORD vor (46 Sekunden, mit Ton)">'
-            f'<source src="{asset("video/grenford-marco-kaimann.mp4")}" type="video/mp4">'
-            f'Ihr Browser kann das Video nicht abspielen. <a href="{asset("video/grenford-marco-kaimann.mp4")}">Video herunterladen</a></video>'
-            '<button type="button" class="fv-play" data-video-play aria-label="Video abspielen"><span aria-hidden="true">▶</span><small>Video ansehen · 46 Sek.</small></button></div>'
-            '</section>')
-
-
 def deal_page(slug):
     body = DEALS.body(slug) + contact()
     html_ = shell('investment', DEALS.meta(slug), body, path=f'investment/deals/{slug}/', noindex=True)
@@ -627,9 +615,9 @@ def ueber():
     body = sub_hero('ueber-grenford', 'Über GRENFORD', '', 'Entscheiden mit <em>vollständigem Bild</em>',
                     'Investment, Property und Projects aus einer Hand: für Investoren, Eigentümer, Käufer und Bauherren, mit einem Ansprechpartner vom ersten Gespräch bis zum Abschluss.',
                     '<a class="button" href="#idee">Die Idee hinter GRENFORD<span aria-hidden="true">↓</span></a><a class="text-link" href="#marco">Die Geschäftsidee ↓</a>')
-    body += ('<nav class="section-nav" aria-label="Seitenabschnitte"><a href="#idee">Die Idee</a><a href="#marco">Geschäftsidee</a><a href="#video">Video</a><a href="#felder">Bereiche</a>'
+    body += ('<nav class="section-nav" aria-label="Seitenabschnitte"><a href="#idee">Die Idee</a><a href="#marco">Geschäftsidee</a><a href="#felder">Bereiche</a>'
              f'<a href="{page("bewerten")}">Wertermittlung ↗</a><a href="{page("ratgeber")}">Ratgeber ↗</a><a href="#kontakt">Kontakt</a></nav>')
-    body += idea() + '<div class="personal-approach">' + founder_bio() + '</div>' + founder_video()
+    body += idea() + '<div class="personal-approach">' + founder_bio() + '</div>'
     links = [(page('investment'), 'Investment', 'Für Eigentümer, Investoren und Bauträger', 'Investment Brief und Memo'),
              (page('property'), 'Property', 'Für Eigentümer, Käufer und private Kapitalanleger', 'Property Brief'),
              (page('projects'), 'Projects', 'Für Eigentümer vor einer Sanierung', 'Renovation Memo'),
