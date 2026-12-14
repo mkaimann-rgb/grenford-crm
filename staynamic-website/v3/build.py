@@ -1,0 +1,217 @@
+"""STAYNAMIC Website, Entwurf 3 (Boutique-Hotel-Stil). Aufruf: python3 build.py"""
+from pathlib import Path
+
+HERE = Path(__file__).parent
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Jost:wght@200;300;400;500&display=swap">'
+SEARCH = ('Website-Entwurf für STAYNAMIC by Grenford im Stil eines Boutique-Hotels: Vollbildfotos des Beach House Usedom, gesperrter Schriftzug, '
+          'gedeckte Dünenfarben, handschriftliche Notiz des Gastgebers. Unterseiten für Geschichte, Pakete, Extras sowie Fragen und Kontakt, '
+          'mit Presence-Paket und Eigentümer-Paket für Ferienhausvermieter.')
+MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom')]),
+        ('Pakete', [('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#mailings', 'Die 16 Mailvorlagen')]),
+        ('Extras', [('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal'), ('extras.html#weitere', 'Features, Duft, Merchandise')]),
+        ('Service', [('fragen.html', 'Häufige Fragen'), ('fragen.html#kontakt', 'Kontakt'), ('fragen.html#kontakt', 'Gespräch vereinbaren')])]
+
+
+def shell(name, title, body):
+    cols = ''.join(f'<div><b>{h}</b>' + ''.join(f'<a href="{u}">{t}</a>' for u, t in xs) + '</div>' for h, xs in MENU)
+    doc = f'''<title>{title}</title>
+<meta name="claude:search" content="{SEARCH}">
+<meta name="claude:viewport-fit-sides" content="cover">
+{FONTS}<link rel="stylesheet" href="style.css">
+<header class="top" id="top">
+<div class="left"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay"><i></i>Menü</button><span class="lang">DE · EN</span></div>
+<a class="logo" href="index.html">STAYNAMIC</a>
+<div class="right"><a class="ghost hide-s" href="pakete.html">Pakete</a><a class="ghost hide-s" href="extras.html">Extras</a><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a></div>
+</header>
+<div class="overlay" id="overlay" hidden><div class="head"><span>STAYNAMIC</span><button class="close" type="button" aria-label="Menü schließen">×</button></div>
+<nav class="cols" aria-label="Hauptmenü">{cols}</nav>
+<div class="addr"><span>STAYNAMIC by Grenford · Kurfürstendamm 96 · 10709 Berlin</span><a href="mailto:hello@staynamic.com">hello@staynamic.com</a><a href="https://wa.me/491724259087">WhatsApp +49 172 4259087</a></div></div>
+<main>{body}</main>
+<footer>
+<div class="foot">
+<div class="l"><span class="name">STAYNAMIC</span><p>by Grenford<br>Kurfürstendamm 96<br>10709 Berlin</p>
+<p><a href="mailto:hello@staynamic.com">hello@staynamic.com</a><br>WhatsApp <a href="https://wa.me/491724259087">+49 172 4259087</a><br>Instagram <a href="https://www.instagram.com/staynamic/">@staynamic</a></p></div>
+<div class="r"><p class="hand">Sprechen wir über Ihr Haus.</p><p>Kostenlos, rund 15 Minuten, ohne Verkaufsdruck. Ein Vermieter antwortet Ihnen in der Regel innerhalb von 24 Stunden.</p><a class="ghost" href="fragen.html#kontakt">Gespräch vereinbaren</a></div>
+</div>
+<div class="legal"><span>© 2026 STAYNAMIC by Grenford · Alle Preise netto zuzüglich gesetzlicher Mehrwertsteuer</span><nav><a href="https://www.staynamic.com/legal#imprint">Impressum</a><a href="https://www.staynamic.com/legal#privacy">Datenschutz</a><a href="https://www.staynamic.com/legal#terms">AGB</a></nav></div>
+</footer>
+<script>
+{{
+  const top = document.getElementById('top'), ov = document.getElementById('overlay'), btn = top.querySelector('.menu-btn');
+  const solid = () => top.classList.toggle('solid', window.scrollY > window.innerHeight * 0.6 || !document.querySelector('.stage'));
+  window.addEventListener('scroll', solid, {{ passive: true }}); solid();
+  const open = o => {{ ov.hidden = !o; btn.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; if (o) ov.querySelector('.close').focus(); else btn.focus(); }};
+  btn.addEventListener('click', () => open(true));
+  ov.querySelector('.close').addEventListener('click', () => open(false));
+  ov.addEventListener('click', e => {{ if (e.target.closest('a')) open(false); }});
+  document.addEventListener('keydown', e => {{ if (e.key === 'Escape' && !ov.hidden) open(false); }});
+  const f = document.getElementById('f');
+  if (f) f.addEventListener('submit', e => {{
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    if (!v('f-name')) return document.getElementById('f-name').focus();
+    if (!v('f-mail')) return document.getElementById('f-mail').focus();
+    document.getElementById('f-ok').hidden = false;
+    location.href = 'mailto:hello@staynamic.com?subject=' + encodeURIComponent('Anfrage STAYNAMIC: ' + v('f-paket')) + '&body=' + encodeURIComponent('Name: ' + v('f-name') + '\\nE-Mail: ' + v('f-mail') + '\\nInteresse: ' + v('f-paket') + '\\n\\n' + v('f-msg'));
+  }});
+}}
+</script>
+'''
+    if name != 'index.html':
+        doc = ('<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+               + doc.replace('<header', '</head><body><header', 1) + '</body></html>')
+    return doc
+
+
+def stage(img, h1, line, short=True, pos='50% 55%'):
+    return (f'<section class="stage{" short" if short else ""}"><img src="img/{img}" alt="" style="object-position:{pos}">'
+            f'<div class="mark"><h1>{h1}</h1><p class="caps">{line}</p></div></section>')
+
+
+JOURNEY = [('Buchung', 'Willkommen', 'Bestätigung in Ihrem Design, Zahlungsinformationen mit GiroCode, PDF zum Abheften.'),
+           ('Vor der Anreise', 'Vorfreude', 'Anreise, Schlüssel, Parken und der Link zum Gästeguide, auf Deutsch oder Englisch.'),
+           ('Ankunft', 'Ein QR-Code', 'Der Gästeguide öffnet sich im Browser: WLAN, Hausregeln, Sauna, Tipps für die Umgebung.'),
+           ('Aufenthalt', 'Gut betreut', 'Steht etwas Besonderes an, geht die passende situationsabhängige Mail raus.'),
+           ('Abreise', 'Danke', 'Check-out-Hinweise, ein persönlicher Gruß und die Bitte um eine Bewertung.'),
+           ('Danach', 'Wiederkommen', 'Landingpage und STAYNAMIC-Kanäle halten Ihr Haus im Gedächtnis, direkt buchbar.')]
+TICKS_P = ['Personalisierte eigene Landingpage', 'Personalisierter Gästeguide per Link und QR-Code', 'Platzierung auf der STAYNAMIC-Buchungsseite',
+           'Wöchentliche Platzierung auf den STAYNAMIC-Kanälen bei Instagram und Facebook, kostenlos']
+TICKS_E = ['8 standardisierte Hauptmailings', '5 situationsabhängige Mailings', 'Bis zu 3 individuelle Zusatzmailings', 'Individuelles Corporate Design',
+           'Deutsche und englische Sprachversionen', 'Personalisierte PDF-Vorlagen', 'GiroCodes und Zahlungsinformationen',
+           'Einrichtung der technisch verfügbaren Versandautomatisierungen', 'Testversand und Qualitätskontrolle']
+li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
+
+
+def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%'):
+    return (f'<section class="room{" rev" if rev else ""}" id="{id_}"><div class="ph"><img src="img/{img}" alt="" style="object-position:{pos}"></div>'
+            f'<div class="tx"><h2 class="spaced"><span>{word1}</span><span>{word2}</span></h2><p>{text}</p><p class="price">{price}</p>{li(ticks)}'
+            '<div class="acts"><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a><a class="ghost" href="pakete.html">Details</a></div></div></section>')
+
+
+home = '''
+<section class="stage"><img src="img/beach-house-aussen.webp" alt="Das Beach House Usedom, ein reetgedecktes Ferienhaus" style="object-position:50% 62%">
+<div class="mark"><h1>STAYNAMIC</h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a></section>
+<section class="slab" id="intro"><p class="caps">Digitale Gästekommunikation für Ferienhäuser</p>
+<p class="big">Ein Ferienhaus verdient den Auftritt eines Boutique-Hotels. STAYNAMIC gibt ihm eine eigene Landingpage, einen persönlichen Gästeguide und Mails in Ihrem Design, von der Buchung bis nach der Abreise. Entwickelt am eigenen Haus auf Usedom, damit vom Brutto mehr Netto bleibt.</p>
+<a class="ghost" href="geschichte.html">Die Geschichte</a></section>
+
+<section class="sec"><div class="wrap collage">
+<div class="a"><img src="img/beach-house-terrasse.webp" alt="Terrasse des Beach House Usedom" loading="lazy"></div>
+<div class="b"><img src="img/beach-house-wohnen.webp" alt="Wohnzimmer mit Kaminofen" loading="lazy"></div>
+<div class="t"><h2>Beach House Usedom</h2><p>Hier ist STAYNAMIC entstanden. Seit 2022 vermietet, erst ganz selbst, dann mit einer Agentur. Jede Mail, jede Vorlage und jede Kachel im Gästeguide ist hier zuerst gelaufen.</p><a href="geschichte.html">Mehr erfahren</a></div>
+</div></section>
+
+<section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap"><p class="prose">Gäste merken sich nicht das Inserat, sondern wie sie empfangen wurden: die Mail vor der Anreise, der Guide auf dem Handy, das Danke beim Abschied. Genau das richtet STAYNAMIC für Ihr Haus ein, in Ihrem Ton und in zwei Sprachen.</p></div></section>
+''' + room('presence', 'beach-house-kueche.webp', 'Presence', 'Paket', 'Ihr Haus mit eigenem Auftritt, auch ohne Plattform gut zu finden.',
+           '<b>299 €</b>netto pro Jahr', TICKS_P) + room('eigentuemer', 'beach-house-schlafen.webp', 'Eigentümer', 'Paket',
+           'STAYNAMIC™ Digitale Gästekommunikation: alles eingerichtet, getestet und in Ihrem Design. Das Presence-Paket ist enthalten.',
+           '<b>1.290 €</b>netto, einmalige Einrichtung', TICKS_E[:5] + ['und vier weitere Leistungen'], rev=True) + '''
+<section class="sec"><div class="wrap"><div class="head-c"><p class="caps">Mehr Netto vom Brutto</p><h2>Drei Hebel, am eigenen Haus erprobt</h2></div>
+<div class="three">
+<div><span class="n">I</span><h3>Direkt gebucht</h3><p>Eigene Landingpage, STAYNAMIC-Buchungsseite und Social Media bringen Anfragen ohne Plattform dazwischen. Jede direkte Wiederbuchung spart Provision.</p></div>
+<div><span class="n">II</span><h3>Weniger Handarbeit</h3><p>Bis zu 16 Mailvorlagen laufen automatisch. Der Gästeguide beantwortet die üblichen Fragen, bevor sie gestellt werden.</p></div>
+<div><span class="n">III</span><h3>Ein Haus als Marke</h3><p>Ein Design für Website, Guide, Mails und PDFs, auf Deutsch und Englisch. So tritt Ihr Haus auf wie ein Boutique-Hotel.</p></div>
+</div></div></section>
+
+<section class="sec" style="background:var(--dune-2)"><div class="wrap notes">
+<div class="paper"><p class="caps">Notiz vom Gastgeber</p>
+<p class="hand">Ich wollte mein Haus so führen wie ein kleines Hotel, ohne dass am Ende kaum etwas übrig bleibt. Daraus ist STAYNAMIC geworden.</p>
+<p class="who">Marco Kaimann, Vermieter des Beach House Usedom seit 2022</p></div>
+<a class="circle" href="extras.html#musik"><img src="img/beach-house-terrasse.webp" alt="" loading="lazy"><div><span class="caps">Musikpaket</span><p>Ihr Haus hat ein eigenes Album.</p></div></a>
+<div class="below"><a href="extras.html#musik">Hörbeispiele</a><a href="extras.html">Alle Extras</a></div>
+</div></section>
+
+<section class="pano"><img src="img/beach-house-garten.webp" alt="" loading="lazy" style="object-position:50% 40%"><div><span class="caps">Von der Buchung bis zur nächsten Buchung</span><h2>Die Gästereise</h2><a class="ghost" href="#reise">Ansehen</a></div></section>
+<section class="sec" id="reise"><div class="wrap"><p class="prose">An jeder Station meldet sich Ihr Haus, in Ihrem Ton und Ihrem Design.</p>
+<div class="journey">''' + ''.join(f'<div><span class="caps">{a}</span><h3>{b}</h3><p>{c}</p></div>' for a, b, c in JOURNEY) + '''</div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap offer">
+<div><p class="caps">Das Komplettpaket</p><h3>Eigentümer-Paket</h3><p class="p">einmalig <b>1.290 €</b> netto</p></div>
+<div class="ph"><span class="tag caps">Inkl. Presence</span><img src="img/beach-house-bad.webp" alt="" loading="lazy"><a class="ghost" href="pakete.html#eigentuemer">Details und Anfrage</a></div>
+<p class="d">Bis zu 16 Mailvorlagen beziehungsweise 32 Sprachfassungen, Corporate Design, PDF-Vorlagen, GiroCodes, Automatisierung, Testversand. Dazu Landingpage, Gästeguide und Platzierung über das Presence-Paket.</p>
+</div></section>
+'''
+
+story = stage('beach-house-garten.webp', 'Geschichte', 'Aus dem eigenen Ferienhaus entstanden') + '''
+<section class="slab"><p class="caps">Marco Kaimann</p><p class="big">STAYNAMIC kommt nicht aus einer Agentur und nicht aus dem Silicon Valley, sondern von der Terrasse des Beach House Usedom.</p></section>
+<section class="sec"><div class="wrap split">
+<img src="img/marco-kaimann.webp" alt="Porträt Marco Kaimann" loading="lazy">
+<div><p class="caps">Von Vermieter für Vermieter</p><h2>Gründer und Gastgeber seit 2022</h2>
+<p>„Seit 2022 vermiete ich das Beach House Usedom. Am Anfang alles selbst: Anfragen am Abend, Fragen nach WLAN und Sauna, die Zahlungsinformationen, die Mail vor der Anreise und die danach.</p>
+<p>Danach kam die Erfahrung mit einer Vermietungsagentur. Ich habe gesehen, was professionelle Abläufe bringen, und auch, was am Ende beim Eigentümer ankommt.</p>
+<p>Aus beidem habe ich STAYNAMIC entwickelt. Mein Ziel: Vermieter sollen mehr Netto vom Brutto behalten und ihr Haus so professionell führen wie ein Boutique-Hotel.“</p>
+<p class="sig">Marco Kaimann</p></div></div></section>
+<section class="sec" style="background:var(--dune-2)"><div class="wrap"><div class="head-c"><p class="caps">Drei Stationen</p><h2>Selbst vermietet, Agentur erlebt, STAYNAMIC gebaut</h2></div>
+<div class="stations">
+<div><b>2022</b><h3>Selbst vermieten</h3><p>Jede Anfrage, jede Mail, jede Rückfrage selbst. Man lernt, was Gäste wirklich wissen wollen und wann.</p></div>
+<div><b>Agentur</b><h3>Abläufe von Profis</h3><p>Saubere Prozesse und weniger Arbeit. Gleichzeitig wird klar, wie viel vom Umsatz unterwegs bleibt.</p></div>
+<div><b>Heute</b><h3>STAYNAMIC</h3><p>Die Abläufe einer Agentur, der Auftritt eines Boutique-Hotels und die Nähe eines privaten Gastgebers.</p></div>
+</div></div></section>
+<section class="sec" id="beach-house"><div class="wrap"><div class="head-c"><p class="caps">Usedom</p><h2>Das Beach House</h2></div>
+<div class="mosaic"><img class="w" src="img/beach-house-aussen.webp" alt="Beach House Usedom von außen" loading="lazy"><img src="img/beach-house-kueche.webp" alt="Küche" loading="lazy"><img src="img/beach-house-sauna.webp" alt="Sauna" loading="lazy"><img src="img/beach-house-schlafen.webp" alt="Schlafzimmer" loading="lazy"><img src="img/beach-house-bad.webp" alt="Bad" loading="lazy"></div></div></section>
+'''
+
+pakete = stage('beach-house-kueche.webp', 'Pakete', 'Zwei Pakete, klare Preise') + '''
+<section class="slab"><p class="caps">Presence-Paket oder Eigentümer-Paket</p><p class="big">Starten Sie mit einem eigenen Auftritt für 299 € im Jahr. Oder richten Sie mit dem Eigentümer-Paket für einmalig 1.290 € gleich die komplette Gästekommunikation ein, Presence-Paket inklusive.</p></section>
+<div style="height:clamp(56px,8vw,110px)"></div>
+''' + room('presence', 'beach-house-wohnen.webp', 'Presence', 'Paket', 'Ihr Haus mit eigenem Auftritt, auch ohne Plattform gut zu finden.', '<b>299 €</b>netto pro Jahr', TICKS_P) \
+    + room('eigentuemer', 'beach-house-terrasse.webp', 'Eigentümer', 'Paket', 'STAYNAMIC™ Digitale Gästekommunikation. Insgesamt bis zu 16 Mailvorlagen beziehungsweise 32 Sprachfassungen pro Eigentümer. Das Presence-Paket ist enthalten.',
+           '<b>1.290 €</b>netto, einmalige Einrichtung', TICKS_E, rev=True) + '''
+<section class="sec" id="mailings"><div class="wrap"><div class="head-c"><p class="caps">Im Eigentümer-Paket</p><h2>Jede Mail in Ihrem Design, in zwei Sprachen</h2></div>
+<div style="max-width:900px;margin:56px auto 0"><div class="mailgrid">''' + ''.join(
+    f'<span class="{c}"><b>{i + 1}</b>{t}</span>' for i, (c, t) in enumerate([('m1', 'Haupt')] * 8 + [('m2', 'Situativ')] * 5 + [('m3', 'Individuell')] * 3)) + '''</div>
+<div class="legend"><span style="--c:#4b463f">8 Hauptmailings</span><span style="--c:#6b7166">5 situationsabhängig</span><span style="--c:#a88b62">bis zu 3 individuell</span></div></div>
+<div class="nums"><div><b>16</b><span>Mailvorlagen</span></div><div><b>32</b><span>Sprachfassungen</span></div><div><b>1</b><span>Design für alles</span></div></div>
+<p class="prose c" style="margin-top:64px;font-size:18px;color:var(--muted)">Alle Preise netto zuzüglich gesetzlicher Mehrwertsteuer. Musikpaket, Shopify-Kanal und weitere Extras werden gesondert berechnet.</p></div></section>
+<section class="sec" style="background:var(--dune-2)"><div class="wrap"><div class="head-c"><p class="caps">Ablauf</p><h2>So kommen Sie zu STAYNAMIC</h2></div>
+<div class="stations"><div><b>1</b><h3>Kennenlernen und Briefing</h3><p>Ein kurzes Gespräch über Ihr Haus. Danach schicken Sie Texte, Fotos, Hausinfos und Zahlungsdaten.</p></div>
+<div><b>2</b><h3>Aufbau</h3><p>Design, Landingpage, Gästeguide, Mails und PDF-Vorlagen in Deutsch und Englisch.</p></div>
+<div><b>3</b><h3>Test und Start</h3><p>Testversand, Qualitätskontrolle, Einrichtung der Automatisierungen. Dann geht Ihr Haus live.</p></div></div></div></section>
+'''
+
+REC = [('cover-beach-house.webp', 'Beach House Usedom', 'Usedom · Café-del-Mar-Klänge', 'https://open.spotify.com/album/4RYQLf4hKyIb2YFUxJtMKW'),
+       ('cover-chalet-kuhhaut.webp', 'Chalet Kuhhaut', 'Neukirchen, Österreich · Après-Ski und Alpenrock', 'https://open.spotify.com/album/309UGipz7IA9w77CKfSxU5'),
+       ('cover-villa-tibu.webp', 'Villa Tibu', 'Lombok, Indonesien · Meer und Naturklänge', 'https://open.spotify.com/album/46dhSmm7u4ubaSesAl2xQ1')]
+extras = stage('beach-house-sauna.webp', 'Extras', 'Ihr Haus mit allen Sinnen') + '''
+<section class="slab"><p class="caps">Ergänzungen zu den Paketen</p><p class="big">Hörbar, sichtbar, greifbar: Extras, die aus Ihrem Haus eine Marke machen, an die sich Gäste erinnern. Preise auf Anfrage.</p></section>
+<section class="sec" id="musik"><div class="wrap"><div class="head-c"><p class="caps">Musikpaket</p><h2>Ihr Haus hat ein Album</h2></div>
+<p class="prose c" style="margin-top:28px;font-size:19px;color:var(--muted)">Professionell produziert, komponiert für den Charakter Ihres Hauses und veröffentlicht auf Spotify, Apple Music und YouTube. Den Meerblick kann man nicht einpacken, die Musik schon.</p>
+<div class="records">''' + ''.join(f'<a href="{u}"><div class="disc"><img src="img/{i}" alt="Albumcover {t}" loading="lazy"></div><h3>{t}</h3><p>{d}</p><span>Auf Spotify anhören</span></a>' for i, t, d, u in REC) + '''</div></div></section>
+<section class="sec" id="weitere" style="background:var(--dune-2)"><div class="wrap"><div class="head-c"><p class="caps">Weitere Extras</p><h2>Für Shop, Technik und Sinne</h2></div>
+<div class="list2">
+<article><h3>Shopify-Kanal</h3><p>Ein eigener Shopify-Shop, verbunden mit Landingpage und Gästeguide, etwa für Gutscheine, Zusatzleistungen oder Produkte aus Ihrem Haus.</p><span class="caps">Gegen Aufpreis</span></article>
+<article><h3>Zusätzliche Features</h3><p>Weitere Kacheln im Gästeguide, eigene Subdomains oder Ihre eigene Domain, direkt mit Landingpage und Gästeguide verbunden.</p><span class="caps">Auf Anfrage</span></article>
+<article><h3>Signature Scent</h3><p>Ein Raumduft für Ihr Haus, entwickelt mit einem spezialisierten Parfüm-Atelier. Gäste verbinden ihn mit ihrem Aufenthalt.</p><span class="caps" style="color:#a88b62">Bald verfügbar</span></article>
+<article><h3>Merchandise</h3><p>Caps, Handtücher und Duftkerzen in Ihrem Design: ein Stück Ihres Ortes zum Mitnehmen.</p><span class="caps" style="color:#a88b62">Bald verfügbar</span></article>
+</div></div></section>
+'''
+
+FAQ = [('Was kostet STAYNAMIC?', 'Das Presence-Paket kostet 299 € netto pro Jahr. Das Eigentümer-Paket kostet einmalig 1.290 € netto für die Einrichtung der kompletten Gästekommunikation; das Presence-Paket ist enthalten. Musikpaket, Shopify-Kanal und weitere Extras kommen gesondert dazu.'),
+       ('Was ist der Unterschied zwischen den Paketen?', 'Das Presence-Paket macht Ihr Haus sichtbar: Landingpage, Gästeguide, Buchungsseite und Social-Media-Platzierung. Das Eigentümer-Paket richtet zusätzlich bis zu 16 Mailvorlagen in Deutsch und Englisch ein, mit Corporate Design, PDF-Vorlagen, GiroCodes und Versandautomatisierung.'),
+       ('Welche Mails sind enthalten?', '8 standardisierte Hauptmailings, 5 situationsabhängige Mailings und bis zu 3 individuelle Zusatzmailings, also bis zu 16 Vorlagen oder 32 Sprachfassungen pro Eigentümer. Welche Automatisierungen eingerichtet werden, hängt davon ab, was Ihr Buchungssystem technisch erlaubt.'),
+       ('Müssen meine Gäste eine App installieren?', 'Nein. Landingpage und Gästeguide laufen im Browser. Gäste öffnen den Guide per Link oder QR-Code, auf jedem Gerät.'),
+       ('Muss ich Airbnb oder Booking.com verlassen?', 'Nein. STAYNAMIC ergänzt die Plattformen. Ziel ist, dass mehr Gäste direkt bei Ihnen anfragen und wiederkommen.'),
+       ('Kann ich meine eigene Domain nutzen?', 'Ja, als Zusatz-Feature. Ihre Domain wird direkt mit Landingpage und Gästeguide verbunden.'),
+       ('Wer steckt hinter STAYNAMIC?', 'Marco Kaimann, Vermieter des Beach House Usedom seit 2022 und Gründer von GRENFORD. STAYNAMIC ist eine Marke von GRENFORD mit Sitz in Berlin.')]
+fragen = stage('beach-house-schlafen.webp', 'Fragen', 'Und wie Sie uns erreichen') + '''
+<section class="sec"><div class="wrap"><div class="head-c"><p class="caps">Häufige Fragen</p><h2>Kurz beantwortet</h2></div>
+<div class="faqw">''' + ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ)) + '''</div></div></section>
+<section class="sec" id="kontakt" style="background:var(--dune-2)"><div class="wrap contact">
+<div><p class="caps">Kontakt</p><h2 style="font-size:clamp(28px,3.4vw,44px);margin:16px 0 24px">Sprechen wir über Ihr Haus</h2>
+<p style="color:var(--muted)">Kostenlos, rund 15 Minuten und ohne Verkaufsdruck. Ein Vermieter antwortet Ihnen in der Regel innerhalb von 24 Stunden.</p>
+<p style="margin-top:28px;line-height:2">E-Mail <a href="mailto:hello@staynamic.com">hello@staynamic.com</a><br>WhatsApp <a href="https://wa.me/491724259087">+49 172 4259087</a><br>Instagram <a href="https://www.instagram.com/staynamic/">@staynamic</a><br>Kurfürstendamm 96, 10709 Berlin</p></div>
+<form id="f" novalidate>
+<label for="f-name">Name<input id="f-name" autocomplete="name" required></label>
+<label for="f-mail">E-Mail<input id="f-mail" type="email" autocomplete="email" required></label>
+<label for="f-paket">Interesse<select id="f-paket"><option>Eigentümer-Paket (1.290 €)</option><option>Presence-Paket (299 € pro Jahr)</option><option>Extras</option><option>Noch unsicher</option></select></label>
+<label for="f-msg">Ihr Haus<textarea id="f-msg" rows="3" placeholder="Ort, Größe, wie Sie heute vermieten"></textarea></label>
+<div><button class="ghost fill" type="submit">Anfrage als E-Mail öffnen</button></div>
+<p class="ok" id="f-ok" hidden>Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie an hello@staynamic.com.</p>
+</form></div></section>
+'''
+
+PAGES = {'index.html': ('STAYNAMIC Boutique-Entwurf', home), 'geschichte.html': ('STAYNAMIC Geschichte', story), 'pakete.html': ('STAYNAMIC Pakete', pakete),
+         'extras.html': ('STAYNAMIC Extras', extras), 'fragen.html': ('STAYNAMIC Fragen und Kontakt', fragen)}
+for name, (title, body) in PAGES.items():
+    (HERE / name).write_text(shell(name, title, body), encoding='utf-8')
+print('gebaut:', ', '.join(PAGES))
