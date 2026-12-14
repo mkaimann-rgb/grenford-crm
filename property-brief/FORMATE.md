@@ -1,6 +1,6 @@
 # GRENFORD Dokumentformate
 
-Stand 25.11.2026 · verbindlich für alle neuen Objekte
+Stand 14.12.2026 · verbindlich für alle neuen Objekte
 
 ## Grundsatz: eine Marke, ein Erscheinungsbild
 
@@ -50,17 +50,21 @@ Ob Property Brief, Investment Brief, Investment Memo oder Renovation Memo: Jedes
 
 ## Welches Format wann
 
-| Format | Zielgruppe | Typische Objekte | Kern |
+Das Format richtet sich nach der **Art des Objekts**, nicht nach dem Kaufpreis und nicht nach dem Käufer. Ein vermietetes Bestandshaus für 7 Mio. € ist ein Investment Brief, ein Grundstück für 1 Mio. € ein Investment Memo. Beide Formate stehen jedem Käufer offen, ob Privatperson, Unternehmen oder Family Office. Käufergruppen werden in Dokumenten und auf der Website nicht bewertet oder eingestuft („private Kapitalanleger“, „professionelle Investoren“, „B2B“ entfallen).
+
+| Format | Objektart | Typische Objekte | Kern |
 |---|---|---|---|
-| **Property Brief** | Eigennutzer, private Käufer | Eigentumswohnung, Haus, Dachgeschoss | Wohnen, Ausstattung, Lage, Kosten; optional Mietorientierung |
-| **Investment Brief** | private und neue Kapitalanleger, kleinere Family Offices | vermietetes Mehrfamilienhaus, ca. 1–5 Mio. € | Bestand, Mieteinheiten, Rendite, Finanzierungsbeispiel, Potenzial, Asset Check |
-| **Investment Memo** | professionelle Investoren (B2B) | Projektentwicklung, größere Ankäufe, Datenraum | Business Plan, 10-Jahres-Rechnung, IRR, Sensitivität, Machbarkeit |
-| **Renovation Memo** (geplant) | Eigentümer und Investoren mit Umbauvorhaben | Sanierung, Modernisierung, Repositionierung | Maßnahmen, Kosten, Zeitplan, Wertsteigerung |
+| **Property Brief** | Wohnen zum Selbstnutzen oder Vermieten | Eigentumswohnung, Haus, Dachgeschoss | Wohnen, Ausstattung, Lage, Kosten; optional Mietorientierung |
+| **Investment Brief** | vermietete Bestandsobjekte | Mehrfamilienhaus, Wohn- und Geschäftshaus, Wohnanlage, vermietete Einheiten | Bestand, Mieteinheiten, Rendite, Finanzierungsbeispiel, Wertpotenzial, Asset Check |
+| **Investment Memo** | Grundstücke, Entwicklungen, Spezialimmobilien | Grundstück, Projektentwicklung, Hotel, Logistik, Portfolio | Konzept und Planungsrecht, Business Plan, mehrjährige Rechnung mit IRR, Szenarien, Sensitivität, Machbarkeit, Asset Check |
+| **Renovation Brief / Renovation Memo** | Sanierung, Modernisierung, Repositionierung | siehe Abschnitt GRENFORD Projects | Angebote, Kosten, Budget, Empfehlung |
 
 Regeln:
 
 - Ein Mehrfamilienhaus gehört zu GRENFORD Investments und geht immer als Investment Brief raus, nicht zusätzlich als Property Brief.
-- Ein Investment Memo kommt in Frage, wenn ein Business Plan mit IRR und Zeitplan entsteht oder ein Investor eine vollständige Datenraumprüfung erwartet. Das gilt zum Beispiel, wenn eine Aufstockung als eigenes Vorhaben vermarktet wird.
+- Ein Investment Memo kommt in Frage, wenn das Objekt ein Grundstück, eine Entwicklung, eine Betreiber- oder Gewerbeimmobilie oder ein Portfolio ist, oder wenn ein Bestandsobjekt als eigenes Vorhaben (z. B. Aufstockung) mit Business Plan vermarktet wird.
+- **Kombination:** Hat ein Bestandsobjekt Sanierungs- oder Modernisierungsbedarf, wird der Investment Brief mit dem Renovation Memo (bzw. Renovation Brief) kombiniert. Die Kosten aus Originalangeboten fließen in Rendite und Wertpotenzial des Investment Brief ein.
+- Bei einer einzelnen Wohnung oder einem Einfamilienhaus (auch vermietet) an einen Verbraucher gelten die §§ 656a–656d BGB: Textform und Halbteilung der Provision. Das gilt unabhängig davon, ob das Objekt als Property Brief oder Investment Brief läuft.
 
 ## Objektnummern
 
@@ -146,7 +150,7 @@ Regeln:
 19. Kontakt
 20. Über GRENFORD
 21. Disclaimer
-22. AGB (`shared/agb_investment.html`, nur B2B)
+22. AGB (`shared/agb_investment.html`, Unternehmer und Verbraucher)
 
 ## Standardannahmen Investment Brief
 
@@ -166,11 +170,24 @@ Die Annahmen stehen oben in `quelle/erzeuge_objekt.py`. Alle Kennzahlen werden d
 
 ## AGB
 
-| Datei | Für | Courtage |
-|---|---|---|
-| `shared/agb.html` | Property Brief | je Objekt über `kosten.agb_courtage` |
-| `shared/agb_investment_brief.html` | Investment Brief | fest 6,00 % zzgl. MwSt., §§ 656a–656d BGB nicht anwendbar, auch für Verbraucher |
-| `shared/agb_investment.html` | Investment Memo | 5,0 % netto zzgl. MwSt., nur Unternehmer (§ 14 BGB) |
+| Datei | Für | Courtage | Rechtliche Einordnung (Stand 14.12.2026) |
+|---|---|---|---|
+| `shared/agb.html` | Property Brief | je Objekt über `kosten.agb_courtage` | Wohnung/Einfamilienhaus an Verbraucher: §§ 656a–656d BGB (Textform, Halbteilung) |
+| `shared/agb_investment_brief.html` | Investment Brief | 6,00 % zzgl. MwSt. (7,14 %) | Unternehmer und Verbraucher. §§ 656a–656d BGB nicht bei Mehrfamilien- und Wohn- und Geschäftshäusern; zwingend bei einzelner Wohnung oder Einfamilienhaus (auch vermietet) an Verbraucher, dann Käufercourtage höchstens wie Verkäufer und erst nach dessen Zahlung fällig |
+| `shared/agb_investment.html` | Investment Memo | 5,0 % zzgl. MwSt. (5,95 %) | Unternehmer und Verbraucher. §§ 656a–656d BGB nicht bei Grundstücken, Entwicklungen, Hotel, Logistik, Gewerbe, Portfolios; Ausnahme wie oben |
+
+Pflichten gegenüber Verbrauchern (beide Investment-AGB):
+
+- **Widerrufsrecht:** Maklerverträge per E-Mail, Telefon oder außerhalb der Geschäftsräume sind Fernabsatz- bzw. Außergeschäftsraumverträge (§§ 312b, 312c, 312g, 355 BGB; BGH, Urteil vom 07.07.2016, I ZR 30/15). Mit dem Maklervertrag immer Widerrufsbelehrung und Muster-Widerrufsformular senden. Soll GRENFORD vor Ablauf der 14 Tage tätig werden (z. B. Adresse und Unterlagen senden), braucht es die ausdrückliche Bitte des Verbrauchers und seine Bestätigung, dass er bei vollständiger Erfüllung sein Widerrufsrecht verliert (§ 356 Abs. 4, § 357a BGB). Ohne Belehrung verlängert sich die Widerrufsfrist auf bis zu 12 Monate und 14 Tage, und die Provision kann entfallen.
+- **Preisangabe:** Gegenüber Verbrauchern immer den Gesamtbetrag inklusive Mehrwertsteuer nennen (§ 3 PAngV), also „5,0 % zzgl. MwSt., insgesamt 5,95 %“ bzw. „6,00 % zzgl. MwSt., insgesamt 7,14 %“.
+- **Gerichtsstand und Formklauseln:** Gerichtsstand Berlin nur gegenüber Kaufleuten (§ 38 ZPO); keine Schriftformklausel, die mündliche Individualabreden aushebelt (§ 305b BGB).
+- **Haftung:** Haftungsbegrenzung nur im Rahmen von § 309 Nr. 7 BGB (unbeschränkt bei Vorsatz, grober Fahrlässigkeit, Leben, Körper, Gesundheit).
+- **Geldwäsche:** Identifizierung des Käufers und des wirtschaftlich Berechtigten nach dem GwG, spätestens sobald ein ernsthaftes Kaufinteresse besteht.
+- **Verbraucherschlichtung:** Hinweis im Impressum vorhanden („nicht bereit oder verpflichtet“, § 36 VSBG); als Einzelunternehmer mit höchstens 10 Beschäftigten keine Teilnahmepflicht. Einen Link auf die EU-OS-Plattform nicht mehr verwenden; die Plattform wurde 2025 eingestellt.
+
+Bestehende Dokumente (z. B. Investment Memo MonteSana, B2B-Hinweis im Disclaimer) bleiben unverändert. Neue Memos verwenden den neutralen Hinweis „nur für den freigeschalteten Empfänger“.
+
+**Vor dem ersten Einsatz** prüft ein Fachanwalt für Immobilien- oder Maklerrecht beide Investment-AGB sowie Widerrufsbelehrung und Maklervertragsvorlage. Diese Einordnung ist keine Rechtsberatung.
 
 ## Erzeugen
 
