@@ -142,6 +142,16 @@ MAP_SKETCH = (
     '</svg>')
 
 
+def booking():
+    """Terminbuchung direkt auf der Seite, sobald site.json calendarEmbed gesetzt ist. Der Google-Kalender lädt erst nach Klick."""
+    src = SITE.get('calendarEmbed')
+    if not src:
+        return ''
+    return ('<div class="ux-booking"><button type="button" class="button" data-load-embed data-embed-title="Termin bei GRENFORD buchen" '
+            f'data-embed-src="{E(src, quote=True)}">Termin hier auswählen ↗</button>'
+            '<small>Der Terminkalender von Google wird erst nach Ihrem Klick geladen.</small><div data-embed-host></div></div>')
+
+
 def contact(subject=None, company=False, lead=None):
     """Kontakt: auf jeder Seite derselbe Block. Links Person und direkte Wege samt Lageskizze, rechts die kurze Nachricht."""
     a = SITE['address']
@@ -169,7 +179,7 @@ def contact(subject=None, company=False, lead=None):
     return ('<section class="ux-contact contact" id="kontakt"><div class="contact-person">'
             '<div class="contact-head">' + img('marco-kaimann.jpg', 'Marco Kaimann', '120px', 'loading="lazy" class="contact-portrait"') +
             '<div><h2>So erreichen Sie GRENFORD</h2></div></div>'
-            f'<p class="contact-lead">{E(lead)}</p><nav class="contact-channels" aria-label="Direkte Kontaktwege">{channels}</nav>'
+            f'<p class="contact-lead">{E(lead)}</p><nav class="contact-channels" aria-label="Direkte Kontaktwege">{channels}</nav>' + booking() +
             '<figure class="ux-map">' + MAP_SKETCH + f'<figcaption><span>{E(a["street"])}, {E(a["zip"])} {E(a["city"])} · Nähe Adenauerplatz (U7)</span>'
             f'<a class="small" href="https://www.google.com/maps/search/?api=1&amp;query={SITE["mapsQuery"]}" target="_blank" rel="noopener noreferrer">In Google Maps öffnen ↗</a>'
             '<button type="button" class="text-button" data-load-map>Interaktive Karte laden</button></figcaption>'

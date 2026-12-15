@@ -124,7 +124,8 @@ def footer():
     columns = ''.join(f'<div><strong>{D[k]["label"]}</strong>' + ''.join(f'<a href="{page(k)}{h}">{t}</a>' for t, h in links) + '</div>' for k, links in cols.items())
     columns += (f'<div><strong>GRENFORD</strong><a href="{page("ueber-grenford")}">Über GRENFORD</a><a href="{page("bewerten")}">Wertermittlung</a><a href="{page("ratgeber")}">Ratgeber</a>'
                 + (f'<a href="{page("markt")}">Marktperspektiven</a>' if MARKET_LIVE else '') +
-                '<a href="#kontakt">Kontakt</a><a href="https://www.staynamic.com/" target="_blank" rel="noopener">STAYNAMIC ↗</a></div>')
+                '<a href="#kontakt">Kontakt</a>' + (f'<a href="{E(SITE["google"]["reviewUrl"])}" target="_blank" rel="noopener noreferrer">Bewertung schreiben ↗</a>' if SITE.get('google', {}).get('reviewUrl') else '')
+                + '<a href="https://www.staynamic.com/" target="_blank" rel="noopener">STAYNAMIC ↗</a></div>')
     return ('<footer class="site-footer"><div class="footer-main">' + logo() +
             f'<p>Der nächste Schritt zählt.</p><address>GRENFORD · Marco Kaimann<br>{E(a["street"])} · {E(a["zip"])} {E(a["city"])}<br>'
             f'<a href="tel:{E(SITE["phoneHref"])}">{E(SITE["phone"])}</a><br><a href="mailto:{E(SITE["email"])}">{E(SITE["email"])}</a></address></div>'
@@ -156,13 +157,36 @@ def structured_data():
         'email': SITE['email'], 'telephone': SITE['phoneHref'], 'vatID': SITE['vatId'],
         'founder': {'@type': 'Person', 'name': 'Marco Kaimann'},
         'address': {'@type': 'PostalAddress', 'streetAddress': a['street'], 'postalCode': a['zip'], 'addressLocality': a['city'], 'addressCountry': a['country']},
-        'areaServed': 'DE', 'sameAs': [s['url'] for s in SITE['socials'] if s.get('url')],
+        'areaServed': 'DE', 'sameAs': [s['url'] for s in SITE['socials'] if s.get('url')] + ([SITE['google']['profileUrl']] if SITE.get('google', {}).get('profileUrl') else []),
     }
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
 
 def ld_json(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+
+def reviews():
+    """Kundenstimmen: nur echte Bewertungen aus site.json (reviews). Ohne Einträge kein Abschnitt."""
+    items, g = SITE.get('reviews') or [], SITE.get('google', {})
+    if not items:
+        return ''
+    for r in items:  # Bewertungen bleiben auch in der englischen Fassung im Original
+        for x in (r['text'], r['name'], f'{r.get("source", "Google")} · {r.get("date", "")}'):
+            i18n.EN.setdefault(' '.join(x.split()), x)
+    cards = ''.join(f'<figure class="review"><blockquote>{E(r["text"])}</blockquote><figcaption><strong>{E(r["name"])}</strong>'
+                    f'<span>{E(r.get("source", "Google"))} · {E(r.get("date", ""))}</span></figcaption></figure>' for r in items)
+    links = ((f'<a class="ghost" href="{E(g["profileUrl"])}" target="_blank" rel="noopener noreferrer">Alle Bewertungen bei Google ↗</a>' if g.get('profileUrl') else '')
+             + (f'<a class="ghost" href="{E(g["reviewUrl"])}" target="_blank" rel="noopener noreferrer">Bewertung schreiben ↗</a>' if g.get('reviewUrl') else ''))
+    return (f'<section class="reviews" id="bewertungen"><div class="section-head"><h2>Was Kundinnen und Kunden sagen</h2>'
+            f'<p>Echte Bewertungen, wörtlich übernommen.</p></div><div class="review-grid">{cards}</div>'
+            + (f'<p class="review-links">{links}</p>' if links else '') + '</section>')
+
+
+def service_data(k):
+    return {'@context': 'https://schema.org', '@type': 'Service', 'name': f'GRENFORD {D[k]["label"]}', 'url': absolute(k + '/'),
+            'description': SITE['pages'][k]['description'], 'areaServed': 'DE',
+            'provider': {'@type': 'RealEstateAgent', 'name': 'GRENFORD', 'url': absolute()}}
 
 
 def faq_data(items):
@@ -475,7 +499,7 @@ def subpage(k):
     faq = ''.join(f'<details><summary>{E(q)}<span aria-hidden="true">＋</span></summary><p>{E(a)}</p></details>' for q, a in d['faq'])
     body += (f'<section class="questions" id="fragen"><div><h2>Häufige Fragen</h2></div><div>{faq}</div></section>'
              + contact_for(k))
-    return shell(k, SITE['pages'][k], body, ld=(faq_data(d['faq']), crumbs(k, d['label'])))
+    return shell(k, SITE['pages'][k], body, ld=(faq_data(d['faq']), service_data(k), crumbs(k, d['label'])))
 
 
 def valuation_teaser():
@@ -524,7 +548,7 @@ def fee_band():
 
 def home():
     # hero-stage: Bühne für das ruhige Öffnen des Heros beim ersten Scrollen (app.js, nur Startseite)
-    body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + '<div class="personal-approach">' + founder() + process() + '</div>' + contact())
+    body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + '<div class="personal-approach">' + founder() + process() + '</div>' + reviews() + contact())
     return shell('home', SITE['home'], body)
 
 
@@ -630,7 +654,7 @@ def ueber():
     body += ('<section class="fields" id="felder"><div class="section-head"><h2>Direkt zu den Bereichen</h2></div><div class="field-rows">'
              + ''.join(f'<a class="field-row" href="{h}"><h3>{t}</h3><p>{x}</p><span class="field-memo">{c} <span aria-hidden="true">↗</span></span></a>' for h, t, x, c in links)
              + '</div></section>')
-    body += contact()
+    body += reviews() + contact()
     return shell('ueber-grenford', SITE['pages']['ueber-grenford'], body, ld=(crumbs('ueber-grenford', 'Über GRENFORD'),))
 
 
@@ -767,6 +791,23 @@ def responsive_variants(out):
                     im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(target, quality=76, method=6)
 
 
+def llms_txt():
+    """Kurzbeschreibung für KI-Suchen (llms.txt): wer GRENFORD ist, was die Bereiche leisten, wichtigste Seiten, Kontakt."""
+    a = SITE['address']
+    lines = ['# GRENFORD', '', '> ' + SITE['home']['description'], '',
+             f'GRENFORD ist eine Immobilienberatung in Berlin ({a["street"]}, {a["zip"]} {a["city"]}), geführt von Marco Kaimann. '
+             'Drei Bereiche: Investment (Anlageobjekte, oft off-market), Property (Wohnungen und Häuser) und Projects (Sanierung, vergleichbare Bauangebote).', '',
+             '## Bereiche']
+    for k, d in D.items():
+        lines.append(f'- [{d["label"]}]({absolute(k + "/")}): {SITE["pages"][k]["description"]}')
+    lines += ['', '## Weitere Seiten',
+              f'- [Wertermittlung]({absolute("bewerten/")}): {SITE["pages"]["bewerten"]["description"]}',
+              f'- [Über GRENFORD]({absolute("ueber-grenford/")}): {SITE["pages"]["ueber-grenford"]["description"]}',
+              f'- [English version]({absolute("en/")})', '',
+              '## Kontakt', f'- E-Mail: {SITE["email"]}', f'- Telefon: {SITE["phone"]}', f'- Termin: {SITE["calendar"]}', '']
+    return '\n'.join(lines)
+
+
 def seo_files(out):
     urls = [absolute()] + [absolute(k + '/') for k in list(D) + list(EXTRA) + (['markt'] if MARKET_LIVE else []) + (['ratgeber'] if RG.published() else [])] + [absolute(RG.article_path(a) + '/') for a in RG.published() if not (MARKET_LIVE and RG.article_path(a) == 'markt')]
     urls += [absolute(n + '/') for n in LEGAL.PAGES]  # Impressum, Datenschutz, Bildnachweise
@@ -775,6 +816,7 @@ def seo_files(out):
     urls += [base + 'en/' + u[len(base):] for u in urls if u[len(base):].split('/')[0] in paths.EN_KEYS or u == base]  # englische Fassung
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+    (out / 'llms.txt').write_text(llms_txt(), encoding='utf-8')
     (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {absolute("sitemap.xml")}\n', encoding='utf-8')
 
 

@@ -18,12 +18,60 @@
  "imprint": "https://www.grenford.de/imprint",
  "privacy": "https://www.grenford.de/privacy",
  "gaId": "G-91LWBP55LF",
- "socials": [{"label": "Marco Kaimann auf LinkedIn", "icon": "linkedin", "url": "https://de.linkedin.com/in/marco-kaimann-0512b884"}, {"label": "GRENFORD auf Instagram", "icon": "instagram", "url": null}, {"label": "GRENFORD auf Facebook", "icon": "facebook", "url": null}, {"label": "GRENFORD auf TikTok", "icon": "tiktok", "url": null}],
+ "socials": [
+  {
+   "label": "Marco Kaimann auf LinkedIn",
+   "icon": "linkedin",
+   "url": "https://de.linkedin.com/in/marco-kaimann-0512b884"
+  },
+  {
+   "label": "GRENFORD auf Instagram",
+   "icon": "instagram",
+   "url": null
+  },
+  {
+   "label": "GRENFORD auf Facebook",
+   "icon": "facebook",
+   "url": null
+  },
+  {
+   "label": "GRENFORD auf TikTok",
+   "icon": "tiktok",
+   "url": null
+  }
+ ],
  "home": {
   "title": "GRENFORD | Investment, Property und Projects mit Marco Kaimann",
   "description": "Immobilienberatung von Marco Kaimann: Off-Market-Transaktionen, Verkauf und Kauf privater Immobilien sowie vergleichbare Bauangebote für Ihre Sanierung. Mit Marco Kaimann.",
-  "gallery": ["hero-hamburg.webp", "hero-berlin.webp", "hero-muenchen.webp", "hero-koeln.webp", "hero-frankfurt.webp"],
-  "reach": [["Nord", "Hamburg"], ["Ost", "Berlin"], ["Süd", "München"], ["West", "Köln"], ["Mitte", "Frankfurt"]],
+  "gallery": [
+   "hero-hamburg.webp",
+   "hero-berlin.webp",
+   "hero-muenchen.webp",
+   "hero-koeln.webp",
+   "hero-frankfurt.webp"
+  ],
+  "reach": [
+   [
+    "Nord",
+    "Hamburg"
+   ],
+   [
+    "Ost",
+    "Berlin"
+   ],
+   [
+    "Süd",
+    "München"
+   ],
+   [
+    "West",
+    "Köln"
+   ],
+   [
+    "Mitte",
+    "Frankfurt"
+   ]
+  ],
   "reachNote": "Deutschlandweit aktiv",
   "reachHint": "reach = Städte in derselben Reihenfolge wie gallery; die gerade gezeigte Stadt wird hervorgehoben (app.js)."
  },
@@ -89,7 +137,9 @@
   "ratgeber": {
    "title": "Ratgeber | GRENFORD",
    "description": "Ratgeber für Eigentümer, Käufer und Investoren: verständliche Beiträge zu Verkauf, Kauf, Investment und Sanierung von GRENFORD.",
-   "gallery": ["hero-inv-altbau.webp"]
+   "gallery": [
+    "hero-inv-altbau.webp"
+   ]
   },
   "markt": {
    "title": "Immobilienmarkt verstehen | GRENFORD",
@@ -104,5 +154,14 @@
   }
  },
  "galleryNote": "gallery = Originaldateien in static/assets. Fehlt eine Datei, wird sie übersprungen; fehlen alle, nutzt der Build previewGallery.",
- "heroRotationNote": "Hero-Galerien wechseln automatisch alle 6 Sekunden mit leichtem Zoom (static/js/app.js, HERO_INTERVAL)."
+ "heroRotationNote": "Hero-Galerien wechseln automatisch alle 6 Sekunden mit leichtem Zoom (static/js/app.js, HERO_INTERVAL).",
+ "google": {
+  "profileUrl": "",
+  "reviewUrl": "",
+  "note": "profileUrl = öffentlicher Link zum Google-Unternehmensprofil (erscheint in den strukturierten Daten und unter den Bewertungen). reviewUrl = Link „Nach Rezensionen fragen“ aus dem Unternehmensprofil (g.page/r/…/review). Leer = nichts sichtbar."
+ },
+ "reviews": [],
+ "reviewsNote": "Nur echte Bewertungen, wörtlich und mit Einverständnis: {\"name\": \"Vorname N.\", \"date\": \"2026-03\", \"text\": \"…\", \"source\": \"Google\"}. Leer = kein Bewertungsabschnitt.",
+ "calendarEmbed": "",
+ "calendarEmbedNote": "Google Kalender → Terminplan → Teilen → Website-Einbettung: die Adresse aus src=\"…\" hier eintragen. Leer = nur der Link „30 Minuten, online buchbar“. Der Kalender lädt erst nach Klick (Datenschutz)."
 }

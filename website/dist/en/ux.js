@@ -367,6 +367,13 @@ document.querySelectorAll('[data-load-map]').forEach(button => button.addEventLi
   button.hidden = true;
 }));
 
+// Terminkalender: wie die Karte erst nach ausdrücklichem Klick laden
+document.querySelectorAll('[data-load-embed]').forEach(button => button.addEventListener('click', () => {
+  const host = button.parentElement.querySelector('[data-embed-host]');
+  host.replaceChildren(el('iframe', { title: button.dataset.embedTitle, loading: 'lazy', src: button.dataset.embedSrc }));
+  button.hidden = true;
+}));
+
 // ---------------------------------------------------------------- Kontaktleiste
 
 // Die Leiste (Termin buchen, WhatsApp) bleibt immer sichtbar, auch im Kontaktbereich.
