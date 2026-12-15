@@ -53,6 +53,23 @@ def emblem():
 EM, EW, EH = emblem()
 
 
+def emblem_light(col, sw=4.6):
+    """Monogramm mit gleicher Geometrie wie das Original, aber in feiner Linie (Strichstärke wie Jost Light).
+    Koordinaten in Pixeln des Originals; translate(-9,-4) legt sie auf den Ursprung des nachgezeichneten Monogramms."""
+    import math
+    cx, cy, r = 102.5, 93.5, 89
+    stem = 100.5
+    a0 = math.acos((stem - sw / 2 - 3.2 - cx) / r)          # linkes Kreisende kurz vor dem Stamm
+    a1 = math.acos((stem - cx) / r) + 2 * math.pi            # rechtes Ende trifft den Stamm
+    p0 = (cx + r * math.cos(a0), cy + r * math.sin(a0))
+    p1 = (cx + r * math.cos(a1), cy + r * math.sin(a1))
+    return (f'<g transform="translate(-9,-4)" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="butt">'
+            f'<path d="M{p0[0]:.2f} {p0[1]:.2f} A{r} {r} 0 1 1 {p1[0]:.2f} {p1[1]:.2f}"/>'
+            '<path d="M146 56.5 H94 A36 36 0 0 0 94 128.5 H129"/>'
+            '<path d="M89 94 H141"/>'
+            f'<path d="M{stem} 94 V{cy + r + sw / 2:.2f}"/></g>')
+
+
 def text_path(font, text, size, tracking):
     gs, cmap = font.getGlyphSet(), font.getBestCmap()
     scale = size / font['head'].unitsPerEm
@@ -71,14 +88,16 @@ def svg(w, h, body, bg, label):
             f'role="img" aria-label="{label}"><title>{label}</title>{rect}{body}</svg>\n')
 
 
-def stacked(col, sub, bg=None):
+def stacked(col, sub, bg=None, light=False):
     word, ww = text_path(LIGHT, 'GRENFORD', 120, 0.42)
     st, sw = text_path(REG, sub, 30, 0.36)
     pad = 40
     W = max(ww, sw) + 2 * pad
     cx = W / 2
     s = 175 / EH                                   # Monogramm 175 px hoch, wie die STAYNAMIC-Nadel
-    mk = f'<path transform="translate({cx - EW * s / 2:.1f},{pad}) scale({s:.4f})" fill="{col}" d="{EM}"/>'
+    tr = f'translate({cx - EW * s / 2:.1f},{pad}) scale({s:.4f})'
+    mk = (f'<g transform="{tr}">{emblem_light(col)}</g>' if light
+          else f'<path transform="{tr}" fill="{col}" d="{EM}"/>')
     base = pad + 175 + 36 + 86                     # Grundlinie GRENFORD (Versalhöhe Jost ≈ 0.7 em)
     rule_y = base + 30
     rule_w = ww * 0.82
@@ -89,12 +108,14 @@ def stacked(col, sub, bg=None):
     return svg(W, sub_base + pad, body, bg, f'GRENFORD {sub.title()}' if sub != SUBS['boutique'] else 'GRENFORD')
 
 
-def horizontal(col, sub, bg=None):
+def horizontal(col, sub, bg=None, light=False):
     word, ww = text_path(LIGHT, 'GRENFORD', 120, 0.42)
     st, sw = text_path(REG, sub, 30, 0.36)
     pad, mh = 40, 175
     s = mh / EH
-    mk = f'<path transform="translate({pad},{pad}) scale({s:.4f})" fill="{col}" d="{EM}"/>'
+    tr = f'translate({pad},{pad}) scale({s:.4f})'
+    mk = (f'<g transform="{tr}">{emblem_light(col)}</g>' if light
+          else f'<path transform="{tr}" fill="{col}" d="{EM}"/>')
     tx = pad + EW * s + 56
     base = pad + 98
     rule_y = base + 28
@@ -108,10 +129,11 @@ def horizontal(col, sub, bg=None):
 
 
 out = HERE / 'svg'
-for key, sub in SUBS.items():
+for light, tag in ((False, ''), (True, '-fein')):
+  for key, sub in SUBS.items():
     for cname, (fg, bg) in COLORS.items():
-        (out / f'grenford-{key}-{cname}.svg').write_text(stacked(fg, sub, bg if cname == 'white' else None))
-    (out / f'grenford-{key}-current.svg').write_text(stacked('currentColor', sub))
-for cname, (fg, bg) in COLORS.items():
-    (out / f'grenford-horizontal-{cname}.svg').write_text(horizontal(fg, SUBS['boutique'], bg if cname == 'white' else None))
+        (out / f'grenford{tag}-{key}-{cname}.svg').write_text(stacked(fg, sub, bg if cname == 'white' else None, light))
+    (out / f'grenford{tag}-{key}-current.svg').write_text(stacked('currentColor', sub, None, light))
+  for cname, (fg, bg) in COLORS.items():
+    (out / f'grenford{tag}-horizontal-{cname}.svg').write_text(horizontal(fg, SUBS['boutique'], bg if cname == 'white' else None, light))
 print('fertig', len(list(out.glob('*.svg'))), 'SVGs')

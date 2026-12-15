@@ -1,5 +1,5 @@
 <title>GRENFORD Logo in Jost</title>
-<meta name="claude:search" content="Logo-Übersicht: das GRENFORD-Logo mit unverändertem GF-Monogramm und neuer Schrift Jost Light, weit gesperrt, im Stil von STAYNAMIC. Vergleich mit dem Original, Varianten für Dachmarke, Investment, Property und Projects in mehreren Farben, auf hellem und dunklem Grund.">
+<meta name="claude:search" content="Logo-Übersicht: das GRENFORD-Logo mit GF-Monogramm (Original oder fein) und neuer Schrift Jost Light, weit gesperrt, im Stil von STAYNAMIC. Vergleich mit dem Original, Varianten für Dachmarke, Investment, Property und Projects in mehreren Farben, auf hellem und dunklem Grund.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -28,24 +28,25 @@ p{max-width:68ch;color:var(--muted);margin:0 0 8px}
 ul{padding-left:20px;color:var(--muted);max-width:68ch}
 </style>
 <section class="band hero"><div class="in">
-<img src="png/grenford-boutique-white.png" alt="GRENFORD Logo, Schrift Jost Light">
+<img src="png/grenford-fein-boutique-white.png" alt="GRENFORD Logo, Schrift und Monogramm in Jost-Light-Linie">
 <h1>GRENFORD in der STAYNAMIC-Schrift</h1>
-<p>Das GF-Monogramm, die Linie und der Aufbau bleiben wie im Original. Nur die Schrift ist neu: „GRENFORD“ in Jost Light, weit gesperrt (0,42 em), die Unterzeile in Jost Regular (0,36 em). Wie bei STAYNAMIC.</p>
+<p>„GRENFORD“ in Jost Light, weit gesperrt (0,42 em), die Unterzeile in Jost Regular (0,36 em), wie bei STAYNAMIC. Das GF-Monogramm gibt es in zwei Fassungen: in der Original-Strichstärke und in feiner Linie passend zu Jost Light. Form und Aufbau bleiben gleich.</p>
 </div></section>
 
 <section class="band"><div class="in">
 <h2>Original und neue Variante</h2>
-<p>Links das bestehende CI-Logo, rechts der Entwurf. Das Monogramm ist aus dem Original nachgezeichnet, nicht neu gestaltet.</p>
+<p>Das bestehende CI-Logo und die beiden Entwürfe. Das feine Monogramm folgt exakt der Geometrie des Originals: Kreis mit Öffnung am Stamm, C mit Querstrich, F-Stamm bis zum Kreis.</p>
 <div class="cmp">
 <div class="card"><img src="ref/logo-boutique-dark.png" alt="Original GRENFORD Logo"><b>Original · Serifenschrift</b></div>
-<div class="card"><img src="png/grenford-boutique-ink.png" alt="GRENFORD Logo in Jost"><b>Neu · Jost Light, weit gesperrt</b></div>
-<div class="card"><img src="ref/logo-property-navy.png" alt="Original GRENFORD Property"><b>Original Property</b></div>
-<div class="card"><img src="png/grenford-property-navy.png" alt="GRENFORD Property in Jost"><b>Neu Property</b></div>
+<div class="card"><img src="png/grenford-boutique-ink.png" alt="GRENFORD Logo in Jost"><b>Neu · Jost Light, Monogramm im Original</b></div>
+<div class="card"><img src="png/grenford-fein-boutique-ink.png" alt="GRENFORD Logo, Monogramm fein"><b>Neu · Jost Light und feines Monogramm</b></div>
 </div></div></section>
 
 <section class="band ivory"><div class="in">
-<h2>Alle Varianten</h2>
+<h2>Alle Varianten mit feinem Monogramm</h2>
 <p>Dachmarke und die drei Bereiche, jeweils in Schwarz-Grau, Mokka, Navy und Weiß auf Navy, dazu die Querversion.</p>
+<div class="grid" id="g1"></div>
+<h2 style="margin-top:48px">Alle Varianten mit Monogramm im Original</h2>
 <div class="grid" id="g"></div>
 </div></section>
 
@@ -61,7 +62,8 @@ ul{padding-left:20px;color:var(--muted);max-width:68ch}
 <script>{
 const subs=[['boutique','Dachmarke'],['investment','Investment'],['property','Property'],['projects','Projects']];
 const cols=[['ink','Schwarz-Grau'],['mokka','Mokka'],['navy','Navy'],['white','Weiß auf Navy']];
-let h=subs.flatMap(([k,n])=>cols.map(([c,cn])=>`<div class="tile${c==='white'?' dark':''}"><img src="png/grenford-${k}-${c}.png" alt="GRENFORD ${n} ${cn}"><span>${n} · ${cn}</span></div>`));
-h=h.concat(cols.map(([c,cn])=>`<div class="tile${c==='white'?' dark':''}"><img src="png/grenford-horizontal-${c}.png" alt="GRENFORD quer ${cn}"><span>Quer · ${cn}</span></div>`));
-document.getElementById('g').innerHTML=h.join('');
+const tiles=t=>subs.flatMap(([k,n])=>cols.map(([c,cn])=>`<div class="tile${c==='white'?' dark':''}"><img src="png/grenford${t}-${k}-${c}.png" alt="GRENFORD ${n} ${cn}"><span>${n} · ${cn}</span></div>`))
+ .concat(cols.map(([c,cn])=>`<div class="tile${c==='white'?' dark':''}"><img src="png/grenford${t}-horizontal-${c}.png" alt="GRENFORD quer ${cn}"><span>Quer · ${cn}</span></div>`)).join('');
+document.getElementById('g1').innerHTML=tiles('-fein');
+document.getElementById('g').innerHTML=tiles('');
 }</script>
