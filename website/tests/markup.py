@@ -69,7 +69,7 @@ for page in pages:
                             (L('Das Wichtigste in Kürze', 'Key points'), 'Kernpunkte'), ('class="rg-next', 'nächster Schritt')):
             assert needle in s, (page, 'Ratgeber-Beitrag ohne ' + msg)
         if 'class="rg-draft"' in s:
-            assert 'noindex' in s and OUT.name == 'preview', (page, 'Entwurf öffentlich oder ohne noindex')
+            assert 'noindex' in s and OUT.name.startswith('preview'), (page, 'Entwurf öffentlich oder ohne noindex')
         else:
             assert '<link rel="canonical"' in s and page.parent.relative_to(OUT).as_posix() + '/' in (OUT / 'sitemap.xml').read_text(encoding='utf-8'), (page, 'Beitrag nicht in Sitemap')
         assert L('Schematisches Beispiel', 'Schematic example') in s or 'class="rg-plan' not in s, (page, 'Plan ohne Kennzeichnung')

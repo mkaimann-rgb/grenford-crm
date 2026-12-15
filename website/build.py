@@ -27,6 +27,12 @@ STATIC = ROOT / 'static'
 D = json.loads((ROOT / 'content.json').read_text(encoding='utf-8'))
 E = html.escape
 CSS_ORDER = ['style.css', 'art.css', 'immersive.css', 'refinements.css', 'structure.css']
+# Gestaltungsvariante: 'classic' (bisher) oder 'stay' (Stil der STAYNAMIC-Website: Vollbildmenü, gesperrte Versalien,
+# eckige Linien-Buttons, gleichmäßig abgedunkelte Bühnen). Inhalte und Logos sind in beiden Varianten identisch.
+LOOK = 'classic'
+# stay: Kopfzeile wird fest und hell, sobald 60 % der Bühne gescrollt sind (ohne Bühne sofort)
+STAY_JS = ('<script>{const b=document.body,h=document.querySelector(".immersive-hero");'
+           'const f=()=>b.classList.toggle("stay-solid",!h||scrollY>innerHeight*.6);addEventListener("scroll",f,{passive:true});f()}</script>')
 
 
 # ---------------------------------------------------------------- Bausteine
@@ -102,7 +108,9 @@ def header(active):
     items += mega_grenford(active)
     return ('<header class="site-header">' + header_logo(active) +
             '<button class="menu" type="button" aria-controls="mainnav" aria-expanded="false">Menü <span aria-hidden="true">＋</span></button>'
-            f'<nav id="mainnav" aria-label="Hauptnavigation">{items}<a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a></nav></header>')
+            f'<nav id="mainnav" aria-label="Hauptnavigation">{items}<a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a></nav>'
+            + (f'<div class="stay-actions"><a class="ghost" href="{page("bewerten")}">Wertermittlung</a><a class="ghost fill" href="#kontakt">Kontakt</a></div>' if LOOK == 'stay' else '')
+            + '</header>')
 
 
 def footer():
@@ -208,8 +216,8 @@ def shell(active, meta, body, ld=(), path=None, noindex=False):
             f'<link rel="apple-touch-icon" href="{asset("apple-touch-icon.png")}">{fonts}'
             f'<link rel="stylesheet" href="{root("site.css")}">{alternates}<script defer src="{js("app.js")}"></script><script defer src="{js("ux.js")}"></script><script defer src="{js("wizard.js")}"></script><script defer src="{root("consent.js")}"></script>{f'<script defer src="{js("market.js")}"></script>' if active == 'markt' else ''}{f'<script defer src="{js("calc.js")}"></script>' if active == 'bewerten' and CALC.SHOW else ''}'
             + (structured_data() if active == 'home' else '') + ''.join(ld_json(x) for x in ld) +
-            f'</head><body class="page-{active}"><a class="skip" href="#main">Zum Inhalt</a>' + header(active).replace('</header>', switch + '</header>') +
-            '<main id="main" tabindex="-1">' + body + '</main>' + footer() + rail(active) + ('' if active in ('bewerten', '404') + LEGAL.PAGES or '/deals/' in '/' + path else value_bar(active)) + '</body></html>')
+            f'</head><body class="page-{active}{" look-stay" if LOOK == "stay" else ""}"><a class="skip" href="#main">Zum Inhalt</a>' + header(active).replace('</header>', switch + '</header>') +
+            '<main id="main" tabindex="-1">' + body + '</main>' + footer() + (STAY_JS if LOOK == 'stay' else '') + rail(active) + ('' if active in ('bewerten', '404') + LEGAL.PAGES or '/deals/' in '/' + path else value_bar(active)) + '</body></html>')
 
 
 def hero_images(meta):
@@ -772,14 +780,20 @@ def seo_files(out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--preview', action='store_true', help='Links mit index.html, Ausgabe nach preview/')
+    parser.add_argument('--look', choices=['classic', 'stay'], default='classic', help='stay: Entwurf im STAYNAMIC-Stil, nur als Vorschau nach preview-stay/')
     args = parser.parse_args()
+    global LOOK
+    LOOK = args.look
+    if LOOK == 'stay':
+        args.preview = True
+        CSS_ORDER.append('stay.css')
     paths.pretty = not args.preview
     RG.SHOW_DRAFTS = args.preview
     CALC.SHOW = args.preview or CALC.STATUS == 'freigegeben'
     if args.preview:
         SITE['formEndpoint'] = ''  # Vorschau: keine Übermittlung ins CRM
         SITE['gaId'] = ''  # Vorschau: Google Analytics wird nie geladen
-    out = ROOT / ('preview' if args.preview else 'dist')
+    out = ROOT / ('preview-stay' if LOOK == 'stay' else 'preview' if args.preview else 'dist')
     if out.exists():
         shutil.rmtree(out)
     out.mkdir()
