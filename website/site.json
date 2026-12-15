@@ -162,6 +162,6 @@
  },
  "reviews": [],
  "reviewsNote": "Nur echte Bewertungen, wörtlich und mit Einverständnis: {\"name\": \"Vorname N.\", \"date\": \"2026-03\", \"text\": \"…\", \"source\": \"Google\"}. Leer = kein Bewertungsabschnitt.",
- "calendarEmbed": "",
+ "calendarEmbed": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1dkXCnEcve5ed5difEklX6rvBGWDycUEwxelBRHH5eZJYja0dgsq4b-JMJNY49-44KkDoGLtRL?gv=true",
  "calendarEmbedNote": "Google Kalender → Terminplan → Teilen → Website-Einbettung: die Adresse aus src=\"…\" hier eintragen. Leer = nur der Link „30 Minuten, online buchbar“. Der Kalender lädt erst nach Klick (Datenschutz)."
 }
