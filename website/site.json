@@ -156,8 +156,8 @@
  "galleryNote": "gallery = Originaldateien in static/assets. Fehlt eine Datei, wird sie übersprungen; fehlen alle, nutzt der Build previewGallery.",
  "heroRotationNote": "Hero-Galerien wechseln automatisch alle 6 Sekunden mit leichtem Zoom (static/js/app.js, HERO_INTERVAL).",
  "google": {
-  "profileUrl": "",
-  "reviewUrl": "",
+  "profileUrl": "https://www.google.com/maps/place/GRENFORD/@52.4987274,13.2959577,17z/data=!3m2!4b1!5s0x47a850c304661859:0xe137b0f95aae2b22!4m6!3m5!1s0x47a851d2ec134ae3:0xccfa83397a6d7d51!8m2!3d52.4987274!4d13.2985326!16s%2Fg%2F11_0f_26nh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+  "reviewUrl": "https://www.google.com/maps/place/GRENFORD/@52.4987274,13.2959577,17z/data=!3m2!4b1!5s0x47a850c304661859:0xe137b0f95aae2b22!4m6!3m5!1s0x47a851d2ec134ae3:0xccfa83397a6d7d51!8m2!3d52.4987274!4d13.2985326!16s%2Fg%2F11_0f_26nh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   "note": "profileUrl = öffentlicher Link zum Google-Unternehmensprofil (erscheint in den strukturierten Daten und unter den Bewertungen). reviewUrl = Link „Nach Rezensionen fragen“ aus dem Unternehmensprofil (g.page/r/…/review). Leer = nichts sichtbar."
  },
  "reviews": [],
