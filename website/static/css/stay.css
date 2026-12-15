@@ -142,3 +142,52 @@
 .look-stay #mainnav.open .mega-links{border:0;padding:0}
 .look-stay .site-header .menu[aria-expanded=true]:before{content:"×";border:0;height:auto;width:20px;transform:none;font:300 26px/1 var(--body);text-align:center;margin-top:-3px}
 .look-stay .rail-value,.look-stay .rail a,.look-stay .rail button{border-radius:0!important}
+
+/* ================================================================ Runde 2
+   1 Bereiche sichtbar in der Kopfzeile  2 Unterseiten-Titel in normaler Schreibung  3 Fotos farbig, 45 % abgedunkelt
+   4 alles eckig  5 Fließtext linksbündig  + Lesbarkeit, Barrierefreiheit und sanfte Seitenwechsel */
+
+/* 1 Kopfzeile: Menü und Bereiche links, Logo Mitte, Sprache und Buttons rechts */
+.look-stay .stay-areas{grid-column:1;grid-row:1;justify-self:start;margin-left:118px;display:flex;gap:26px}
+.look-stay .stay-areas a{font:500 11px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;padding:14px 0;border-bottom:1px solid transparent}
+.look-stay .stay-areas a:hover,.look-stay .stay-areas a[aria-current=page]{border-bottom-color:currentColor}
+.look-stay .site-header .lang-switch{grid-column:3;justify-self:end;margin:0 330px 0 0}
+@media(max-width:1180px){.look-stay .stay-areas{display:none}}
+@media(max-width:980px){.look-stay .site-header .lang-switch{display:none}}
+
+/* 2 Unterseiten: Titel in normaler Schreibung, Versalien nur für kurze Titel der Startseite */
+.look-stay .immersive-sub h1{text-transform:none;letter-spacing:-.005em;margin-left:0;font-size:clamp(32px,4vw,58px);line-height:1.12;max-width:960px}
+
+/* 3 Fotos wieder farbig; Bühnen gleichmäßig 45 % abgedunkelt (oben gesetzt). Off-Market-Bilder bleiben unscharf (Vertraulichkeit). */
+.look-stay .immersive-hero .cover-gallery>img,.look-stay .founder figure img,.look-stay .mega figure img,.look-stay .wz-person img,.look-stay .slide img,
+.look-stay .pathway-media img,.look-stay .value-path img,.look-stay .rg-intro-img img{filter:none}
+.look-stay .om-card figure img{filter:contrast(1.03) blur(1.5px)}
+.look-stay .om-card:hover figure img{filter:contrast(1.03) blur(1px)}
+
+/* 4 Eckig: Karten, Chips, Felder, Bilder, Buttons. Runde Formen nur, wo der Kreis Inhalt ist (Schrittnummern, Kartenmarke) */
+.look-stay :where(a,button,input,select,textarea,label,article,figure,img,picture,div,span,li,details,summary,aside,section,dl,blockquote,p,small,b,strong,i){border-radius:0!important}
+.look-stay :where(.method,.process,.steps) :where(b,span,i)[class*=num],.look-stay .ux-map [class*=pin]{border-radius:50%!important}
+
+/* 5 Fließtext linksbündig; mittig nur Abschnittsköpfe */
+.look-stay .section-head p{text-align:center}
+.look-stay main :where(article,.pathway-body,.founder,.founder-bio,.values,.questions,.memo-formats,.contact) :where(p,li,dd){text-align:left}
+
+/* Lesbarkeit und Barrierefreiheit (BFSG/EAA): keine Schrift unter 12 px, sichtbarer Fokus, ausgewogene Zeilen */
+.look-stay{font-size:16px}
+.look-stay :where(small,.eyebrow,.kicker,label,figcaption,.pathway-body small){font-size:max(12px,1em)}
+.look-stay main p{font-size:max(15px,1em);text-wrap:pretty}
+.look-stay :where(h1,h2,h3){text-wrap:balance}
+.look-stay :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--orange,var(--st-mokka));outline-offset:3px}
+.look-stay .immersive-hero :where(a,button):focus-visible,.look-stay .site-header :where(a,button):focus-visible{outline-color:currentColor}
+/* Sprungziele landen unter Kopfzeile und Abschnittsleiste, nicht dahinter */
+html:has(.look-stay){scroll-padding-top:132px}
+
+/* Sanfte Seitenwechsel zwischen den Seiten (View Transitions, Chrome/Edge/Safari 2025+), aus bei reduzierter Bewegung */
+@view-transition{navigation:auto}
+.look-stay .site-header{view-transition-name:kopf}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.look-stay *{transition:none!important;animation:none!important}}
+/* Feinschliff Runde 2 */
+.look-stay .stay-areas a,.look-stay .stay-areas a[aria-current=page]{color:inherit!important}
+.look-stay .svc summary b,.look-stay .pathway-arrow{border-radius:50%!important}
+.look-stay .memo-studio .section-head p{color:#d9d2c6}
+.look-stay .founder figure,.look-stay .founder figure img{clip-path:none!important;border-radius:0!important}

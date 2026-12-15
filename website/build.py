@@ -109,7 +109,8 @@ def header(active):
     return ('<header class="site-header">' + header_logo(active) +
             '<button class="menu" type="button" aria-controls="mainnav" aria-expanded="false">Menü <span aria-hidden="true">＋</span></button>'
             f'<nav id="mainnav" aria-label="Hauptnavigation">{items}<a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a></nav>'
-            + (f'<div class="stay-actions"><a class="ghost" href="{page("bewerten")}">Wertermittlung</a><a class="ghost fill" href="#kontakt">Kontakt</a></div>' if LOOK == 'stay' else '')
+            + ((f'<nav class="stay-areas" aria-label="Bereiche">' + ''.join(f'<a href="{page(k)}"{current if active == k else ""}>{d["label"]}</a>' for k, d in D.items()) + '</nav>'
+                f'<div class="stay-actions"><a class="ghost" href="{page("bewerten")}">Wertermittlung</a><a class="ghost fill" href="#kontakt">Kontakt</a></div>') if LOOK == 'stay' else '')
             + '</header>')
 
 
