@@ -1,0 +1,67 @@
+<title>GRENFORD Logo in Jost</title>
+<meta name="claude:search" content="Logo-Übersicht: das GRENFORD-Logo mit unverändertem GF-Monogramm und neuer Schrift Jost Light, weit gesperrt, im Stil von STAYNAMIC. Vergleich mit dem Original, Varianten für Dachmarke, Investment, Property und Projects in mehreren Farben, auf hellem und dunklem Grund.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF6F2,#1b1f27);--ivory:light-dark(#EFE9E1,#232a36);--ink:light-dark(#3A3D41,#ECE6DD);--muted:light-dark(#5F6470,#AEB4BF);--line:light-dark(#CFC8BC,#3b4352);--navy:#222E41}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:400;font-size:clamp(22px,2.4vw,30px);margin:0 0 6px}
+p{max-width:68ch;color:var(--muted);margin:0 0 8px}
+.hero{background:var(--navy);color:#fff;text-align:center}
+.hero img{width:min(760px,100%);display:block;margin:0 auto 28px}
+.hero p{color:#C9D2E0;margin-inline:auto}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px}
+.card img{width:100%;height:auto}
+.card b{font-weight:400;color:#5F6470;font-size:14px}
+.ivory{background:var(--ivory)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
+.tile{background:#fff;border:1px solid var(--line);padding:22px;display:grid;gap:10px}
+.tile.dark{background:var(--navy);border-color:var(--navy)}
+.tile img{width:100%;height:auto}
+.tile span{font-size:13px;color:#5F6470}.tile.dark span{color:#C9D2E0}
+ul{padding-left:20px;color:var(--muted);max-width:68ch}
+</style>
+<section class="band hero"><div class="in">
+<img src="png/grenford-boutique-white.png" alt="GRENFORD Logo, Schrift Jost Light">
+<h1>GRENFORD in der STAYNAMIC-Schrift</h1>
+<p>Das GF-Monogramm, die Linie und der Aufbau bleiben wie im Original. Nur die Schrift ist neu: „GRENFORD“ in Jost Light, weit gesperrt (0,42 em), die Unterzeile in Jost Regular (0,36 em). Wie bei STAYNAMIC.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Original und neue Variante</h2>
+<p>Links das bestehende CI-Logo, rechts der Entwurf. Das Monogramm ist aus dem Original nachgezeichnet, nicht neu gestaltet.</p>
+<div class="cmp">
+<div class="card"><img src="ref/logo-boutique-dark.png" alt="Original GRENFORD Logo"><b>Original · Serifenschrift</b></div>
+<div class="card"><img src="png/grenford-boutique-ink.png" alt="GRENFORD Logo in Jost"><b>Neu · Jost Light, weit gesperrt</b></div>
+<div class="card"><img src="ref/logo-property-navy.png" alt="Original GRENFORD Property"><b>Original Property</b></div>
+<div class="card"><img src="png/grenford-property-navy.png" alt="GRENFORD Property in Jost"><b>Neu Property</b></div>
+</div></div></section>
+
+<section class="band ivory"><div class="in">
+<h2>Alle Varianten</h2>
+<p>Dachmarke und die drei Bereiche, jeweils in Schwarz-Grau, Mokka, Navy und Weiß auf Navy, dazu die Querversion.</p>
+<div class="grid" id="g"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Dateien</h2>
+<ul>
+<li>SVG mit Schrift in Pfaden (keine Schrift nötig) und PNG mit transparentem Grund, Ordner <code>grenford-logo-jost/</code></li>
+<li><code>*-current.svg</code> übernimmt die Textfarbe der Website</li>
+<li>Jost: SIL Open Font License, frei auch für Logos</li>
+</ul>
+<p>Das ist ein Entwurf. Auf der Website und in den Unterlagen bleibt das bisherige Logo, bis Sie die neue Variante freigeben.</p>
+</div></section>
+<script>{
+const subs=[['boutique','Dachmarke'],['investment','Investment'],['property','Property'],['projects','Projects']];
+const cols=[['ink','Schwarz-Grau'],['mokka','Mokka'],['navy','Navy'],['white','Weiß auf Navy']];
+let h=subs.flatMap(([k,n])=>cols.map(([c,cn])=>`<div class="tile${c==='white'?' dark':''}"><img src="png/grenford-${k}-${c}.png" alt="GRENFORD ${n} ${cn}"><span>${n} · ${cn}</span></div>`));
+h=h.concat(cols.map(([c,cn])=>`<div class="tile${c==='white'?' dark':''}"><img src="png/grenford-horizontal-${c}.png" alt="GRENFORD quer ${cn}"><span>Quer · ${cn}</span></div>`));
+document.getElementById('g').innerHTML=h.join('');
+}</script>

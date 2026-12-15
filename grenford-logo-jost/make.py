@@ -1,0 +1,117 @@
+"""GRENFORD-Logo, Variante mit Schrift im STAYNAMIC-Stil (Jost Light, weit gesperrt).
+
+Das GF-Monogramm ist unverändert aus dem Original-Logo (logo-boutique-dark.png) nachgezeichnet;
+nur die Schrift von „GRENFORD“ und der Unterzeile ist auf Jost umgestellt.
+Aufruf: python3 make.py   (braucht fontTools, potracer, Pillow, numpy)
+"""
+from pathlib import Path
+import numpy as np
+from PIL import Image
+import potrace
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+
+HERE = Path(__file__).parent
+ROOT = HERE.parent
+FONTS = ROOT / 'staynamic-website' / 'brand' / 'fonts'
+LIGHT = TTFont(FONTS / 'jost-300.ttf')
+REG = TTFont(FONTS / 'jost-400.ttf')
+SRC = ROOT / 'brochure-property' / 'images' / 'logo-boutique-dark.png'
+
+COLORS = {'ink': ('#3A3D41', '#FAF6F2'), 'mokka': ('#7A6A52', '#FAF6F2'),
+          'navy': ('#222E41', '#FAF6F2'), 'white': ('#FFFFFF', '#222E41')}
+SUBS = {'boutique': 'BOUTIQUE REAL ESTATE ADVISORY', 'investment': 'INVESTMENT',
+        'property': 'PROPERTY', 'projects': 'PROJECTS'}
+
+
+def emblem():
+    """Monogramm aus dem Original nachzeichnen. Ergebnis: Pfad in Pixeln des Originals (187 x 183), Ursprung oben links."""
+    a = np.array(Image.open(SRC))[:, :, 3]
+    crop = a[0:200, 350:555]
+    ys, xs = np.where(crop > 40)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    crop = crop[y0:y1, x0:x1]
+    k = 8
+    big = Image.fromarray(crop).resize((crop.shape[1] * k, crop.shape[0] * k), Image.LANCZOS)
+    bm = potrace.Bitmap(np.array(big) <= 127)
+    plist = bm.trace(turdsize=20, alphamax=1.0, opticurve=True, opttolerance=0.2)
+    d = []
+    for curve in plist:
+        sp = curve.start_point
+        d.append(f'M{sp.x / k:.2f} {sp.y / k:.2f}')
+        for seg in curve.segments:
+            if seg.is_corner:
+                d.append(f'L{seg.c.x / k:.2f} {seg.c.y / k:.2f}L{seg.end_point.x / k:.2f} {seg.end_point.y / k:.2f}')
+            else:
+                d.append(f'C{seg.c1.x / k:.2f} {seg.c1.y / k:.2f} {seg.c2.x / k:.2f} {seg.c2.y / k:.2f} '
+                         f'{seg.end_point.x / k:.2f} {seg.end_point.y / k:.2f}')
+        d.append('Z')
+    return ''.join(d), crop.shape[1], crop.shape[0]
+
+
+EM, EW, EH = emblem()
+
+
+def text_path(font, text, size, tracking):
+    gs, cmap = font.getGlyphSet(), font.getBestCmap()
+    scale = size / font['head'].unitsPerEm
+    pen = SVGPathPen(gs)
+    x = 0.0
+    for i, ch in enumerate(text):
+        g = gs[cmap[ord(ch)]]
+        g.draw(TransformPen(pen, (scale, 0, 0, -scale, x, 0)))
+        x += g.width * scale + (tracking * size if i < len(text) - 1 else 0)
+    return pen.getCommands(), x
+
+
+def svg(w, h, body, bg, label):
+    rect = f'<rect width="{w:.0f}" height="{h:.0f}" fill="{bg}"/>' if bg else ''
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" '
+            f'role="img" aria-label="{label}"><title>{label}</title>{rect}{body}</svg>\n')
+
+
+def stacked(col, sub, bg=None):
+    word, ww = text_path(LIGHT, 'GRENFORD', 120, 0.42)
+    st, sw = text_path(REG, sub, 30, 0.36)
+    pad = 40
+    W = max(ww, sw) + 2 * pad
+    cx = W / 2
+    s = 175 / EH                                   # Monogramm 175 px hoch, wie die STAYNAMIC-Nadel
+    mk = f'<path transform="translate({cx - EW * s / 2:.1f},{pad}) scale({s:.4f})" fill="{col}" d="{EM}"/>'
+    base = pad + 175 + 36 + 86                     # Grundlinie GRENFORD (Versalhöhe Jost ≈ 0.7 em)
+    rule_y = base + 30
+    rule_w = ww * 0.82
+    sub_base = rule_y + 50
+    body = (mk + f'<path transform="translate({cx - ww / 2:.1f},{base})" fill="{col}" d="{word}"/>'
+            f'<rect x="{cx - rule_w / 2:.1f}" y="{rule_y}" width="{rule_w:.1f}" height="2.2" fill="{col}"/>'
+            f'<path transform="translate({cx - sw / 2:.1f},{sub_base})" fill="{col}" d="{st}"/>')
+    return svg(W, sub_base + pad, body, bg, f'GRENFORD {sub.title()}' if sub != SUBS['boutique'] else 'GRENFORD')
+
+
+def horizontal(col, sub, bg=None):
+    word, ww = text_path(LIGHT, 'GRENFORD', 120, 0.42)
+    st, sw = text_path(REG, sub, 30, 0.36)
+    pad, mh = 40, 175
+    s = mh / EH
+    mk = f'<path transform="translate({pad},{pad}) scale({s:.4f})" fill="{col}" d="{EM}"/>'
+    tx = pad + EW * s + 56
+    base = pad + 98
+    rule_y = base + 28
+    sub_base = rule_y + 48
+    W = tx + max(ww, sw) + pad
+    H = max(sub_base, pad + mh) + pad
+    body = (mk + f'<path transform="translate({tx:.1f},{base})" fill="{col}" d="{word}"/>'
+            f'<rect x="{tx:.1f}" y="{rule_y}" width="{ww:.1f}" height="2.2" fill="{col}"/>'
+            f'<path transform="translate({tx:.1f},{sub_base})" fill="{col}" d="{st}"/>')
+    return svg(W, H, body, bg, 'GRENFORD')
+
+
+out = HERE / 'svg'
+for key, sub in SUBS.items():
+    for cname, (fg, bg) in COLORS.items():
+        (out / f'grenford-{key}-{cname}.svg').write_text(stacked(fg, sub, bg if cname == 'white' else None))
+    (out / f'grenford-{key}-current.svg').write_text(stacked('currentColor', sub))
+for cname, (fg, bg) in COLORS.items():
+    (out / f'grenford-horizontal-{cname}.svg').write_text(horizontal(fg, SUBS['boutique'], bg if cname == 'white' else None))
+print('fertig', len(list(out.glob('*.svg'))), 'SVGs')
