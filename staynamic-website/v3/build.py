@@ -1,4 +1,5 @@
 """STAYNAMIC Website, Entwurf 3 (Boutique-Hotel-Stil). Aufruf: python3 build.py"""
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -6,6 +7,18 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="s
 SEARCH = ('Website-Entwurf für STAYNAMIC by Grenford im Stil eines Boutique-Hotels: Vollbildfotos des Beach House Usedom, gesperrter Schriftzug, '
           'gedeckte Dünenfarben, handschriftliche Notiz des Gastgebers. Unterseiten für Geschichte, Pakete, Extras sowie Fragen und Kontakt, '
           'mit Presence-Paket und Eigentümer-Paket für Ferienhausvermieter.')
+BRAND = HERE.parent / 'brand' / 'svg'
+
+
+def logo_svg(kind, cls):
+    """STAYNAMIC-Logo aus brand/svg inline, Farbe = currentColor, Größe per CSS."""
+    t = (BRAND / f'staynamic-{kind}-current.svg').read_text().strip()
+    t = re.sub(r' width="\d+" height="\d+"', '', t, count=1)
+    return t.replace('<svg ', f'<svg class="{cls}" ', 1)
+
+
+LOGO_H = logo_svg('horizontal', 'lg')
+LOGO_S = logo_svg('stacked', 'lg')
 MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom')]),
         ('Pakete', [('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#mailings', 'Die 16 Mailvorlagen')]),
         ('Extras', [('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal'), ('extras.html#weitere', 'Features, Duft, Merchandise')]),
@@ -17,19 +30,20 @@ def shell(name, title, body):
     doc = f'''<title>{title}</title>
 <meta name="claude:search" content="{SEARCH}">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 {FONTS}<link rel="stylesheet" href="style.css">
 <header class="top" id="top">
 <div class="left"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay"><i></i>Menü</button><span class="lang">DE · EN</span></div>
-<a class="logo" href="index.html">STAYNAMIC</a>
+<a class="logo" href="index.html" aria-label="STAYNAMIC by GRENFORD, Startseite">{LOGO_H}</a>
 <div class="right"><a class="ghost hide-s" href="pakete.html">Pakete</a><a class="ghost hide-s" href="extras.html">Extras</a><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a></div>
 </header>
-<div class="overlay" id="overlay" hidden><div class="head"><span>STAYNAMIC</span><button class="close" type="button" aria-label="Menü schließen">×</button></div>
+<div class="overlay" id="overlay" hidden><div class="head"><span class="ologo">{LOGO_H}</span><button class="close" type="button" aria-label="Menü schließen">×</button></div>
 <nav class="cols" aria-label="Hauptmenü">{cols}</nav>
 <div class="addr"><span>STAYNAMIC by Grenford · Kurfürstendamm 96 · 10709 Berlin</span><a href="mailto:hello@staynamic.com">hello@staynamic.com</a><a href="https://wa.me/491724259087">WhatsApp +49 172 4259087</a></div></div>
 <main>{body}</main>
 <footer>
 <div class="foot">
-<div class="l"><span class="name">STAYNAMIC</span><p>by Grenford<br>Kurfürstendamm 96<br>10709 Berlin</p>
+<div class="l"><span class="name">{LOGO_S}</span><p>Kurfürstendamm 96<br>10709 Berlin</p>
 <p><a href="mailto:hello@staynamic.com">hello@staynamic.com</a><br>WhatsApp <a href="https://wa.me/491724259087">+49 172 4259087</a><br>Instagram <a href="https://www.instagram.com/staynamic/">@staynamic</a></p></div>
 <div class="r"><p class="hand">Sprechen wir über Ihr Haus.</p><p>Kostenlos, rund 15 Minuten, ohne Verkaufsdruck. Ein Vermieter antwortet Ihnen in der Regel innerhalb von 24 Stunden.</p><a class="ghost" href="fragen.html#kontakt">Gespräch vereinbaren</a></div>
 </div>
@@ -90,7 +104,7 @@ def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%'):
 
 home = '''
 <section class="stage"><img src="img/beach-house-aussen.webp" alt="Das Beach House Usedom, ein reetgedecktes Ferienhaus" style="object-position:50% 62%">
-<div class="mark"><h1>STAYNAMIC</h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a></section>
+<div class="mark"><h1 class="hlogo">''' + LOGO_S + '''</h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a></section>
 <section class="slab" id="intro"><p class="caps">Digitale Gästekommunikation für Ferienhäuser</p>
 <p class="big">Ein Ferienhaus verdient den Auftritt eines Boutique-Hotels. STAYNAMIC gibt ihm eine eigene Landingpage, einen persönlichen Gästeguide und Mails in Ihrem Design, von der Buchung bis nach der Abreise. Entwickelt am eigenen Haus auf Usedom, damit vom Brutto mehr Netto bleibt.</p>
 <a class="ghost" href="geschichte.html">Die Geschichte</a></section>

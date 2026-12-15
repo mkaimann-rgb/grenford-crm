@@ -118,4 +118,7 @@ if __name__ == '__main__':
     (out / 'staynamic-profile-paper.svg').write_text(icon_app('#222E41', '#FAF6F2'))
     # Favicon: dickere Linien, ohne Schornsteinfuge, ab 16 px lesbar
     (out / 'staynamic-favicon.svg').write_text(icon_app('#FAF6F2', '#222E41').replace('stroke-width="5"', 'stroke-width="10"'))
+    # Für Inline-Einbau in die Website: Farbe folgt der Schriftfarbe (currentColor)
+    (out / 'staynamic-stacked-current.svg').write_text(stacked('currentColor'))
+    (out / 'staynamic-horizontal-current.svg').write_text(horizontal('currentColor'))
     print('ok', len(list(out.glob('*.svg'))))
