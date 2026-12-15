@@ -1,6 +1,6 @@
 """Erzeugt das STAYNAMIC-Logo im GRENFORD-Stil als SVG (Schrift in Pfade umgewandelt).
 
-Aufruf: python3 make.py   (braucht fontTools; Schriften aus brochure-property/fonts)
+Aufruf: python3 make.py   (braucht fontTools; Schrift Jost aus brand/fonts)
 """
 from pathlib import Path
 from fontTools.ttLib import TTFont
@@ -8,9 +8,9 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 HERE = Path(__file__).parent
-FONTS = HERE.parent.parent / 'brochure-property' / 'fonts'
-SERIF = TTFont(FONTS / 'texgyrepagella-regular.otf')
-SANS = TTFont(FONTS / 'dm-sans-400.ttf')
+# Schrift wie im Website-Entwurf: Jost (Google Fonts, SIL Open Font License), liegt in brand/fonts
+SERIF = TTFont(HERE / 'fonts' / 'jost-300.ttf')
+SANS = TTFont(HERE / 'fonts' / 'jost-400.ttf')
 
 COLORS = {
     'navy': ('#222E41', '#FAF6F2'),   # GRENFORD Property-Navy
@@ -58,8 +58,8 @@ def svg(w, h, body, bg=None):
 
 
 def stacked(col, bg=None):
-    word, ww = text_path(SERIF, 'STAYNAMIC', 120, 0.12)
-    sub, sw_ = text_path(SANS, 'BY GRENFORD', 30, 0.32)
+    word, ww = text_path(SERIF, 'STAYNAMIC', 120, 0.42)
+    sub, sw_ = text_path(SANS, 'BY GRENFORD', 30, 0.36)
     pad = 40
     W = ww + 2 * pad
     cx = W / 2
@@ -77,8 +77,8 @@ def stacked(col, bg=None):
 
 
 def horizontal(col, bg=None):
-    word, ww = text_path(SERIF, 'STAYNAMIC', 120, 0.12)
-    sub, sw_ = text_path(SANS, 'BY GRENFORD', 30, 0.32)
+    word, ww = text_path(SERIF, 'STAYNAMIC', 120, 0.42)
+    sub, sw_ = text_path(SANS, 'BY GRENFORD', 30, 0.36)
     pad = 40
     s = 0.9
     mh = 196 * s

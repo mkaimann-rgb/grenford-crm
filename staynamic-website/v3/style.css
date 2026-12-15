@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .lang{font:500 12px/1 Jost,sans-serif;letter-spacing:.2em;opacity:.85}
 .logo{display:block;text-decoration:none;opacity:0;transition:opacity .3s;line-height:0}
 .lg{display:block;height:auto}
-.logo .lg{height:36px;width:auto}
+.logo .lg{height:40px;width:auto}
 .top.solid .logo{opacity:1}
 .top .right{display:flex;justify-content:flex-end;gap:10px}
 .top .ghost{min-height:38px;padding:0 16px;font-size:11px}
