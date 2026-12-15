@@ -38,17 +38,15 @@ def text_path(font, text, size, tracking):
 
 
 def mark(col, sw=5):
-    """Kreis mit Haus und Schornstein; der Stiel unter dem Haus berührt den Kreis
-    wie der F-Stiel im GRENFORD-Monogramm und deutet die Standortnadel an.
-    Koordinaten: Kreis Mittelpunkt (100,100), r=80."""
-    return (f'<g fill="none" stroke="{col}" stroke-width="{sw}">'
-            '<circle cx="100" cy="100" r="80"/>'
-            '<path d="M50 114 L100 64 L150 114"/>'
-            '<path d="M127 91 V68 H139 V103"/>'
-            '<path d="M66 98 V150 M134 98 V150"/>'
-            '<path d="M88 150 V122 H112 V150"/>'
-            '<path d="M60 150 H140"/>'
-            '<path d="M100 150 V180"/>'
+    """Standortnadel mit Haus und Schornstein, in feinen Linien wie das GRENFORD-Monogramm.
+    Nadel: Kreis um (100,90), r=72, Spitze bei (100,210). Umriss y 18..210, x 28..172."""
+    return (f'<g fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="miter" stroke-miterlimit="10">'
+            '<path d="M100 210 L42.4 133.2 A72 72 0 1 1 157.6 133.2 Z"/>'
+            '<path d="M50 106 L100 56 L150 106"/>'
+            '<path d="M124 80 V62 H136 V92"/>'
+            '<path d="M66 90 V142 M134 90 V142"/>'
+            '<path d="M90 142 V116 H110 V142"/>'
+            '<path d="M60 142 H140"/>'
             '</g>')
 
 
@@ -65,10 +63,9 @@ def stacked(col, bg=None):
     pad = 40
     W = ww + 2 * pad
     cx = W / 2
-    # Mark 200x200 skaliert auf 1.0 (Kreis 160 px, wie das GRENFORD-Monogramm im Verhältnis)
-    s = 1.0
-    mk = f'<g transform="translate({cx - 100 * s:.1f},{pad}) scale({s})">{mark(col)}</g>'
-    base = pad + 180 * s + 125          # Grundlinie STAYNAMIC
+    s = 0.9                               # Nadel ~175 px hoch
+    mk = f'<g transform="translate({cx - 100 * s:.1f},{pad - 15 * s:.1f}) scale({s})">{mark(col)}</g>'
+    base = pad + 196 * s + 120            # Grundlinie STAYNAMIC
     rule_y = base + 30
     rule_w = ww * 0.82
     sub_base = rule_y + 50
@@ -83,14 +80,15 @@ def horizontal(col, bg=None):
     word, ww = text_path(SERIF, 'STAYNAMIC', 120, 0.12)
     sub, sw_ = text_path(SANS, 'BY GRENFORD', 30, 0.32)
     pad = 40
-    s = 0.95                              # Mark ~190 px hoch
-    mk = f'<g transform="translate({pad - 20 * s:.1f},{pad - 20 * s:.1f}) scale({s})">{mark(col)}</g>'
-    tx = pad + 160 * s + 56
-    base = pad + 100                      # Grundlinie STAYNAMIC
+    s = 0.9
+    mh = 196 * s
+    mk = f'<g transform="translate({pad - 25 * s:.1f},{pad - 15 * s:.1f}) scale({s})">{mark(col)}</g>'
+    tx = pad + 150 * s + 50
+    base = pad + 84 + (mh - 160) / 2      # Textblock mittig zur Nadel
     rule_y = base + 28
     sub_base = rule_y + 48
     W = tx + ww + pad
-    H = max(sub_base, pad + 160 * s) + pad
+    H = max(sub_base, pad + mh) + pad
     body = (mk +
             f'<path transform="translate({tx:.1f},{base:.1f})" fill="{col}" d="{word}"/>'
             f'<rect x="{tx:.1f}" y="{rule_y:.1f}" width="{ww:.1f}" height="2.2" fill="{col}"/>'
@@ -99,13 +97,13 @@ def horizontal(col, bg=None):
 
 
 def icon(col, bg=None):
-    body = f'<g transform="translate(20,20)">{mark(col)}</g>'
+    body = f'<g transform="translate(20,6)">{mark(col)}</g>'
     return svg(240, 240, body, bg)
 
 
 def icon_app(fg, bg):
     """Quadratisches Profilbild / Favicon mit Fläche."""
-    body = f'<g transform="translate(56,56) scale(2)">{mark(fg, 4.2)}</g>'
+    body = f'<g transform="translate(116,56) scale(1.4)">{mark(fg, 5)}</g>'
     return svg(512, 512, body, bg)
 
 
@@ -119,5 +117,5 @@ if __name__ == '__main__':
     (out / 'staynamic-profile-navy.svg').write_text(icon_app('#FAF6F2', '#222E41'))
     (out / 'staynamic-profile-paper.svg').write_text(icon_app('#222E41', '#FAF6F2'))
     # Favicon: dickere Linien, ohne Schornsteinfuge, ab 16 px lesbar
-    (out / 'staynamic-favicon.svg').write_text(icon_app('#FAF6F2', '#222E41').replace('stroke-width="4.2"', 'stroke-width="9"'))
+    (out / 'staynamic-favicon.svg').write_text(icon_app('#FAF6F2', '#222E41').replace('stroke-width="5"', 'stroke-width="10"'))
     print('ok', len(list(out.glob('*.svg'))))
