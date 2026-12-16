@@ -218,7 +218,7 @@ def shell(active, meta, body, ld=(), path=None, noindex=False):
     path = path if path is not None else ('' if active == 'home' else active + '/')
     if paths.lang == 'en':
         path = 'en/' + path
-    fonts = ''.join(f'<link rel="preload" href="{asset(f"fonts/dm-sans-{w}.woff2")}" as="font" type="font/woff2" crossorigin>' for w in (400, 500))
+    fonts = ''.join(f'<link rel="preload" href="{asset(f"fonts/jost-{w}.woff2")}" as="font" type="font/woff2" crossorigin>' for w in (300, 400))
     social = (f'<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="GRENFORD">'
               f'<meta property="og:title" content="{E(meta["title"])}"><meta property="og:description" content="{E(meta["description"])}">'
               f'<meta property="og:url" content="{absolute(path)}"><meta property="og:image" content="{absolute("assets/og-grenford.jpg")}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
