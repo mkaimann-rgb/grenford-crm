@@ -13,7 +13,7 @@ import paths
 from paths import SITE, page, asset, img, absolute, root, at
 import i18n
 from collection import collection
-from offmarket import offmarket, properties, home_offers, DATA as OM_DATA
+from offmarket import offmarket, properties, home_offers
 from projects_comparison import comparisons
 from ux_refinement import inquiry, contact, rail
 from valuation import wizard_tabs, svg, TAB_LABELS_BEWERTEN
@@ -548,8 +548,7 @@ def fee_band():
 def home():
     # hero-stage: Bühne für das ruhige Öffnen des Heros beim ersten Scrollen (app.js, nur Startseite)
     # Mandate erst zeigen, wenn echte, freigegebene Objekte hinterlegt sind (offmarket.json: muster = false)
-    offers = '' if OM_DATA.get('muster') else home_offers()
-    body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + offers + '<div class="personal-approach is-combined">' + founder() + process() + '</div>' + reviews() + contact())
+    body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + '<div class="personal-approach is-combined">' + founder() + process() + '</div>' + reviews() + contact())
     return shell('home', SITE['home'], body)
 
 

@@ -2034,13 +2034,6 @@ main p{text-wrap:pretty}
  .personal-approach.is-combined .founder{padding-top:56px}
 }
 
-/* 10 · Investment: Erstzugang statt Musterobjekte */
-.om-first{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end;margin:40px 0 0;padding:36px 40px;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--orange,#a8875a) 6%,transparent)}
-.om-first h3{margin:6px 0 12px;font-size:clamp(22px,2.4vw,30px);font-weight:400;line-height:1.2;color:var(--blue);text-wrap:balance}
-.om-first p{margin:0;color:var(--muted);max-width:56ch}
-.om-first .om-first-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink,var(--orange))}
-.om-first-actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-@media(max-width:760px){.om-first{grid-template-columns:1fr;gap:24px;padding:26px 22px}}
 
 /* 11 · Schrift: Jost (wie STAYNAMIC), selbst gehostet – kein Abruf bei Google. Logo bleibt Bilddatei im Original. */
 @font-face{font-family:Jost;src:url('assets/fonts/jost-300.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap}
