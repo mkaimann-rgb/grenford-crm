@@ -1,0 +1,25 @@
+/* Version 92+: Ideen aus dem Entwurf im STAYNAMIC-Stil, in den klassischen Auftritt übernommen.
+   Fotos in Farbe mit ruhiger, gleichmäßiger Abdunklung, etwas größere Kleinschriften, Barrierefreiheit. */
+
+/* 1. Fotos in Farbe. Off-Market-Bilder bleiben unscharf (Vertraulichkeit). */
+.immersive-hero .cover-gallery>img{filter:saturate(.92) contrast(1.04)}
+.founder figure img,.mega figure img,.wz-person img,.slide img,.pathway-media img,.value-path img,.rg-intro-img img{filter:none}
+.pathway:hover .pathway-media img,.pathway:focus-visible .pathway-media img,.value-path li:hover img{filter:none}
+.om-card figure img{filter:contrast(1.03) blur(1.5px)}
+.om-card:hover figure img{filter:contrast(1.03) blur(1px)}
+
+/* Abdunklung: 45 % gleichmäßig wie im neuen Entwurf, unten etwas mehr für die Bereichslinks */
+.immersive-hero .cover-gallery:after{background:linear-gradient(0deg,rgba(21,22,17,.5) 0%,rgba(21,22,17,0) 42%),rgba(30,28,25,.45)!important}
+
+/* 2. Kleinschriften lesbar halten (vorher teils 6 bis 8 px) */
+.hero-kicker,.immersive-hero .cover-gallery figcaption,.immersive-hero .cover-gallery figcaption>span,.hero-routes a>span,.immersive-hero .cover-gallery [data-cover-count]{font-size:11px!important}
+@media(max-width:700px){.immersive-hero .cover-gallery figcaption>span{max-width:180px}}
+
+/* 3. Ruhigere Typografie, sichtbarer Fokus, sanfte Seitenwechsel */
+:where(h1,h2,h3){text-wrap:balance}
+main p{text-wrap:pretty}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--orange,#7a6a52);outline-offset:3px}
+.immersive-hero :where(a,button):focus-visible,.site-header :where(a,button):focus-visible{outline-color:currentColor}
+@view-transition{navigation:auto}
+.site-header{view-transition-name:kopf}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

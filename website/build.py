@@ -26,7 +26,7 @@ ROOT = Path(__file__).parent
 STATIC = ROOT / 'static'
 D = json.loads((ROOT / 'content.json').read_text(encoding='utf-8'))
 E = html.escape
-CSS_ORDER = ['style.css', 'art.css', 'immersive.css', 'refinements.css', 'structure.css']
+CSS_ORDER = ['style.css', 'art.css', 'immersive.css', 'refinements.css', 'structure.css', 'fresh.css']
 # Gestaltungsvariante: 'classic' (bisher) oder 'stay' (Stil der STAYNAMIC-Website: Vollbildmenü, gesperrte Versalien,
 # eckige Linien-Buttons, gleichmäßig abgedunkelte Bühnen). Inhalte und Logos sind in beiden Varianten identisch.
 LOOK = 'classic'
