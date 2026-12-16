@@ -152,6 +152,13 @@ def booking():
             '<small>Der Terminkalender von Google wird erst nach Ihrem Klick geladen.</small><div data-embed-host></div></div>')
 
 
+# Was nach der Nachricht passiert: drei kurze Schritte direkt über dem Formular
+NEXT_STEPS = ('<ol class="ux-next" aria-label="So geht es weiter">'
+              '<li><b>Nachricht senden</b><span>Kurz schildern, worum es geht.</span></li>'
+              '<li><b>Persönliche Antwort</b><span>Marco Kaimann meldet sich innerhalb von 48 Stunden.</span></li>'
+              '<li><b>Erstes Gespräch</b><span>Gemeinsam klären, welcher nächste Schritt sinnvoll ist.</span></li></ol>')
+
+
 def contact(subject=None, company=False, lead=None):
     """Kontakt: auf jeder Seite derselbe Block. Links Person und direkte Wege samt Lageskizze, rechts die kurze Nachricht."""
     a = SITE['address']
@@ -185,7 +192,7 @@ def contact(subject=None, company=False, lead=None):
             '<button type="button" class="text-button" data-load-map>Interaktive Karte laden</button></figcaption>'
             '<div data-map-host></div><small class="ux-map-note">Lageskizze, nicht maßstabsgetreu. Die Google-Karte wird erst nach Ihrem Klick geladen.</small></figure>'
             + socials() + '</div>'
-            f'<div class="contact-card"><h3>Kurze Nachricht</h3><p>Jede Nachricht wird persönlich gelesen und innerhalb von 48 Stunden beantwortet.</p>{form}</div></section>')
+            f'<div class="contact-card"><h3>Kurze Nachricht</h3><p>Jede Nachricht wird persönlich gelesen und innerhalb von 48 Stunden beantwortet.</p>{NEXT_STEPS}{form}</div></section>')
 
 
 RAIL = {'investment': ('Objekt einordnen', '#bewertung-investment-value'), 'projects': ('Angebote vergleichen', '#anfrage')}

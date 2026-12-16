@@ -23,3 +23,11 @@ main p{text-wrap:pretty}
 @view-transition{navigation:auto}
 .site-header{view-transition-name:kopf}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* 4. Kontakt: drei Schritte, was nach der Nachricht passiert */
+.ux-next{list-style:none;margin:18px 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:n}
+.ux-next li{counter-increment:n;border-top:1px solid var(--line,#cfc8bc);padding-top:12px;display:grid;gap:4px;font-size:14px;line-height:1.45}
+.ux-next li:before{content:counter(n);font-size:12px;color:var(--orange,#7a6a52);font-weight:500}
+.ux-next b{font-weight:500}.ux-next span{color:var(--muted,#5f6470)}
+@media(max-width:600px){.ux-next{grid-template-columns:1fr;gap:10px}}
+.ux-next li{align-content:start;margin:0!important}.ux-next li>*{margin:0!important;padding:0!important}.ux-next b{line-height:1.3}
