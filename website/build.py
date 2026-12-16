@@ -13,7 +13,7 @@ import paths
 from paths import SITE, page, asset, img, absolute, root, at
 import i18n
 from collection import collection
-from offmarket import offmarket, properties, home_offers
+from offmarket import offmarket, properties, home_offers, DATA as OM_DATA
 from projects_comparison import comparisons
 from ux_refinement import inquiry, contact, rail
 from valuation import wizard_tabs, svg, TAB_LABELS_BEWERTEN
@@ -276,9 +276,8 @@ def reach_line():
     return f'<p class="hero-reach"><span class="hero-reach-cities">{names}</span><span>{E(SITE["home"]["reachNote"])}</span></p>'
 
 
-INTENTS = [('Wert ermitteln', 'bewerten', '#bewertung'), ('Wohnung oder Haus verkaufen', 'property', '#bewertung-property-value'),
-           ('Anlageobjekt verkaufen', 'investment', '#bewertung-investment-value'), ('Kaufen', 'property', '#bewertung-property-search'),
-           ('Investieren', 'investment', '#bewertung-investment-search'), ('Sanieren', 'projects', '#bewertung-projects-value')]
+INTENTS = [('Wert ermitteln', 'bewerten', '#bewertung'), ('Verkaufen', 'property', '#bewertung-property-value'),
+           ('Kaufen oder investieren', 'investment', '#bewertung-investment-search'), ('Sanieren', 'projects', '#bewertung-projects-value')]
 
 
 def intents():
@@ -365,13 +364,13 @@ def process(k=None):
                                      ('Begleiten', 'Bis zum Notartermin oder zur Fertigstellung, im vereinbarten Umfang.', 'Einen Ansprechpartner bis zum Abschluss')]
     items = ''.join(f'<li><span>{i:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p><p class="step-gets"><small>Sie erhalten</small>{E(c)}</p></li>'
                     for i, (a, b, c) in enumerate(steps, 1))
-    return ('<section class="method" id="ablauf"><div class="section-head"><h2>Der GRENFORD 5-Point Process</h2>'
+    return ('<section class="method" id="ablauf"><div class="section-head"><h2>So arbeitet GRENFORD</h2>'
             f'<p>{PROCESS_INTRO.get(k, PROCESS_INTRO[None])}</p></div><ol class="memo-timeline">{items}</ol></section>')
 
 
 def founder():
     return ('<section class="founder" id="marco"><figure>' + img('marco-kaimann.jpg', 'Porträt Marco Kaimann', '(max-width:760px) 88vw, 350px', 'loading="lazy"') +
-            '</figure><div><h2 class="serif">Drei Bereiche, ein Ansprechpartner.</h2>'
+            '</figure><div><h2>Drei Bereiche, ein Ansprechpartner.</h2>'
             '<p>GRENFORD verbindet Investment, Property und Projects. Berührt ein Vorhaben mehr als einen Bereich, etwa Kauf, Sanierung und Verkauf bei einem Fix-&amp;-Flip-Objekt, greifen Wertermittlung, Renovation Memo und Property Brief ineinander, betreut von einem festen Ansprechpartner. Für Spezialfragen arbeitet GRENFORD mit einem eingespielten Netzwerk aus Sachverständigen, Architekten, Baufirmen und Finanzierern.</p>'
             f'<a class="text-link" href="{page("ueber-grenford")}#marco">Zur Geschäftsidee <span aria-hidden="true">↗</span></a>'
             '<div class="founder-sign"><strong>Marco Kaimann</strong><span>Gründer von GRENFORD</span></div></div></section>')
@@ -473,7 +472,7 @@ def subpage(k):
              + {'investment': 'Objekt einordnen', 'property': 'Bewertung & Suchprofil', 'projects': 'Wert nach Sanierung'}[k] + '</a>'
              + ('<a href="#verguetung">Vergütung</a>' if k == 'projects' else '')
              + {'investment': '<a href="#collection">Off-Market</a>', 'property': '<a href="#collection">Immobilien</a><a href="#kombination">Nach dem Kauf</a>', 'projects': '<a href="#beforeafter">Vorher & Nachher</a>'}[k]
-             + f'<a href="#memo">{"Brief und Memo" if d.get("brief") else d["memo"]}</a><a href="#ablauf">5-Point Process</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>')
+             + f'<a href="#memo">{"Brief und Memo" if d.get("brief") else d["memo"]}</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>')
     intros = {
         'investment': ('Verkaufen oder ankaufen', 'Eigentümer begleitet GRENFORD beim Verkauf an passende Investoren. Käufer beauftragen GRENFORD, nach Anlageimmobilien zu suchen, die ihrem Profil entsprechen.',
                        'Verkaufen', 'Objekt und Ziele einordnen, dann gezielt einzelne Investoren ansprechen. Off-Market oder als Verkauf eines Gesamtobjekts beziehungsweise Portfolios.',
@@ -548,7 +547,9 @@ def fee_band():
 
 def home():
     # hero-stage: Bühne für das ruhige Öffnen des Heros beim ersten Scrollen (app.js, nur Startseite)
-    body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + '<div class="personal-approach">' + founder() + process() + '</div>' + reviews() + contact())
+    # Mandate erst zeigen, wenn echte, freigegebene Objekte hinterlegt sind (offmarket.json: muster = false)
+    offers = '' if OM_DATA.get('muster') else home_offers()
+    body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + offers + '<div class="personal-approach is-combined">' + founder() + process() + '</div>' + reviews() + contact())
     return shell('home', SITE['home'], body)
 
 

@@ -112,9 +112,9 @@ def inquiry(k):
 
 
 def socials():
-    # Profile ohne hinterlegte Adresse (site.json → socials.url) erscheinen als Icon ohne Link, bis die Adresse eingetragen ist.
-    out = ''.join(f'<a href="{E(s["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{E(s["label"])}">{icon(s["icon"])}</a>' if s.get('url')
-                  else f'<span class="social-pending" title="{E(s["label"])}: Profil folgt">{icon(s["icon"])}</span>' for s in SITE['socials'])
+    # Nur Profile mit hinterlegter Adresse (site.json → socials.url) erscheinen; leere Platzhalter wirken unfertig.
+    out = ''.join(f'<a href="{E(s["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{E(s["label"])}">{icon(s["icon"])}</a>'
+                  for s in SITE['socials'] if s.get('url'))
     out += f'<a href="{E(SITE["whatsapp"])}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">{icon("whatsapp")}</a>'
     return f'<div class="social-links" role="group" aria-label="GRENFORD online">{out}</div>'
 

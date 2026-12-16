@@ -2020,3 +2020,16 @@ main p{text-wrap:pretty}
  .home-hero .hero-reach{display:none}
  .immersive-hero .hero-toggle{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
+
+/* 7. Hero: zweite Zeile voll statt nur als Umriss, im hellen Ton des jeweiligen Bereichs (besser lesbar auf Farbfotos) */
+.immersive-hero h1 em{color:var(--orange-light,#c9b48f);-webkit-text-stroke:0!important;text-shadow:0 1px 24px rgba(0,0,0,.18)}
+.page-home .immersive-hero h1 em{color:#e6d6bd}
+
+/* 8. Startseite: Ansprechpartner und Ablauf als ein zusammenhängender Block */
+.personal-approach.is-combined .founder{padding-bottom:clamp(24px,3vw,48px)}
+.personal-approach.is-combined .method{padding-top:clamp(24px,3vw,48px);border-top:0}
+.personal-approach.is-combined .method .section-head h2{font-size:clamp(26px,2.6vw,38px)}
+@media(max-width:760px){
+ .personal-approach.is-combined .founder figure{display:none}   /* Porträt steht direkt darunter im Kontakt */
+ .personal-approach.is-combined .founder{padding-top:56px}
+}
