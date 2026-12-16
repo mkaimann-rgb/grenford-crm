@@ -189,8 +189,7 @@ def contact(subject=None, company=False, lead=None):
             f'<p class="contact-lead">{E(lead)}</p><nav class="contact-channels" aria-label="Direkte Kontaktwege">{channels}</nav>' + booking() +
             '<figure class="ux-map">' + MAP_SKETCH + f'<figcaption><span>{E(a["street"])}, {E(a["zip"])} {E(a["city"])} · Nähe Adenauerplatz (U7)</span>'
             f'<a class="small" href="https://www.google.com/maps/search/?api=1&amp;query={SITE["mapsQuery"]}" target="_blank" rel="noopener noreferrer">In Google Maps öffnen ↗</a>'
-            '<button type="button" class="text-button" data-load-map>Interaktive Karte laden</button></figcaption>'
-            '<div data-map-host></div></figure>'
+            '</figcaption></figure>'
             + socials() + '</div>'
             f'<div class="contact-card"><h3>Kurze Nachricht</h3><p>Jede Nachricht wird persönlich gelesen und innerhalb von 48 Stunden beantwortet.</p>{NEXT_STEPS}{form}</div></section>')
 
