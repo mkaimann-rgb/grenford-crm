@@ -75,9 +75,21 @@ def _property_carousel(hidden=False):
 def offmarket():
     """Investment-Seite: Off-Market-Steckbriefe im Karussell."""
     return ('<section class="offmarket" id="collection"><div class="section-head"><h2>Off-Market-Angebote</h2>'
-            '<p>Diese Objekte werden nicht öffentlich angeboten. Hier sehen Sie Region, Assetklasse und Größenordnung. '
+            '<p>Diese Objekte werden nicht öffentlich angeboten. ' + ('' if DATA.get('muster') else 'Hier sehen Sie Region, Assetklasse und Größenordnung. ') +
             'Kennzahlen, Adresse und Unterlagen erhalten geprüfte Investoren nach einer Vertraulichkeitsvereinbarung.</p></div>'
-            + _sample() + _om_carousel() + STEPS + dialog() + '</section>')
+            + (_first_access() if DATA.get('muster') else _sample() + _om_carousel()) + STEPS + dialog() + '</section>')
+
+
+def _first_access():
+    """Solange nur Musterobjekte vorliegen: keine erfundenen Steckbriefe zeigen, sondern zum Ankaufsprofil führen."""
+    return ('<div class="om-first"><div><p class="om-first-kicker">Zuerst informiert</p>'
+            '<h3>Passende Objekte erhalten Sie, bevor sie öffentlich werden</h3>'
+            '<p>Hinterlegen Sie Ihr Ankaufsprofil mit Region, Assetklasse und Volumen. Sobald ein Objekt passt, '
+            'meldet sich GRENFORD mit einem anonymen Steckbrief.</p></div>'
+            '<div class="om-first-actions"><a class="button" href="#bewertung-investment-search" data-wz-open="investment-search">'
+            'Ankaufsprofil hinterlegen <span aria-hidden="true">↓</span></a>'
+            '<a class="text-link" href="#bewertung-investment-value" data-wz-open="investment-value">Eigenes Objekt diskret anbieten '
+            '<span aria-hidden="true">↓</span></a></div></div>')
 
 
 def properties():
