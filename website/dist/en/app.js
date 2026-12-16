@@ -29,7 +29,7 @@ if (menu && nav) {
 // Hero-Galerie: wechselt automatisch alle 6 Sekunden in einer Schleife, jedes Bild mit leichtem Zoom (CSS).
 // Pausiert, solange der Hero nicht sichtbar oder der Tab im Hintergrund ist. Bei reduzierter Bewegung bleibt das erste Bild stehen.
 const HERO_INTERVAL = 6000;
-// Bilder 2…n tragen ihre Quelle zunächst nur in data-src (build.py) und laden erst, wenn die Seite steht.
+// Bilder 2…n tragen ihre Quelle zunächst nur in data-src (build.py). Geladen wird immer nur das jeweils nächste Bild.
 const hydrate = image => {
   if (image.dataset.srcset) { image.srcset = image.dataset.srcset; image.removeAttribute('data-srcset'); }
   if (image.dataset.src) { image.src = image.dataset.src; image.removeAttribute('data-src'); }
@@ -38,7 +38,7 @@ document.querySelectorAll('[data-cover]').forEach(gallery => {
   const images = [...gallery.querySelectorAll('[data-cover-image]')];
   if (images.length < 2 || reduceMotion) return;
   let current = 0, timer = null, visible = true, paused = false;
-  const later = () => setTimeout(() => images.slice(1).forEach(hydrate), 1200);
+  const later = () => setTimeout(() => hydrate(images[1]), 1200);  // nur das nächste Bild vorladen, die übrigen jeweils eins vor ihrem Auftritt (spart Datenvolumen, gerade mobil)
   document.readyState === 'complete' ? later() : window.addEventListener('load', later, { once: true });
   const cities = [...(gallery.closest('section')?.querySelectorAll('[data-reach-city]') || [])];  // Reichweiten-Zeile der Startseite
   const show = index => {

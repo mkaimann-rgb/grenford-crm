@@ -2007,3 +2007,16 @@ main p{text-wrap:pretty}
 .ux-next b{font-weight:500}.ux-next span{color:var(--muted,#5f6470)}
 @media(max-width:600px){.ux-next{grid-template-columns:1fr;gap:10px}}
 .ux-next li{align-content:start;margin:0!important}.ux-next li>*{margin:0!important;padding:0!important}.ux-next b{line-height:1.3}
+
+/* 5. Ablauf (5-Point Process): auf dem Handy stand „Sie erhalten“ in der schmalen Nummernspalte, ein Wort pro Zeile */
+@media(max-width:760px){.method .memo-timeline li>p,.method .memo-timeline li>.step-gets{grid-column:2}}
+/* Noch nicht erreichte Schritte etwas kräftiger, damit sie lesbar bleiben */
+.memo-timeline.is-staged li>h3,.memo-timeline.is-staged li>p{opacity:.62}
+
+/* 6. Handy: Hero endet am Bildschirmrand, nichts liegt hinter der unteren Kontaktleiste */
+@media(max-width:760px){
+ .home-hero{min-height:100svh!important;height:auto!important}
+ .home-hero .hero-content{padding-bottom:140px!important;min-height:100svh}
+ .home-hero .hero-reach{display:none}
+ .immersive-hero .hero-toggle{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+}
