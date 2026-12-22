@@ -109,6 +109,7 @@ def steps():
     a=0
     for i in range(12): b+=T_(X(a+DM[i]/2),H_-5,MS[i],"middle");a+=DM[i]
     for m in C["markierungen"]:
+        if m.get("nur_tabelle"): continue
         i=(d(m["tag"])-days[0]).days;an=m.get("anker") or ("start" if i<20 else "end" if i>N-20 else "middle")
         b+=T_(X(i),Y(AF[i])-7,f'{m["name"]} {AF[i]} €',an,10,INK,600)
     return svg(W,H_,b)

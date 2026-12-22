@@ -35,3 +35,4 @@ Optional:
 - `referenz.spalte`, `texte.referenz_haeuser`, `texte.referenz_preisliste`: eigene Beschriftung für den Referenztarif.
 - `zusatz` (`titel`, `text`, `kopf`, `zeilen`, `fussnote`): zusätzliche Tabelle auf Seite 5.
 - `markierungen[].anker` (`start`, `middle`, `end`): Ausrichtung der Beschriftung. Die ersten vier Markierungen erscheinen auch in der Tabelle auf Seite 8.
+- `markierungen[].nur_tabelle` (`true`): Eintrag nur in der Tabelle auf Seite 8, ohne Beschriftung im Diagramm.
