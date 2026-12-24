@@ -1,0 +1,366 @@
+{
+ "_hinweis": "Alle Angaben sind erfunden und dienen nur als Beispiel.",
+ "jahr": 2027,
+ "stand": "1. Januar 2027",
+ "stichtag": "01.01.2027",
+ "erstellt_fuer": "Familie Mustermann",
+ "haus": {
+  "name": "Haus Beispiel",
+  "ort": "Musterort",
+  "region": "Musterregion",
+  "qm": 100,
+  "gaeste": 4,
+  "reinigung": 150,
+  "logo": "",
+  "fotos": {
+   "cover": "",
+   "galerie1": "",
+   "galerie2": "",
+   "galerie3": "",
+   "innen": "",
+   "band": ""
+  },
+  "staerken": [
+   "100 m² Wohnfläche, zwei Schlafzimmer",
+   "Sauna und Kaminofen",
+   "Zwei Stellplätze"
+  ]
+ },
+ "referenz": {
+  "name": "Referenzhaus",
+  "ort": "Musterort",
+  "qm": 90,
+  "reinigung": 150,
+  "hinweis": "Eigentumsverhältnis zu Staynamic hier offenlegen."
+ },
+ "tarife": [
+  {
+   "zeitraum": "Jahreswechsel",
+   "von": "01.01.2027",
+   "bis": "03.01.2027",
+   "referenz": 250,
+   "preis": 260,
+   "min_naechte": 4
+  },
+  {
+   "zeitraum": "Winter",
+   "von": "04.01.2027",
+   "bis": "24.03.2027",
+   "referenz": 100,
+   "preis": 105,
+   "min_naechte": 3
+  },
+  {
+   "zeitraum": "Ostern",
+   "von": "25.03.2027",
+   "bis": "03.04.2027",
+   "referenz": 150,
+   "preis": 160,
+   "min_naechte": 4
+  },
+  {
+   "zeitraum": "Frühjahr",
+   "von": "04.04.2027",
+   "bis": "13.05.2027",
+   "referenz": 130,
+   "preis": 135,
+   "min_naechte": 3
+  },
+  {
+   "zeitraum": "Pfingsten",
+   "von": "14.05.2027",
+   "bis": "17.05.2027",
+   "referenz": 180,
+   "preis": 190,
+   "min_naechte": 4
+  },
+  {
+   "zeitraum": "Frühsommer",
+   "von": "18.05.2027",
+   "bis": "27.06.2027",
+   "referenz": 155,
+   "preis": 165,
+   "min_naechte": 3
+  },
+  {
+   "zeitraum": "Hauptsaison",
+   "von": "28.06.2027",
+   "bis": "31.08.2027",
+   "referenz": 220,
+   "preis": 230,
+   "min_naechte": 5
+  },
+  {
+   "zeitraum": "Nachsaison",
+   "von": "01.09.2027",
+   "bis": "31.10.2027",
+   "referenz": 145,
+   "preis": 150,
+   "min_naechte": 3
+  },
+  {
+   "zeitraum": "Nebensaison",
+   "von": "01.11.2027",
+   "bis": "22.12.2027",
+   "referenz": 100,
+   "preis": 105,
+   "min_naechte": 3
+  },
+  {
+   "zeitraum": "Weihnachten und Silvester",
+   "von": "23.12.2027",
+   "bis": "02.01.2028",
+   "referenz": 270,
+   "preis": 280,
+   "min_naechte": 5
+  }
+ ],
+ "vergleich": [
+  {
+   "name": "Beispielhaus A",
+   "ort": "Musterort",
+   "qm": 80,
+   "reinigung": 120,
+   "monate": [
+    93.5,
+    85.0,
+    97.75,
+    110.5,
+    131.75,
+    144.5,
+    187.0,
+    187.0,
+    144.5,
+    123.25,
+    85.0,
+    119.0
+   ],
+   "woche": 196
+  },
+  {
+   "name": "Beispielhaus B",
+   "ort": "Musterort",
+   "qm": 95,
+   "reinigung": 150,
+   "monate": [
+    112.2,
+    102.0,
+    117.3,
+    132.6,
+    158.1,
+    173.4,
+    224.4,
+    224.4,
+    173.4,
+    147.9,
+    102.0,
+    142.8
+   ],
+   "woche": 235
+  },
+  {
+   "name": "Beispielhaus C",
+   "ort": "Musterort",
+   "qm": 120,
+   "reinigung": 180,
+   "monate": [
+    123.2,
+    112.0,
+    128.8,
+    145.6,
+    173.6,
+    190.4,
+    246.4,
+    246.4,
+    190.4,
+    162.4,
+    112.0,
+    156.8
+   ],
+   "woche": 258
+  },
+  {
+   "name": "Beispielhaus D",
+   "ort": "Musterort",
+   "qm": 110,
+   "reinigung": 160,
+   "monate": [
+    118.8,
+    108.0,
+    124.2,
+    140.4,
+    167.4,
+    183.6,
+    237.6,
+    237.6,
+    183.6,
+    156.6,
+    108.0,
+    151.2
+   ],
+   "woche": 248
+  },
+  {
+   "name": "Beispielhaus E",
+   "ort": "Nachbarort",
+   "qm": 100,
+   "reinigung": 170,
+   "monate": [
+    143.0,
+    130.0,
+    149.5,
+    169.0,
+    201.5,
+    221.0,
+    286.0,
+    286.0,
+    221.0,
+    188.5,
+    130.0,
+    182.0
+   ],
+   "woche": 299
+  }
+ ],
+ "vergleichswoche": {
+  "von": "17.07.2027",
+  "bis": "24.07.2027",
+  "abruf": "01.01.2027"
+ },
+ "portale": [
+  {
+   "angebot": "Portal 1 · Haus A",
+   "gesamt": 1400
+  },
+  {
+   "angebot": "Portal 1 · Haus B",
+   "gesamt": 1650
+  },
+  {
+   "angebot": "Portal 2 · Haus C",
+   "gesamt": 1900
+  }
+ ],
+ "belegte_naechte": [
+  3,
+  3,
+  6,
+  9,
+  12,
+  16,
+  24,
+  24,
+  15,
+  11,
+  4,
+  9
+ ],
+ "preisstufen": [
+  {
+   "name": "Ruhige Zeit",
+   "bis_unter": 120,
+   "zeitraeume": "Winter, Nebensaison"
+  },
+  {
+   "name": "Zwischensaison",
+   "bis_unter": 155,
+   "zeitraeume": "Frühjahr, Nachsaison"
+  },
+  {
+   "name": "Reisezeit",
+   "bis_unter": 200,
+   "zeitraeume": "Ostern, Pfingsten, Frühsommer"
+  },
+  {
+   "name": "Hauptsaison",
+   "bis_unter": 250,
+   "zeitraeume": "28. Juni bis 31. August"
+  },
+  {
+   "name": "Jahreswechsel",
+   "bis_unter": 999,
+   "zeitraeume": "Weihnachten bis Neujahr"
+  }
+ ],
+ "markierungen": [
+  {
+   "name": "Winter",
+   "tag": "10.02.2027"
+  },
+  {
+   "name": "Pfingsten",
+   "tag": "15.05.2027"
+  },
+  {
+   "name": "Hauptsaison",
+   "tag": "30.07.2027"
+  },
+  {
+   "name": "Nachsaison",
+   "tag": "01.10.2027"
+  },
+  {
+   "name": "Silvester",
+   "tag": "30.12.2027"
+  }
+ ],
+ "texte": {
+  "zusammenfassung": "[Kernaussage in ein bis zwei Sätzen: Wo liegt der Tarif im Markt?]",
+  "kernpunkte": [
+   {
+    "titel": "Hauptsaison",
+    "text": "[Aussage mit Zahl]"
+   },
+   {
+    "titel": "Herbst",
+    "text": "[Aussage mit Zahl]"
+   },
+   {
+    "titel": "Feiertage",
+    "text": "[Aussage mit Zahl]"
+   }
+  ],
+  "einordnung_haeuser": {
+   "titel": "Einordnung",
+   "text": "[Größe, Lage und Preis je m² einordnen]"
+  },
+  "markt": "[Wie verläuft der Markt durch das Jahr?]",
+  "abstand": {
+   "titel": "Was der Abstand bedeutet",
+   "text": "[Abstand zum Median erklären]"
+  },
+  "einzelvergleich": "[Wo steht das Haus zwischen den anderen?]",
+  "lagen": [
+   {
+    "titel": "Gleicher Ort",
+    "text": "[Vergleich vor Ort]"
+   },
+   {
+    "titel": "Nachbarorte",
+    "text": "[Vergleich mit anderen Lagen]"
+   }
+  ],
+  "herleitung": {
+   "titel": "So entstand der Vorschlag",
+   "text": "[Grundlage des Tarifs]"
+  },
+  "gesamtpreis": "[Gesamtpreis gegenüber Preislisten und Portalen einordnen]",
+  "belegung": "[Herkunft der Belegungszahlen nennen: Planannahme oder Erfahrungswert?]",
+  "fazit": "[Fazit in ein bis zwei Sätzen]",
+  "empfehlungen": [
+   {
+    "titel": "Empfehlung eins.",
+    "text": "[Begründung mit Zahl]"
+   },
+   {
+    "titel": "Empfehlung zwei.",
+    "text": "[Begründung mit Zahl]"
+   },
+   {
+    "titel": "Empfehlung drei.",
+    "text": "[Begründung mit Zahl]"
+   }
+  ],
+  "quellen": "[Portale, Hausangaben, Ferientermine]"
+ }
+}

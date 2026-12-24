@@ -1,0 +1,6 @@
+# Kundenordner und Ausgaben nie einchecken
+/*/
+!/f/
+!/beispiel/
+/beispiel/*
+!/beispiel/daten.json
