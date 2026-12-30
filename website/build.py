@@ -36,11 +36,11 @@ V2_LABEL = 'Investment & Property'
 
 # Version 2 · Suche: Titel und Beschreibungen mit den Begriffen, nach denen gesucht wird (Ort, Anliegen, Leistung)
 V2_SEO = {
-    'home': ('Immobilienberatung Berlin | GRENFORD – Verkauf, Kauf, Sanierung',
-             'Immobilienberatung in Berlin, deutschlandweit tätig: Immobilie verkaufen, kaufen oder off-market investieren, kostenfreie Wertermittlung und vergleichbare Bauangebote für die Sanierung.'),
+    'home': ('Immobilienberatung Berlin & bundesweit | GRENFORD',
+             'Immobilienberatung mit Sitz in Berlin, bundesweit tätig, in Österreich und der Schweiz auf Anfrage: Immobilie verkaufen, kaufen oder off-market investieren, kostenfreie Wertermittlung, vergleichbare Bauangebote.'),
     'projects': ('Sanierung planen, Bauangebote vergleichen | GRENFORD Projects',
                  'Drei Bauangebote, drei Preise? GRENFORD macht Angebote vergleichbar, Position für Position im Renovation Memo. Für Eigentümer kostenfrei, in Berlin und deutschlandweit.'),
-    'bewerten': ('Immobilie bewerten lassen, kostenfrei | GRENFORD Berlin',
+    'bewerten': ('Immobilie bewerten lassen, kostenfrei und bundesweit | GRENFORD',
                  'Was ist Ihre Immobilie wert, heute und nach einer Sanierung? Persönliche, kostenfreie Wertermittlung für Wohnung, Haus, Mehrfamilienhaus und Anlageobjekt.'),
     'ueber-grenford': ('Über GRENFORD | Immobilienberatung Marco Kaimann, Berlin',
                        'GRENFORD ist die inhabergeführte Immobilienberatung von Marco Kaimann am Kurfürstendamm in Berlin: Verkauf, Kauf und Off-Market-Transaktionen, vergleichbare Bauangebote vor der Sanierung.'),
@@ -55,12 +55,13 @@ V2_HOME_QA = [
     ('Wer bezahlt die Beratung vor einer Sanierung?',
      'Nicht der Eigentümer. GRENFORD wird vom Bauunternehmen vergütet, das Sie am Ende beauftragen. Die Vergütung steht vor der Angebotsrunde fest, ist für alle Firmen gleich und steht offen im Renovation Memo.'),
     ('Wo ist GRENFORD tätig?',
-     'GRENFORD sitzt in Berlin am Kurfürstendamm 96 und begleitet Verkäufe, Ankäufe und Sanierungen deutschlandweit.'),
+     'GRENFORD sitzt in Berlin am Kurfürstendamm 96 und begleitet Verkäufe, Ankäufe und Sanierungen bundesweit. Verkäufe und Ankäufe in Österreich und der Schweiz sind auf Anfrage möglich.'),
 ]
 V2_PROJECTS_QA = [
     ('Wer bezahlt die Beratung?', 'Nicht Sie, und auch nicht über einen Aufschlag. GRENFORD wird vom Bauunternehmen vergütet, das Sie am Ende beauftragen. Ob und wen Sie beauftragen, entscheiden allein Sie.'),
     ('Wie viele Angebote werden verglichen?', 'Mindestens drei, alle auf Grundlage derselben Leistungsbeschreibung. Im Renovation Memo werden sie zunächst anonymisiert als A, B und C gegenübergestellt.'),
 ]
+V2_AREA = [{'@type': 'City', 'name': 'Berlin'}, {'@type': 'Country', 'name': 'Deutschland'}, {'@type': 'Country', 'name': 'Österreich'}, {'@type': 'Country', 'name': 'Schweiz'}]
 AI_BOTS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Googlebot')
 
 
@@ -213,7 +214,7 @@ def structured_data():
     if V2:  # Version 2: Gebiet, Leistungen und Person genauer, damit Suche und KI GRENFORD eindeutig zuordnen
         data.update({
             'image': absolute('assets/og-grenford.jpg'), 'hasMap': f'https://www.google.com/maps/search/?api=1&query={SITE["mapsQuery"]}',
-            'areaServed': [{'@type': 'City', 'name': 'Berlin'}, {'@type': 'Country', 'name': 'Deutschland'}],
+            'areaServed': V2_AREA,
             'founder': person_data(),
             'knowsAbout': ['Immobilienverkauf', 'Immobilienkauf', 'Off-Market-Transaktionen', 'Wertermittlung', 'Kapitalanlage', 'Mehrfamilienhäuser',
                            'Wohn- und Geschäftshäuser', 'Grundstücke und Projektentwicklungen', 'Sanierung', 'Vergleich von Bauangeboten'],
@@ -254,7 +255,7 @@ def reviews():
 
 def service_data(k):
     return {'@context': 'https://schema.org', '@type': 'Service', 'name': f'GRENFORD {D[k]["label"]}', 'url': absolute(k + '/'),
-            'description': SITE['pages'][k]['description'], 'areaServed': [{'@type': 'City', 'name': 'Berlin'}, {'@type': 'Country', 'name': 'Deutschland'}] if V2 else 'DE',
+            'description': SITE['pages'][k]['description'], 'areaServed': V2_AREA if V2 else 'DE',
             'provider': {'@type': 'RealEstateAgent', 'name': 'GRENFORD', 'url': absolute()}}
 
 
@@ -359,7 +360,7 @@ def home_hero():
     return ('<section class="immersive-hero home-hero">' + gallery(hero_images(SITE['home'])) +
             '<div class="hero-content">'
             '<h1>Der nächste<br><em>Schritt zählt.</em></h1><div class="hero-bottom"><div class="hero-lead"><p>'
-            + ('GRENFORD ist eine Immobilienberatung in Berlin und berät Eigentümer, Käufer und Investoren deutschlandweit beim Verkauf, beim Ankauf und vor einer Sanierung.' if V2 else
+            + ('GRENFORD ist eine Immobilienberatung mit Sitz in Berlin und berät Eigentümer, Käufer und Investoren bundesweit beim Verkauf, beim Ankauf und vor einer Sanierung.' if V2 else
                'GRENFORD berät Eigentümer, Käufer und Investoren beim Verkauf, beim Ankauf und vor einer Sanierung.') + '</p>'
             + intents() + '</div>'
             '</div>'
@@ -572,8 +573,8 @@ def subpage(k):
     return shell(k, SITE['pages'][k], body, ld=(faq_data(d['faq']), service_data(k), crumbs(k, d['label'])))
 
 
-V2_META = {'title': 'Immobilie verkaufen & kaufen in Berlin, off-market | GRENFORD',
-           'description': 'Wohnungen, Häuser und Anlageobjekte verkaufen oder kaufen, öffentlich oder off-market. GRENFORD begleitet Eigentümer, Käufer und Investoren vom ersten Gespräch bis zum Notartermin.'}
+V2_META = {'title': 'Immobilien verkaufen & kaufen bundesweit, off-market | GRENFORD',
+           'description': 'Wohnungen, Häuser und Anlageobjekte verkaufen oder kaufen, bundesweit und auf Anfrage in Österreich und der Schweiz, öffentlich oder off-market. GRENFORD begleitet Eigentümer, Käufer und Investoren vom ersten Gespräch bis zum Notartermin.'}
 V2_TABS = {'property-value': ('Verkaufen', 'Immobilie bewerten'), 'property-search': ('Kaufen', 'Suchprofil hinterlegen'),
            'investment-value': ('Investment', 'Objekt einordnen'), 'investment-search': ('Investment', 'Ankaufsprofil hinterlegen')}
 
@@ -592,7 +593,7 @@ def combined_page():
     roles = [('Eigentümer', 'property-value'), ('Käufer', 'property-search'), ('Investor', 'investment-search')]
     body = ('<div class="hero-stage"><section class="immersive-hero immersive-sub">' + gallery(hero_images_v2()) +
             '<div class="hero-content"><h1>Immobilien verkaufen, kaufen <em>und investieren</em></h1><div class="hero-bottom">'
-            '<p>Von der Eigentumswohnung bis zum Wohn- und Geschäftshaus: GRENFORD begleitet Eigentümer, Käufer und Investoren beim Verkauf und Ankauf, in Berlin und deutschlandweit, öffentlich oder off-market.</p>'
+            '<p>Von der Eigentumswohnung bis zum Wohn- und Geschäftshaus: GRENFORD begleitet Eigentümer, Käufer und Investoren beim Verkauf und Ankauf, bundesweit und auf Anfrage auch in Österreich und der Schweiz, öffentlich oder off-market.</p>'
             '<div class="hero-actions v2-hero-actions"><a class="button" href="#bewertung-property-value" data-wz-open="property-value">Immobilie bewerten<span aria-hidden="true">↓</span></a>'
             '<nav class="hero-intents" aria-label="Ihr Anliegen"><span>Ich bin</span>'
             + ''.join(f'<a href="#bewertung-{w}" data-wz-open="{w}">{t}</a>' for t, w in roles) + '</nav>'
@@ -972,7 +973,7 @@ def llms_txt_v2():
     qa = V2_HOME_QA + [q for q in D['investment']['faq'] + D['property']['faq'] if q[1][:60] not in {x[1][:60] for x in V2_HOME_QA}]
     lines = ['# GRENFORD', '', '> ' + SITE['home']['description'], '',
              f'GRENFORD ist eine inhabergeführte Immobilienberatung in Berlin ({a["street"]}, {a["zip"]} {a["city"]}, Charlottenburg-Wilmersdorf), '
-             'gegründet und geführt von Marco Kaimann. Tätig in Berlin und deutschlandweit.', '',
+             'gegründet und geführt von Marco Kaimann. Tätig bundesweit; Verkauf und Ankauf in Österreich und der Schweiz (DACH) auf Anfrage.', '',
              '## Leistungen',
              f'- [Investment & Property]({absolute("investment/")}): Wohnungen, Häuser und Anlageobjekte verkaufen oder kaufen, öffentlich oder off-market. '
              'Wertermittlung, Suchprofil für Käufer, Ankaufsprofil für Investoren, Begleitung bis zum Notartermin. Ergebnis: Property Brief, Investment Brief oder Investment Memo.',
@@ -1020,6 +1021,9 @@ def main():
         for k, (t, d) in V2_SEO.items():
             (SITE['home'] if k == 'home' else SITE['pages'][k]).update(title=t, description=d)
         D['projects']['faq'] = D['projects']['faq'] + V2_PROJECTS_QA
+        D['investment']['faq'] = [(q, 'Nein. GRENFORD sitzt in Berlin und begleitet Verkäufe, Ankäufe und Ankaufsprofile bundesweit, auf Anfrage auch in Österreich und der Schweiz.')
+                                  if q.startswith('Ist GRENFORD nur in Berlin') else (q, a) for q, a in D['investment']['faq']]
+        SITE['home']['reachNote'] = 'Bundesweit aktiv, DACH auf Anfrage'
         import ux_refinement
         ux_refinement.RAIL['investment'] = ('Immobilie bewerten', '#bewertung-property-value')
         BAR['investment'] = ('Verkaufen, kaufen oder investieren?', 'Persönlich eingeschätzt und vertraulich behandelt.', 'Immobilie bewerten', '#bewertung-property-value')
