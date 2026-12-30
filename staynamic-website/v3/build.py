@@ -20,8 +20,8 @@ def logo_svg(kind, cls):
 LOGO_H = logo_svg('horizontal', 'lg')
 LOGO_S = logo_svg('stacked', 'lg')
 BOOK = 'https://fischerdorfzirchow.de/'
-MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom'), (BOOK, 'STAYNAMIC Booking')]),
-        ('Pakete', [('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#agent', 'KI-Agent Verwaltung'), ('pakete.html#presence', 'Kostenlose Werbung auf Meta')]),
+MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom'), ('index.html#referenz', 'Referenz Auszeitfischer'), (BOOK, 'STAYNAMIC Booking')]),
+        ('Pakete', [('pakete.html#einblick', 'So sieht es aus'), ('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#agent', 'KI-Agent Verwaltung'), ('pakete.html#presence', 'Kostenlose Werbung auf Meta')]),
         ('Extras', [('extras.html#guide', 'Gästeguide einzeln'), ('extras.html#ki', 'KI-Agenten'), ('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal mit Fanartikeln'), ('extras.html#weitere', 'Raumduft und Features')]),
         ('Service', [('fragen.html', 'Häufige Fragen'), ('fragen.html#kontakt', 'Kontakt'), ('fragen.html#kontakt', 'Gespräch vereinbaren')])]
 
@@ -53,6 +53,15 @@ def shell(name, title, body):
 </footer>
 <script>
 {{
+  const sl = document.querySelector('[data-slider]');
+  if (sl) {{
+    const im = [...sl.querySelectorAll(':scope > img')], dots = [...sl.querySelectorAll('.sl-dots button')], cap = sl.querySelector('.sl-cap');
+    let i = 0, t;
+    const go = n => {{ im[i].classList.remove('on'); dots[i].removeAttribute('aria-current'); i = (n + im.length) % im.length; im[i].classList.add('on'); dots[i].setAttribute('aria-current', 'true'); cap.textContent = im[i].dataset.cap; }};
+    const play = () => {{ clearInterval(t); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(() => go(i + 1), 6000); }};
+    dots.forEach((d, n) => d.addEventListener('click', () => {{ go(n); play(); }}));
+    go(0); play();
+  }}
   const top = document.getElementById('top'), ov = document.getElementById('overlay'), btn = top.querySelector('.menu-btn');
   const solid = () => top.classList.toggle('solid', window.scrollY > window.innerHeight * 0.6 || !document.querySelector('.stage'));
   window.addEventListener('scroll', solid, {{ passive: true }}); solid();
@@ -118,6 +127,19 @@ TICKS_M = ['5 selbst komponierte, personalisierte Songs', 'Professionell produzi
 M_TXT = 'Ihr Haus hat ein eigenes Album. Den Meerblick kann man nicht einpacken, die Musik schon.'
 li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 
+SHOW = '''<section class="sec" id="einblick"><div class="wrap"><div class="head-c"><p class="caps">Was in den Paketen steckt</p><h2>So sieht es aus</h2></div>
+<div class="show">
+<article><div class="shot pair"><a href="https://www.beachhouseusedom.de/" target="_blank" rel="noopener"><img src="img/shot-landing-bh.webp" alt="Landingpage des Beach House Usedom" loading="lazy"></a><a href="https://www.auszeitfischer.de/" target="_blank" rel="noopener"><img src="img/shot-landing-af.webp" alt="Landingpage des Auszeitfischer" loading="lazy"></a></div>
+<span class="caps">Presence- und Eigentümer-Paket</span><h3>Eigene Landingpage</h3><p>Ihr Haus mit eigener Website, Fotos, Ausstattung, Lage und Direktbuchung, auf Deutsch und Englisch. Beispiele: Beach House Usedom und Auszeitfischer.</p></article>
+<article><div class="shot"><img src="img/shot-guide.webp" alt="Digitaler Gästeguide des Beach House Usedom mit Kacheln und Chat" loading="lazy" style="object-position:50% 0"></div>
+<span class="caps">Eigentümer-Paket oder einzeln für 24 € im Monat</span><h3>Persönlicher Gästeguide</h3><p>Per Link und QR-Code im Browser, ohne App: Wetter, An- und Abreise, WLAN, Hausregeln und Tipps für die Umgebung. Gäste finden alles, bevor sie fragen.</p></article>
+<article><div class="shot"><img src="img/af-terrasse.webp" alt="" loading="lazy"></div>
+<span class="caps">Presence- und Eigentümer-Paket</span><h3>STAYNAMIC Booking und Meta</h3><p>Ihr Haus auf <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC Booking</a> und mit kostenloser Werbung auf unseren Kanälen bei Instagram und Facebook. Ein weiterer Einnahmekanal, auch neben Ihrer Agentur.</p></article>
+<article><div class="shot"><img src="img/af-wohnen.webp" alt="" loading="lazy"></div>
+<span class="caps">Eigentümer-Paket</span><h3>Mails in Ihrem Design</h3><p>8 voll automatisierte Mails von der Buchung bis nach der Abreise, dazu situationsabhängige und individuelle Mailings, PDF-Vorlagen und GiroCodes, in zwei oder mehr Sprachen.</p></article>
+</div></div></section>
+'''
+
 
 def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%', note='', more='pakete.html'):
     return (f'<section class="room{" rev" if rev else ""}" id="{id_}"><div class="ph"><img src="img/{img}" alt="" style="object-position:{pos}"></div>'
@@ -127,8 +149,9 @@ def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%', n
 
 
 home = '''
-<section class="stage"><img src="img/beach-house-aussen.webp" alt="Das Beach House Usedom, ein reetgedecktes Ferienhaus" style="object-position:50% 62%">
-<div class="mark"><h1 class="hlogo">''' + LOGO_S + '''</h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a></section>
+<section class="stage slider" data-slider><img src="img/beach-house-aussen.webp" alt="Das Beach House Usedom, ein reetgedecktes Ferienhaus" style="object-position:50% 62%" data-cap="Beach House Usedom" class="on"><img src="img/af-aussen.webp" alt="Ferienhaus Auszeitfischer in Zirchow auf Usedom" style="object-position:50% 55%" data-cap="Referenz · Auszeitfischer, Zirchow" loading="lazy"><img src="img/beach-house-terrasse.webp" alt="Terrasse des Beach House Usedom" style="object-position:50% 50%" data-cap="Beach House Usedom" loading="lazy"><img src="img/af-terrasse.webp" alt="Terrasse des Auszeitfischer mit Sonnenschirm" style="object-position:50% 60%" data-cap="Referenz · Auszeitfischer, Zirchow" loading="lazy"><img src="img/af-garten.webp" alt="Garten des Auszeitfischer mit Hängematte und Grillplatz" style="object-position:50% 55%" data-cap="Referenz · Auszeitfischer, Zirchow" loading="lazy">
+<div class="mark"><h1 class="hlogo">''' + LOGO_S + '''</h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a>
+<div class="sl-ui"><span class="sl-cap caps">Beach House Usedom</span><span class="sl-dots"><button type="button" aria-label="Bild 1"></button><button type="button" aria-label="Bild 2"></button><button type="button" aria-label="Bild 3"></button><button type="button" aria-label="Bild 4"></button><button type="button" aria-label="Bild 5"></button></span></div></section>
 <section class="slab" id="intro"><p class="caps">Digitale Gästekommunikation für Ferienhäuser</p>
 <p class="big">Ein Ferienhaus verdient den Auftritt eines Boutique-Hotels. STAYNAMIC gibt ihm eine eigene Landingpage, einen persönlichen Gästeguide und Mails in Ihrem Design, von der Buchung bis nach der Abreise. Entwickelt am eigenen Haus auf Usedom, damit vom Brutto mehr Netto bleibt.</p>
 <a class="ghost" href="geschichte.html">Die Geschichte</a></section>
@@ -139,8 +162,14 @@ home = '''
 <div class="t"><h2>Beach House Usedom</h2><p>Hier ist STAYNAMIC entstanden. Seit 2022 vermietet, erst ganz selbst, dann mit einer Agentur. Jede Mail, jede Vorlage und jede Kachel im Gästeguide ist hier zuerst gelaufen.</p><a href="geschichte.html">Mehr erfahren</a></div>
 </div></section>
 
+<section class="sec" id="referenz" style="background:var(--dune-2)"><div class="wrap"><div class="head-c"><p class="caps">Referenz</p><h2>Auszeitfischer, Zirchow auf Usedom</h2></div>
+<p class="prose c" style="margin-top:28px;font-size:19px;color:var(--muted)">Ein freistehendes Ferienhaus mit Sauna, Kaminofen und Garten im Fischerdorf Zirchow: 104 m², zwei Schlafzimmer, zwei Bäder, Platz für vier Personen. STAYNAMIC hat dem Haus einen eigenen Auftritt gegeben, mit Landingpage, Direktbuchung und persönlichem Gästeguide.</p>
+<div class="mosaic"><img class="w" src="img/af-aussen.webp" alt="Auszeitfischer von außen" loading="lazy"><img src="img/af-wohnen.webp" alt="Wohnzimmer mit Kaminofen" loading="lazy"><img src="img/af-kueche.webp" alt="Küche" loading="lazy"><img src="img/af-sauna.webp" alt="Private Sauna" loading="lazy"><img src="img/af-bad.webp" alt="Bad mit Badewanne" loading="lazy"></div>
+<div class="c-acts"><a class="ghost" href="https://www.auszeitfischer.de/" target="_blank" rel="noopener">Landingpage ansehen</a><a class="ghost" href="https://www.beachhouseusedom.de/" target="_blank" rel="noopener">Beach House Usedom ansehen</a></div>
+</div></section>
+
 <section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap"><p class="prose">Gäste merken sich nicht das Inserat, sondern wie sie empfangen wurden: die Mail vor der Anreise, der Guide auf dem Handy, das Danke beim Abschied. Genau das richtet STAYNAMIC für Ihr Haus ein, in Ihrem Ton und in zwei Sprachen.</p></div></section>
-''' + room('presence', 'beach-house-kueche.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
+''' + SHOW + room('presence', 'beach-house-kueche.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
     + room('eigentuemer', 'beach-house-schlafen.webp', 'Eigentümer', 'Paket', E_TXT, E_PRICE, TICKS_E[:6] + ['und sechs weitere Leistungen'], rev=True, note=E_NOTE) \
     + room('musik', 'beach-house-terrasse.webp', 'Musik', 'Paket', M_TXT, '<b>149 €</b>netto einmalig für 5 Songs', TICKS_M, more='extras.html#musik') + '''
 <section class="sec"><div class="wrap"><div class="head-c"><p class="caps">Mehr Netto vom Brutto</p><h2>Drei Hebel, am eigenen Haus erprobt</h2></div>
@@ -190,8 +219,7 @@ story = stage('beach-house-garten.webp', 'Geschichte', 'Aus dem eigenen Ferienha
 
 pakete = stage('beach-house-kueche.webp', 'Pakete', 'Zwei Pakete, klare Preise') + '''
 <section class="slab"><p class="caps">Presence-Paket oder Eigentümer-Paket</p><p class="big">Starten Sie mit einem eigenen Auftritt, im Angebot für 199 € statt 299 € im Jahr, auch neben Ihrer Agentur. Oder richten Sie mit dem Eigentümer-Paket für einmalig 1.290 € die komplette Gästekommunikation ein, ohne weitere Kosten. Dazu buchbar: der KI-Agent Verwaltung für 55 € im Monat.</p></section>
-<div style="height:clamp(56px,8vw,110px)"></div>
-''' + room('presence', 'beach-house-wohnen.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
+''' + SHOW + room('presence', 'beach-house-wohnen.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
     + room('eigentuemer', 'beach-house-terrasse.webp', 'Eigentümer', 'Paket', E_TXT, E_PRICE, TICKS_E, rev=True, note=E_NOTE) \
     + room('agent', 'beach-house-garten.webp', 'KI-Agent', 'Verwaltung', AGENT_TXT, A_PRICE, TICKS_A, note=A_NOTE) + '''
 <section class="sec" id="mailings"><div class="wrap"><div class="head-c"><p class="caps">Im Eigentümer-Paket</p><h2>Jede Mail in Ihrem Design, in zwei Sprachen</h2></div>
