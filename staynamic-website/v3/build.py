@@ -20,7 +20,7 @@ def logo_svg(kind, cls):
 LOGO_H = logo_svg('horizontal', 'lg')
 LOGO_S = logo_svg('stacked', 'lg')
 BOOK = 'https://fischerdorfzirchow.de/'
-MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom'), (BOOK, 'Ferienhäuser buchen')]),
+MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom'), (BOOK, 'STAYNAMIC Booking')]),
         ('Pakete', [('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#agent', 'KI-Verwaltungsagent'), ('pakete.html#mailings', 'Die 16 Mailvorlagen')]),
         ('Extras', [('extras.html#guide', 'Gästeguide einzeln'), ('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal mit Fanartikeln'), ('extras.html#weitere', 'Raumduft und Features')]),
         ('Service', [('fragen.html', 'Häufige Fragen'), ('fragen.html#kontakt', 'Kontakt'), ('fragen.html#kontakt', 'Gespräch vereinbaren')])]
@@ -36,7 +36,7 @@ def shell(name, title, body):
 <header class="top" id="top">
 <div class="left"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay"><i></i>Menü</button><span class="lang">DE · EN</span></div>
 <a class="logo" href="index.html" aria-label="STAYNAMIC by GRENFORD, Startseite">{LOGO_H}</a>
-<div class="right"><a class="ghost hide-s" href="{BOOK}" target="_blank" rel="noopener">Buchen</a><a class="ghost hide-s" href="pakete.html">Pakete</a><a class="ghost hide-s" href="extras.html">Extras</a><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a></div>
+<div class="right"><a class="ghost hide-s" href="{BOOK}" target="_blank" rel="noopener">STAYNAMIC Booking</a><a class="ghost hide-s hide-m" href="pakete.html">Pakete</a><a class="ghost hide-s hide-m" href="extras.html">Extras</a><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a></div>
 </header>
 <div class="overlay" id="overlay" hidden><div class="head"><span class="ologo">{LOGO_H}</span><button class="close" type="button" aria-label="Menü schließen">×</button></div>
 <nav class="cols" aria-label="Hauptmenü">{cols}</nav>
@@ -46,7 +46,7 @@ def shell(name, title, body):
 <div class="foot">
 <div class="l"><span class="name">{LOGO_S}</span><p>Kurfürstendamm 96<br>10709 Berlin</p>
 <p><a href="mailto:hello@staynamic.com">hello@staynamic.com</a><br>WhatsApp <a href="https://wa.me/491724259087">+49 172 4259087</a><br>Instagram <a href="https://www.instagram.com/staynamic/">@staynamic</a></p>
-<p><a href="{BOOK}" target="_blank" rel="noopener">Ferienhäuser direkt buchen</a></p></div>
+<p><a href="{BOOK}" target="_blank" rel="noopener">STAYNAMIC Booking</a></p></div>
 <div class="r"><p class="hand">Sprechen wir über Ihr Haus.</p><p>Kostenlos, rund 15 Minuten, ohne Verkaufsdruck. Ein Vermieter antwortet Ihnen in der Regel innerhalb von 24 Stunden.</p><a class="ghost" href="fragen.html#kontakt">Gespräch vereinbaren</a></div>
 </div>
 <div class="legal"><span>© 2026 STAYNAMIC by Grenford · Alle Preise netto zuzüglich gesetzlicher Mehrwertsteuer</span><nav><a href="https://www.staynamic.com/legal#imprint">Impressum</a><a href="https://www.staynamic.com/legal#privacy">Datenschutz</a><a href="https://www.staynamic.com/legal#terms">AGB</a></nav></div>
