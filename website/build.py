@@ -34,6 +34,36 @@ V2 = False  # Version 2 (--v2): Investment und Property auf einer Seite, Startse
 V2_LABEL = 'Investment & Property'
 
 
+# Version 2 · Suche: Titel und Beschreibungen mit den Begriffen, nach denen gesucht wird (Ort, Anliegen, Leistung)
+V2_SEO = {
+    'home': ('Immobilienberatung Berlin | GRENFORD – Verkauf, Kauf, Sanierung',
+             'Immobilienberatung in Berlin, deutschlandweit tätig: Immobilie verkaufen, kaufen oder off-market investieren, kostenfreie Wertermittlung und vergleichbare Bauangebote für die Sanierung.'),
+    'projects': ('Sanierung planen, Bauangebote vergleichen | GRENFORD Projects',
+                 'Drei Bauangebote, drei Preise? GRENFORD macht Angebote vergleichbar, Position für Position im Renovation Memo. Für Eigentümer kostenfrei, in Berlin und deutschlandweit.'),
+    'bewerten': ('Immobilie bewerten lassen, kostenfrei | GRENFORD Berlin',
+                 'Was ist Ihre Immobilie wert, heute und nach einer Sanierung? Persönliche, kostenfreie Wertermittlung für Wohnung, Haus, Mehrfamilienhaus und Anlageobjekt.'),
+    'ueber-grenford': ('Über GRENFORD | Immobilienberatung Marco Kaimann, Berlin',
+                       'GRENFORD ist die inhabergeführte Immobilienberatung von Marco Kaimann am Kurfürstendamm in Berlin: Verkauf, Kauf und Off-Market-Transaktionen, vergleichbare Bauangebote vor der Sanierung.'),
+}
+V2_HOME_QA = [
+    ('Was kostet die Wertermittlung bei GRENFORD?',
+     'Nichts. Die Wertermittlung ist kostenfrei und unverbindlich. Sie erhalten eine persönliche Einschätzung des Werts heute und nach einer Sanierung, keinen automatisch errechneten Wert.'),
+    ('Was ist ein Off-Market-Verkauf?',
+     'Ein Verkauf ohne öffentliches Inserat. Ausgewählte Investoren erhalten zuerst einen anonymen Steckbrief; Adresse, Mieterliste und Unterlagen gibt es erst nach einer Vertraulichkeitsvereinbarung und nach Freigabe durch den Eigentümer.'),
+    ('Wer zahlt die Maklerprovision beim Verkauf einer Wohnung oder eines Hauses?',
+     'Beim Verkauf von Wohnungen und Einfamilienhäusern an private Käufer gilt seit Dezember 2020 die Halbteilung nach §§ 656c und 656d BGB: Käufer zahlen höchstens so viel wie der Verkäufer und erst, wenn dieser seinen Anteil gezahlt hat.'),
+    ('Wer bezahlt die Beratung vor einer Sanierung?',
+     'Nicht der Eigentümer. GRENFORD wird vom Bauunternehmen vergütet, das Sie am Ende beauftragen. Die Vergütung steht vor der Angebotsrunde fest, ist für alle Firmen gleich und steht offen im Renovation Memo.'),
+    ('Wo ist GRENFORD tätig?',
+     'GRENFORD sitzt in Berlin am Kurfürstendamm 96 und begleitet Verkäufe, Ankäufe und Sanierungen deutschlandweit.'),
+]
+V2_PROJECTS_QA = [
+    ('Wer bezahlt die Beratung?', 'Nicht Sie, und auch nicht über einen Aufschlag. GRENFORD wird vom Bauunternehmen vergütet, das Sie am Ende beauftragen. Ob und wen Sie beauftragen, entscheiden allein Sie.'),
+    ('Wie viele Angebote werden verglichen?', 'Mindestens drei, alle auf Grundlage derselben Leistungsbeschreibung. Im Renovation Memo werden sie zunächst anonymisiert als A, B und C gegenübergestellt.'),
+]
+AI_BOTS = ('GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Googlebot')
+
+
 def areas():
     """Bereiche in Navigation und Fußzeile: Version 2 führt Property auf der Investment-Seite."""
     return [k for k in D if not (V2 and k == 'property')]
@@ -180,7 +210,25 @@ def structured_data():
         'address': {'@type': 'PostalAddress', 'streetAddress': a['street'], 'postalCode': a['zip'], 'addressLocality': a['city'], 'addressCountry': a['country']},
         'areaServed': 'DE', 'sameAs': [s['url'] for s in SITE['socials'] if s.get('url')] + ([SITE['google']['profileUrl']] if SITE.get('google', {}).get('profileUrl') else []),
     }
+    if V2:  # Version 2: Gebiet, Leistungen und Person genauer, damit Suche und KI GRENFORD eindeutig zuordnen
+        data.update({
+            'image': absolute('assets/og-grenford.jpg'), 'hasMap': f'https://www.google.com/maps/search/?api=1&query={SITE["mapsQuery"]}',
+            'areaServed': [{'@type': 'City', 'name': 'Berlin'}, {'@type': 'Country', 'name': 'Deutschland'}],
+            'founder': person_data(),
+            'knowsAbout': ['Immobilienverkauf', 'Immobilienkauf', 'Off-Market-Transaktionen', 'Wertermittlung', 'Kapitalanlage', 'Mehrfamilienhäuser',
+                           'Wohn- und Geschäftshäuser', 'Grundstücke und Projektentwicklungen', 'Sanierung', 'Vergleich von Bauangeboten'],
+            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Leistungen von GRENFORD', 'itemListElement': [
+                {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'url': absolute(u)}} for n, u in (
+                    ('Immobilie verkaufen', 'investment/'), ('Immobilie kaufen und Suchprofil', 'investment/'), ('Off-Market-Verkauf und Ankauf von Anlageobjekten', 'investment/'),
+                    ('Kostenfreie Wertermittlung', 'bewerten/'), ('Bauangebote vergleichen (Renovation Memo)', 'projects/'))]},
+        })
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+
+def person_data():
+    linkedin = [x['url'] for x in SITE['socials'] if x.get('icon') == 'linkedin' and x.get('url')]
+    return {'@type': 'Person', 'name': 'Marco Kaimann', 'jobTitle': 'Gründer und Inhaber von GRENFORD', 'worksFor': {'@type': 'Organization', 'name': 'GRENFORD', 'url': absolute()},
+            'url': absolute('ueber-grenford/'), 'image': absolute('assets/marco-kaimann.jpg'), 'sameAs': linkedin}
 
 
 def ld_json(data):
@@ -206,7 +254,7 @@ def reviews():
 
 def service_data(k):
     return {'@context': 'https://schema.org', '@type': 'Service', 'name': f'GRENFORD {D[k]["label"]}', 'url': absolute(k + '/'),
-            'description': SITE['pages'][k]['description'], 'areaServed': 'DE',
+            'description': SITE['pages'][k]['description'], 'areaServed': [{'@type': 'City', 'name': 'Berlin'}, {'@type': 'Country', 'name': 'Deutschland'}] if V2 else 'DE',
             'provider': {'@type': 'RealEstateAgent', 'name': 'GRENFORD', 'url': absolute()}}
 
 
@@ -310,7 +358,9 @@ def intents():
 def home_hero():
     return ('<section class="immersive-hero home-hero">' + gallery(hero_images(SITE['home'])) +
             '<div class="hero-content">'
-            '<h1>Der nächste<br><em>Schritt zählt.</em></h1><div class="hero-bottom"><div class="hero-lead"><p>GRENFORD berät Eigentümer, Käufer und Investoren beim Verkauf, beim Ankauf und vor einer Sanierung.</p>'
+            '<h1>Der nächste<br><em>Schritt zählt.</em></h1><div class="hero-bottom"><div class="hero-lead"><p>'
+            + ('GRENFORD ist eine Immobilienberatung in Berlin und berät Eigentümer, Käufer und Investoren deutschlandweit beim Verkauf, beim Ankauf und vor einer Sanierung.' if V2 else
+               'GRENFORD berät Eigentümer, Käufer und Investoren beim Verkauf, beim Ankauf und vor einer Sanierung.') + '</p>'
             + intents() + '</div>'
             '</div>'
             + reach_line() + '</div></section>')
@@ -522,7 +572,7 @@ def subpage(k):
     return shell(k, SITE['pages'][k], body, ld=(faq_data(d['faq']), service_data(k), crumbs(k, d['label'])))
 
 
-V2_META = {'title': 'Investment & Property | GRENFORD – Immobilien verkaufen, kaufen und investieren',
+V2_META = {'title': 'Immobilie verkaufen & kaufen in Berlin, off-market | GRENFORD',
            'description': 'Wohnungen, Häuser und Anlageobjekte verkaufen oder kaufen, öffentlich oder off-market. GRENFORD begleitet Eigentümer, Käufer und Investoren vom ersten Gespräch bis zum Notartermin.'}
 V2_TABS = {'property-value': ('Verkaufen', 'Immobilie bewerten'), 'property-search': ('Kaufen', 'Suchprofil hinterlegen'),
            'investment-value': ('Investment', 'Objekt einordnen'), 'investment-search': ('Investment', 'Ankaufsprofil hinterlegen')}
@@ -542,7 +592,7 @@ def combined_page():
     roles = [('Eigentümer', 'property-value'), ('Käufer', 'property-search'), ('Investor', 'investment-search')]
     body = ('<div class="hero-stage"><section class="immersive-hero immersive-sub">' + gallery(hero_images_v2()) +
             '<div class="hero-content"><h1>Immobilien verkaufen, kaufen <em>und investieren</em></h1><div class="hero-bottom">'
-            '<p>Von der Eigentumswohnung bis zum Wohn- und Geschäftshaus: GRENFORD begleitet Eigentümer, Käufer und Investoren beim Verkauf und Ankauf, öffentlich oder off-market.</p>'
+            '<p>Von der Eigentumswohnung bis zum Wohn- und Geschäftshaus: GRENFORD begleitet Eigentümer, Käufer und Investoren beim Verkauf und Ankauf, in Berlin und deutschlandweit, öffentlich oder off-market.</p>'
             '<div class="hero-actions v2-hero-actions"><a class="button" href="#bewertung-property-value" data-wz-open="property-value">Immobilie bewerten<span aria-hidden="true">↓</span></a>'
             '<nav class="hero-intents" aria-label="Ihr Anliegen"><span>Ich bin</span>'
             + ''.join(f'<a href="#bewertung-{w}" data-wz-open="{w}">{t}</a>' for t, w in roles) + '</nav>'
@@ -646,8 +696,9 @@ def home():
     # hero-stage: Bühne für das ruhige Öffnen des Heros beim ersten Scrollen (app.js, nur Startseite)
     # Mandate erst zeigen, wenn echte, freigegebene Objekte hinterlegt sind (offmarket.json: muster = false)
     if V2:  # Version 2: Porträt nur noch auf „Über GRENFORD“
-        body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + process() + reviews() + contact(portrait=False))
-        return shell('home', SITE['home'], body)
+        body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + process() + reviews()
+                + faq_section(V2_HOME_QA, 'Kurz beantwortet') + contact(portrait=False))
+        return shell('home', SITE['home'], body, ld=(faq_data(V2_HOME_QA),))
     body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + '<div class="personal-approach is-combined">' + founder() + process() + '</div>' + reviews() + contact())
     return shell('home', SITE['home'], body)
 
@@ -758,7 +809,8 @@ def ueber():
              + ''.join(f'<a class="field-row" href="{h}"><h3>{t}</h3><p>{x}</p><span class="field-memo">{c} <span aria-hidden="true">↗</span></span></a>' for h, t, x, c in links)
              + '</div></section>')
     body += reviews() + contact()
-    return shell('ueber-grenford', SITE['pages']['ueber-grenford'], body, ld=(crumbs('ueber-grenford', 'Über GRENFORD'),))
+    ld = (crumbs('ueber-grenford', 'Über GRENFORD'),) + (({'@context': 'https://schema.org', **person_data()},) if V2 else ())
+    return shell('ueber-grenford', SITE['pages']['ueber-grenford'], body, ld=ld)
 
 
 def ratgeber():
@@ -897,6 +949,8 @@ def responsive_variants(out):
 def llms_txt():
     """Kurzbeschreibung für KI-Suchen (llms.txt): wer GRENFORD ist, was die Bereiche leisten, wichtigste Seiten, Kontakt."""
     a = SITE['address']
+    if V2:
+        return llms_txt_v2()
     lines = ['# GRENFORD', '', '> ' + SITE['home']['description'], '',
              f'GRENFORD ist eine Immobilienberatung in Berlin ({a["street"]}, {a["zip"]} {a["city"]}), geführt von Marco Kaimann. '
              'Drei Bereiche: Investment (Anlageobjekte, oft off-market), Property (Wohnungen und Häuser) und Projects (Sanierung, vergleichbare Bauangebote).', '',
@@ -912,16 +966,43 @@ def llms_txt():
     return '\n'.join(lines)
 
 
+def llms_txt_v2():
+    """Version 2: klare Fakten zu Leistungen, Gebiet und Vergütung, dazu kurze Antworten, die KI-Suchen übernehmen können."""
+    a = SITE['address']
+    qa = V2_HOME_QA + [q for q in D['investment']['faq'] + D['property']['faq'] if q[1][:60] not in {x[1][:60] for x in V2_HOME_QA}]
+    lines = ['# GRENFORD', '', '> ' + SITE['home']['description'], '',
+             f'GRENFORD ist eine inhabergeführte Immobilienberatung in Berlin ({a["street"]}, {a["zip"]} {a["city"]}, Charlottenburg-Wilmersdorf), '
+             'gegründet und geführt von Marco Kaimann. Tätig in Berlin und deutschlandweit.', '',
+             '## Leistungen',
+             f'- [Investment & Property]({absolute("investment/")}): Wohnungen, Häuser und Anlageobjekte verkaufen oder kaufen, öffentlich oder off-market. '
+             'Wertermittlung, Suchprofil für Käufer, Ankaufsprofil für Investoren, Begleitung bis zum Notartermin. Ergebnis: Property Brief, Investment Brief oder Investment Memo.',
+             f'- [Projects]({absolute("projects/")}): Sanierung vorbereiten und mindestens drei Bauangebote auf derselben Leistungsbeschreibung vergleichen. Ergebnis: Renovation Memo.',
+             f'- [Wertermittlung]({absolute("bewerten/")}): Persönliche Einschätzung des Werts heute und nach einer Sanierung, kostenfrei und unverbindlich.', '',
+             '## Vergütung',
+             '- Erstgespräch und erste Einordnung: kostenfrei.',
+             '- Verkauf von Wohnungen und Einfamilienhäusern an private Käufer: Provision nach der Halbteilung (§§ 656c, 656d BGB).',
+             '- Investment: erfolgsabhängige Courtage, vereinbart im Mandat.',
+             '- Projects: für Eigentümer kostenfrei; GRENFORD wird vom beauftragten Bauunternehmen vergütet, die Höhe steht offen im Renovation Memo.', '',
+             '## Häufige Fragen'] + [f'- {q} {x}' for q, x in qa] + ['',
+             '## Weitere Seiten',
+             f'- [Über GRENFORD]({absolute("ueber-grenford/")}): {SITE["pages"]["ueber-grenford"]["description"]}',
+             f'- [English version]({absolute("en/")})', '',
+             '## Kontakt', f'- E-Mail: {SITE["email"]}', f'- Telefon: {SITE["phone"]}', f'- Termin: {SITE["calendar"]}', '']
+    return '\n'.join(lines)
+
+
 def seo_files(out):
     urls = [absolute()] + [absolute(k + '/') for k in areas() + list(EXTRA) + (['markt'] if MARKET_LIVE else []) + (['ratgeber'] if RG.published() else [])] + [absolute(RG.article_path(a) + '/') for a in RG.published() if not (MARKET_LIVE and RG.article_path(a) == 'markt')]
     urls += [absolute(n + '/') for n in LEGAL.PAGES]  # Impressum, Datenschutz, Bildnachweise
     urls += [absolute('property/' + o['slug'] + '/') for o in LISTING.OBJECTS]  # Objektseiten
     base = absolute()
     urls += [base + 'en/' + u[len(base):] for u in urls if u[len(base):].split('/')[0] in paths.EN_KEYS or u == base]  # englische Fassung
+    stamp = f'<lastmod>{__import__("datetime").date.today().isoformat()}</lastmod>' if V2 else ''  # Version 2: Datum des Builds
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+                                     + ''.join(f'  <url><loc>{u}</loc>{stamp}</url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     (out / 'llms.txt').write_text(llms_txt(), encoding='utf-8')
-    (out / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {absolute("sitemap.xml")}\n', encoding='utf-8')
+    bots = ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in AI_BOTS) if V2 else ''  # Version 2: Such- und KI-Crawler ausdrücklich zugelassen
+    (out / 'robots.txt').write_text(f'{bots}User-agent: *\nAllow: /\nSitemap: {absolute("sitemap.xml")}\n', encoding='utf-8')
 
 
 def main():
@@ -936,6 +1017,9 @@ def main():
     if V2:
         args.preview = True
         paths.alias['property'] = 'investment'
+        for k, (t, d) in V2_SEO.items():
+            (SITE['home'] if k == 'home' else SITE['pages'][k]).update(title=t, description=d)
+        D['projects']['faq'] = D['projects']['faq'] + V2_PROJECTS_QA
         import ux_refinement
         ux_refinement.RAIL['investment'] = ('Immobilie bewerten', '#bewertung-property-value')
         BAR['investment'] = ('Verkaufen, kaufen oder investieren?', 'Persönlich eingeschätzt und vertraulich behandelt.', 'Immobilie bewerten', '#bewertung-property-value')
