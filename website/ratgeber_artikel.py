@@ -31,7 +31,7 @@ REVIEW_GENERAL = T('Rechtliche und steuerliche Aussagen vor Veröffentlichung fa
 ARTICLES = [
  # ------------------------------------------------------------------ Property: Verkauf
  {
-  'slug': 'vor-dem-verkauf-sanieren', 'areas': ['property', 'projects'], 'status': 'entwurf', 'published': '2026-11-04', 'updated': '2026-12-16',
+  'slug': 'vor-dem-verkauf-sanieren', 'areas': ['property', 'projects'], 'status': 'freigegeben', 'published': '2026-11-04', 'updated': '2026-12-16',
   'title': T('Vor dem Verkauf sanieren?', 'Renovate before selling?'),
   'meta_title': T('Vor dem Verkauf sanieren? Was sich rechnet und was nicht | GRENFORD Ratgeber',
                   'Renovate before selling? What pays off and what does not | GRENFORD Guide'),
@@ -68,7 +68,7 @@ ARTICLES = [
   ],
  },
  {
-  'slug': 'eigentumswohnung-unterlagen-pruefen', 'areas': ['property'], 'status': 'entwurf', 'published': '2026-12-16', 'updated': None,
+  'slug': 'eigentumswohnung-unterlagen-pruefen', 'areas': ['property'], 'status': 'freigegeben', 'published': '2026-12-16', 'updated': None,
   'title': T('Eigentumswohnung kaufen: Teilungserklärung, Grundbuch und Protokolle richtig lesen',
              'Buying a flat: how to read the declaration of division, land register and minutes'),
   'meta_title': T('Eigentumswohnung kaufen: Unterlagen prüfen | GRENFORD Ratgeber', 'Buying a flat: checking the documents | GRENFORD Guide'),
@@ -105,7 +105,7 @@ ARTICLES = [
   ],
  },
  {
-  'slug': 'immobilie-geerbt', 'areas': ['property'], 'status': 'entwurf', 'published': '2026-11-12', 'updated': '2026-12-16',
+  'slug': 'immobilie-geerbt', 'areas': ['property'], 'status': 'freigegeben', 'published': '2026-11-12', 'updated': '2026-12-16',
   'title': T('Immobilie geerbt: behalten, vermieten oder verkaufen?', 'Inherited a property: keep, let or sell?'),
   'meta_title': T('Immobilie geerbt: behalten, vermieten oder verkaufen? | GRENFORD Ratgeber', 'Inherited a property: keep, let or sell? | GRENFORD Guide'),
   'description': T('Was nach einer Erbschaft zuerst geklärt werden sollte, wie eine Erbengemeinschaft zu einer Entscheidung kommt und welche steuerlichen Fragen vor dem Verkauf stehen.',
@@ -139,7 +139,7 @@ ARTICLES = [
   ],
  },
  {
-  'slug': 'immobilie-trennung-scheidung', 'areas': ['property'], 'status': 'entwurf', 'published': '2026-11-12', 'updated': '2026-12-16',
+  'slug': 'immobilie-trennung-scheidung', 'areas': ['property'], 'status': 'freigegeben', 'published': '2026-11-12', 'updated': '2026-12-16',
   'title': T('Trennung und Scheidung: Was mit der gemeinsamen Immobilie geschieht', 'Separation and divorce: what happens to the shared property'),
   'meta_title': T('Immobilie bei Trennung und Scheidung | GRENFORD Ratgeber', 'Property in separation and divorce | GRENFORD Guide'),
   'description': T('Übernahme, Verkauf, Vermietung oder Versteigerung: welche Wege es für die gemeinsame Immobilie gibt und warum Grundbuch und Darlehen getrennt betrachtet werden müssen.',
@@ -171,7 +171,7 @@ ARTICLES = [
   ],
  },
  {
-  'slug': 'wohnen-im-alter', 'areas': ['property'], 'status': 'entwurf', 'published': '2026-11-12', 'updated': '2026-12-16',
+  'slug': 'wohnen-im-alter', 'areas': ['property'], 'status': 'freigegeben', 'published': '2026-11-12', 'updated': '2026-12-16',
   'title': T('Wohnen im Alter: verkaufen, umbauen oder mit Wohnrecht bleiben?', 'Living in later life: sell, adapt or stay with a right of residence?'),
   'meta_title': T('Wohnen im Alter: Immobilie verkaufen, umbauen oder Wohnrecht | GRENFORD Ratgeber', 'Living in later life: sell, adapt or right of residence | GRENFORD Guide'),
   'description': T('Wenn Haus oder Wohnung im Alter nicht mehr passen: barrierearm umbauen, verkaufen und kleiner wohnen, Verkauf mit Wohnrecht, Leibrente oder Teilverkauf im Vergleich.',
@@ -206,7 +206,7 @@ ARTICLES = [
  },
  # ------------------------------------------------------------------ Investment
  {
-  'slug': 'off-market-oder-oeffentlich', 'areas': ['investment'], 'status': 'entwurf', 'published': '2026-11-04', 'updated': '2026-12-16',
+  'slug': 'off-market-oder-oeffentlich', 'areas': ['investment'], 'status': 'freigegeben', 'published': '2026-11-04', 'updated': '2026-12-16',
   'title': T('Off-Market oder öffentlich verkaufen?', 'Sell off-market or on the open market?'),
   'meta_title': T('Off-Market oder öffentlich verkaufen? Vermarktungswege im Vergleich | GRENFORD Ratgeber',
                   'Off-market or open market? Comparing sales routes | GRENFORD Guide'),
@@ -309,7 +309,7 @@ ARTICLES = [
  },
  # ------------------------------------------------------------------ Projects
  {
-  'slug': 'bauangebote-vergleichen', 'areas': ['projects'], 'status': 'entwurf', 'published': '2026-11-04', 'updated': '2026-12-16',
+  'slug': 'bauangebote-vergleichen', 'areas': ['projects'], 'status': 'freigegeben', 'published': '2026-11-04', 'updated': '2026-12-16',
   'title': T('Drei Bauangebote, drei Preise: So vergleichen Sie den Leistungsumfang', 'Three quotes, three prices: how to compare the scope of work'),
   'meta_title': T('Bauangebote vergleichen: Leistungsumfang statt Endpreis | GRENFORD Ratgeber', 'Comparing building quotes: scope, not the total | GRENFORD Guide'),
   'description': T('Warum drei Angebote für dieselbe Sanierung selten vergleichbar sind, wie eine gemeinsame Leistungsbeschreibung hilft und in welcher Reihenfolge Sie umbauen sollten.',

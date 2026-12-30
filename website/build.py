@@ -985,6 +985,7 @@ def llms_txt_v2():
              '- Investment: erfolgsabhängige Courtage, vereinbart im Mandat.',
              '- Projects: für Eigentümer kostenfrei; GRENFORD wird vom beauftragten Bauunternehmen vergütet, die Höhe steht offen im Renovation Memo.', '',
              '## Häufige Fragen'] + [f'- {q} {x}' for q, x in qa] + ['',
+             '## Ratgeber'] + [f'- [{a["title"]}]({absolute(RG.article_path(a) + "/")}): {a["description"]}' for a in RG.published()] + ['',
              '## Weitere Seiten',
              f'- [Über GRENFORD]({absolute("ueber-grenford/")}): {SITE["pages"]["ueber-grenford"]["description"]}',
              f'- [English version]({absolute("en/")})', '',
