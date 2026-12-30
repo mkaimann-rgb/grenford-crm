@@ -16,6 +16,7 @@ pretty = True          # False = Links mit index.html (für Vorschau ohne Verzei
 missing = set()        # Bilder, die in static/assets fehlen
 used = set()           # Bilder, die tatsächlich eingebunden werden
 skipped_heroes = set() # Hero-Originale, die in static/assets fehlen
+alias = {}             # Seiten, die auf eine andere zeigen (Version 2: property → investment)
 lang = 'de'            # 'en' beim Bau der englischen Fassung unter en/
 EN_KEYS = {'home', 'investment', 'property', 'projects', 'bewerten', 'ueber-grenford', 'ratgeber', 'markt', 'imprint', 'privacy', 'photo-credits'}  # Seiten (und Unterseiten) mit englischer Fassung
 
@@ -33,6 +34,7 @@ def set_root_absolute():
 
 def page(key):
     """Link auf eine Seite: 'home', 'investment', 'property', 'projects'."""
+    key = alias.get(key, key)  # Version 2: Property liegt auf der gemeinsamen Seite mit Investment
     target = '' if key == 'home' else key + '/'
     if lang == 'en' and key.split('/')[0] in EN_KEYS:
         target = 'en/' + target

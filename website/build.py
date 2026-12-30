@@ -30,6 +30,17 @@ CSS_ORDER = ['style.css', 'art.css', 'immersive.css', 'refinements.css', 'struct
 # Gestaltungsvariante: 'classic' (bisher) oder 'stay' (Stil der STAYNAMIC-Website: Vollbildmenü, gesperrte Versalien,
 # eckige Linien-Buttons, gleichmäßig abgedunkelte Bühnen). Inhalte und Logos sind in beiden Varianten identisch.
 LOOK = 'classic'
+V2 = False  # Version 2 (--v2): Investment und Property auf einer Seite, Startseite ohne Porträt
+V2_LABEL = 'Investment & Property'
+
+
+def areas():
+    """Bereiche in Navigation und Fußzeile: Version 2 führt Property auf der Investment-Seite."""
+    return [k for k in D if not (V2 and k == 'property')]
+
+
+def area_label(k):
+    return V2_LABEL if V2 and k == 'investment' else D[k]['label']
 # stay: Kopfzeile wird fest und hell, sobald 60 % der Bühne gescrollt sind (ohne Bühne sofort)
 STAY_JS = ('<script>{const b=document.body,h=document.querySelector(".immersive-hero");'
            'const f=()=>b.classList.toggle("stay-solid",!h||scrollY>innerHeight*.6);addEventListener("scroll",f,{passive:true});f()}</script>')
@@ -47,6 +58,8 @@ HEADER_LOGO = {'investment': ('investment', 786, 392), 'property': ('property', 
 
 def header_logo(active):
     name, w, h = HEADER_LOGO.get(active, ('boutique', 900, 390))
+    if V2 and active in ('investment', 'property'):  # gemeinsame Seite: Markenlogo statt Bereichslogo
+        name, w, h = 'boutique', 900, 390
     return (f'<a class="brand brand-header brand--{name}" href="{page("home")}" aria-label="GRENFORD Startseite">'
             f'<img src="{asset(f"logo-{name}.webp")}" alt="" width="{w}" height="{h}"></a>')
 
@@ -76,13 +89,17 @@ import listing as LISTING
 import deals as DEALS  # geschützte Investment-Deal-Seiten (nur Vorschau, bis Zugangsschutz steht)  # eigene Seite je Immobilie (Property)  # Impressum, Datenschutz, Bildnachweise (Texte 1:1 von der Live-Website)  # Rechner Wertermittlung (Entwurf: nur Vorschau)
 
 
+MEGA_V2 = (['Leistung', '#leistung'], ['Bewerten & Suchprofil', '#bewertung'], ['Off-Market-Angebote', '#offmarket'],
+           ['Immobilien im Angebot', '#collection'], ['Brief und Memo', '#memo'], ['Fragen', '#fragen'])
+
+
 def mega(k):
     d = D[k]
     pic = hero_images(SITE['pages'][k])[0]
-    links = ''.join(f'<li><a href="{page(k)}{h}">{E(t)}</a></li>' for t, h in MEGA[k])
+    links = ''.join(f'<li><a href="{page(k)}{h}">{E(t)}</a></li>' for t, h in (MEGA_V2 if V2 and k == 'investment' else MEGA[k]))
     cta, wid = VALUE_CTA[k]
-    return (f'<div class="mega"><div class="mega-inner"><figure>' + img(pic, '', '320px', 'loading="lazy"') + f'<figcaption>GRENFORD / {d["label"].upper()}</figcaption></figure>'
-            f'<div class="mega-links"><strong>{d["label"]}</strong><ul>{links}</ul></div>'
+    return (f'<div class="mega"><div class="mega-inner"><figure>' + img(pic, '', '320px', 'loading="lazy"') + f'<figcaption>GRENFORD / {area_label(k).upper()}</figcaption></figure>'
+            f'<div class="mega-links"><strong>{area_label(k)}</strong><ul>{links}</ul></div>'
             f'<div class="mega-memo"><strong>{E(d["brief"] + " und Memo" if d.get("brief") else d["memo"])}</strong><p>{E(d["memoLead"])}</p>'
             f'<a class="button" href="{page(k)}#bewertung-{wid}">{cta} <span aria-hidden="true">↗</span></a></div></div></div>')
 
@@ -94,7 +111,8 @@ def mega_grenford(active):
     items = ''.join(f'<li><a href="{h}"{x}>{E(t)}</a></li>' for t, h, x in links)
     on = ' aria-current="page"' if active in ('ueber-grenford', 'bewerten', 'ratgeber', 'markt') else ''
     return (f'<div class="nav-item nav-grenford"><a href="{page("ueber-grenford")}"{on}>GRENFORD</a>'
-            '<div class="mega"><div class="mega-inner"><figure>' + img('marco-kaimann.jpg', '', '320px', 'loading="lazy"') + '<figcaption>MARCO KAIMANN / GRÜNDER</figcaption></figure>'
+            '<div class="mega"><div class="mega-inner"><figure>' + (img('hero-berlin.webp', '', '320px', 'loading="lazy"') + '<figcaption>GRENFORD / BERLIN</figcaption>'
+                                                         if V2 and active == 'home' else img('marco-kaimann.jpg', '', '320px', 'loading="lazy"') + '<figcaption>MARCO KAIMANN / GRÜNDER</figcaption>') + '</figure>'
             f'<div class="mega-links"><strong>GRENFORD</strong><ul>{items}</ul></div>'
             '<div class="mega-memo"><strong>Wert heute und nach der Sanierung</strong>'
             '<p>Persönlich eingeschätzt und kostenfrei.</p>'
@@ -104,12 +122,13 @@ def mega_grenford(active):
 
 def header(active):
     current = ' aria-current="page"'
-    items = ''.join(f'<div class="nav-item area-{k}"><a href="{page(k)}"{current if active == k else ""}>{d["label"]}</a>{mega(k)}</div>' for k, d in D.items())
+    on = lambda k: current if active == k or (V2 and k == 'investment' and active == 'property') else ''
+    items = ''.join(f'<div class="nav-item area-{k}"><a href="{page(k)}"{on(k)}>{area_label(k)}</a>{mega(k)}</div>' for k in areas())
     items += mega_grenford(active)
     return ('<header class="site-header">' + header_logo(active) +
             '<button class="menu" type="button" aria-controls="mainnav" aria-expanded="false">Menü <span aria-hidden="true">＋</span></button>'
             f'<nav id="mainnav" aria-label="Hauptnavigation">{items}<a class="nav-contact" href="#kontakt">Kontakt <span aria-hidden="true">↗</span></a></nav>'
-            + ((f'<nav class="stay-areas" aria-label="Bereiche">' + ''.join(f'<a href="{page(k)}"{current if active == k else ""}>{d["label"]}</a>' for k, d in D.items()) + '</nav>'
+            + ((f'<nav class="stay-areas" aria-label="Bereiche">' + ''.join(f'<a href="{page(k)}"{on(k)}>{area_label(k)}</a>' for k in areas()) + '</nav>'
                 f'<div class="stay-actions"><a class="ghost" href="{page("bewerten")}">Wertermittlung</a><a class="ghost fill" href="#kontakt">Kontakt</a></div>') if LOOK == 'stay' else '')
             + '</header>')
 
@@ -121,7 +140,10 @@ def footer():
         'property': [('Immobilie bewerten', '#bewertung'), ('Suchprofil', '#bewertung-property-search'), ('Immobilien im Angebot', '#collection'), ('Property Brief', '#memo')],
         'projects': [('Wert nach Sanierung', '#bewertung'), ('Vergütung', '#verguetung'), ('Vorher & Nachher', '#beforeafter'), ('Renovation Memo', '#memo')],
     }
-    columns = ''.join(f'<div><strong>{D[k]["label"]}</strong>' + ''.join(f'<a href="{page(k)}{h}">{t}</a>' for t, h in links) + '</div>' for k, links in cols.items())
+    if V2:
+        cols = {'investment': [('Leistung', '#leistung'), ('Bewerten & Suchprofil', '#bewertung'), ('Off-Market-Angebote', '#offmarket'),
+                               ('Immobilien im Angebot', '#collection'), ('Brief und Memo', '#memo')], 'projects': cols['projects']}
+    columns = ''.join(f'<div><strong>{area_label(k)}</strong>' + ''.join(f'<a href="{page(k)}{h}">{t}</a>' for t, h in links) + '</div>' for k, links in cols.items())
     columns += (f'<div><strong>GRENFORD</strong><a href="{page("ueber-grenford")}">Über GRENFORD</a><a href="{page("bewerten")}">Wertermittlung</a><a href="{page("ratgeber")}">Ratgeber</a>'
                 + (f'<a href="{page("markt")}">Marktperspektiven</a>' if MARKET_LIVE else '') +
                 '<a href="#kontakt">Kontakt</a>' + (f'<a href="{E(SITE["google"]["reviewUrl"])}" target="_blank" rel="noopener noreferrer">Bewertung schreiben ↗</a>' if SITE.get('google', {}).get('reviewUrl') else '')
@@ -304,7 +326,7 @@ def pathways():
     pics = {'investment': 'hero-inv-wohnhaus.webp', 'property': 'hero-prop-altbauwohnung.webp', 'projects': 'dachgeschoss-after.webp'}
     for k, d in D.items():
         desc, audience = copy[k]
-        h += (f'<a class="pathway pathway-{k}" href="{page(k)}"><figure class="pathway-media">'
+        h += (f'<a class="pathway pathway-{k}" href="{page(k)}{"#leistung-property" if V2 and k == "property" else ""}"><figure class="pathway-media">'
               + img(pics[k], '', '(max-width:760px) 88vw, 30vw', 'loading="lazy"') + '<span class="pathway-arrow" aria-hidden="true">↗</span></figure>'
               f'<div class="pathway-body"><small>{audience}</small><h3>{d["label"]}</h3><p>{desc}</p>' +
               (f'<span class="pathway-result">Am Ende erhalten Sie den <strong>{d["brief"]}</strong> oder das <strong>{d["memo"]}</strong></span></div></a>' if d.get('brief') else
@@ -501,6 +523,55 @@ def subpage(k):
     return shell(k, SITE['pages'][k], body, ld=(faq_data(d['faq']), service_data(k), crumbs(k, d['label'])))
 
 
+V2_META = {'title': 'Investment & Property | GRENFORD – Immobilien verkaufen, kaufen und investieren',
+           'description': 'Wohnungen, Häuser und Anlageobjekte verkaufen oder kaufen, öffentlich oder off-market. GRENFORD begleitet Eigentümer, Käufer und Investoren vom ersten Gespräch bis zum Notartermin.'}
+V2_TABS = {'property-value': ('Verkaufen', 'Immobilie bewerten'), 'property-search': ('Kaufen', 'Suchprofil hinterlegen'),
+           'investment-value': ('Investment', 'Objekt einordnen'), 'investment-search': ('Investment', 'Ankaufsprofil hinterlegen')}
+
+
+def hero_images_v2():
+    """Gemeinsame Bildwelt aus Investment und Property, abwechselnd; ohne das Fachmarktbild."""
+    inv = [p for p in hero_images(SITE['pages']['investment']) if p != 'hero-inv-fachmarkt.webp']
+    prop = hero_images(SITE['pages']['property'])
+    mixed = [x for pair in zip(inv, prop) for x in pair]
+    return mixed + inv[len(prop):] + prop[len(inv):]
+
+
+def combined_page():
+    """Version 2: eine Seite für Investment und Property. Projects bleibt eine eigene Seite."""
+    inv, prop = D['investment'], D['property']
+    body = ('<div class="hero-stage"><section class="immersive-hero immersive-sub">' + gallery(hero_images_v2()) +
+            '<div class="hero-content"><h1>Immobilien verkaufen, kaufen <em>und investieren</em></h1><div class="hero-bottom">'
+            '<p>Von der Eigentumswohnung bis zum Wohn- und Geschäftshaus: GRENFORD begleitet Eigentümer, Käufer und Investoren beim Verkauf und Ankauf, öffentlich oder off-market.</p>'
+            '<div class="hero-actions"><a class="button" href="#bewertung-property-value" data-wz-open="property-value">Immobilie bewerten<span aria-hidden="true">↓</span></a>'
+            '<a class="text-link" href="#bewertung-investment-value" data-wz-open="investment-value">Anlageobjekt einordnen <span aria-hidden="true">↓</span></a>'
+            '<a class="hero-aside-link" href="#bewertung-property-search" data-wz-open="property-search">Auf der Suche? Suchprofil hinterlegen <span aria-hidden="true">↓</span></a>'
+            '</div></div></div></section></div>')
+    body += ('<nav class="section-nav" aria-label="Seitenabschnitte"><a href="#leistung">Leistung</a><a href="#bewertung">Bewertung & Suchprofil</a>'
+             '<a href="#offmarket">Off-Market</a><a href="#collection">Immobilien</a><a href="#kombination">Nach dem Kauf</a>'
+             '<a href="#memo">Brief und Memo</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>')
+    body += invest_services(''.join('<span>' + E(x) + '</span>' for x in inv['focus']))
+    focus = ''.join('<span>' + E(x) + '</span>' for x in prop['focus'])
+    body += ('<section class="service-story" id="leistung-property"><div><h2>Wohnungen und Häuser verkaufen oder kaufen</h2>'
+             '<p>Erbschaft, Umzug, Trennung oder einfach eine neue Lebensphase: Der Anlass bestimmt, wie schnell und wie offen verkauft wird. Darum geht es im ersten Gespräch.</p></div>'
+             '<div><article><h3>Mit klarem Profil verkaufen</h3><p>Die Besonderheiten Ihrer Immobilie erkennen, verständlich präsentieren und passende Interessenten erreichen.</p></article>'
+             '<article><h3>Das Passende entdecken</h3><p>Wünsche mitteilen, passende Angebote besprechen, auch solche, die noch nicht inseriert sind, und den nächsten Schritt klären.</p></article></div>'
+             f'<div class="service-focus"><span class="eyebrow">Typische Objekte</span><p>{focus}</p></div></section>')
+    body += ('<section class="valuation" id="bewertung"><div class="section-head"><h2>Bewerten, einordnen oder Suchprofil hinterlegen</h2>'
+             '<p>Wer verkaufen möchte, erhält eine Einschätzung des Werts, bei Anlageobjekten vertraulich und mit Blick auf den Käuferkreis. '
+             'Wer sucht, hinterlegt ein Such- oder Ankaufsprofil und hört von passenden Immobilien, bevor sie inseriert werden.</p></div>'
+             f'<div class="valuation-frame">{wizard_tabs("combined", V2_TABS)}</div>'
+             '<p class="wz-note">Kostenfrei und vertraulich. Rückmeldung innerhalb von 48 Stunden.</p>' + gateway('home') + '</section>')
+    body += offmarket().replace('id="collection"', 'id="offmarket"', 1) + properties() + combinations()
+    body += memos('investment') + memos('property').replace('id="memo"', 'id="memo-property"', 1).replace(
+        'Was Sie am Ende in der Hand haben', 'Für Wohnungen und Häuser: der Property Brief', 1)
+    body += process()
+    items = inv['faq'] + prop['faq']
+    faq = ''.join(f'<details><summary>{E(q)}<span aria-hidden="true">＋</span></summary><p>{E(a)}</p></details>' for q, a in items)
+    body += (f'<section class="questions" id="fragen"><div><h2>Häufige Fragen</h2></div><div>{faq}</div></section>' + contact_for('investment'))
+    return shell('investment', V2_META, body, ld=(faq_data(items), service_data('investment'), crumbs('investment', V2_LABEL)))
+
+
 def valuation_teaser():
     tiles = [('Wohnung', 'wohnung', 'property-value'), ('Haus', 'haus', 'property-value'), ('Mehrfamilienhaus', 'mfh', 'property-value'),
              ('Sanierungsobjekt', 'sanierung', 'projects-value'), ('Anlageobjekt', 'anlage', 'investment-value')]
@@ -548,6 +619,9 @@ def fee_band():
 def home():
     # hero-stage: Bühne für das ruhige Öffnen des Heros beim ersten Scrollen (app.js, nur Startseite)
     # Mandate erst zeigen, wenn echte, freigegebene Objekte hinterlegt sind (offmarket.json: muster = false)
+    if V2:  # Version 2: Porträt nur noch auf „Über GRENFORD“
+        body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + process() + reviews() + contact(portrait=False))
+        return shell('home', SITE['home'], body)
     body = ('<div class="hero-stage">' + home_hero() + '</div>' + pathways() + valuation_teaser() + home_offers() + '<div class="personal-approach is-combined">' + founder() + process() + '</div>' + reviews() + contact())
     return shell('home', SITE['home'], body)
 
@@ -626,7 +700,9 @@ def bewerten():
 def deal_page(slug):
     body = DEALS.body(slug) + contact()
     html_ = shell('investment', DEALS.meta(slug), body, path=f'investment/deals/{slug}/', noindex=True)
-    return html_.replace('href="#bewertung-investment-value"', f'href="{page("investment")}#bewertung-investment-value"')  # Leiste: zur Investment-Seite
+    for wid in ('investment-value', 'property-value'):
+        html_ = html_.replace(f'href="#bewertung-{wid}"', f'href="{page("investment")}#bewertung-{wid}"')
+    return html_  # Leiste: zur Investment-Seite
 
 
 def listing_page(slug):
@@ -646,8 +722,9 @@ def ueber():
     body += ('<nav class="section-nav" aria-label="Seitenabschnitte"><a href="#idee">Die Idee</a><a href="#marco">Geschäftsidee</a><a href="#felder">Bereiche</a>'
              f'<a href="{page("bewerten")}">Wertermittlung ↗</a><a href="{page("ratgeber")}">Ratgeber ↗</a><a href="#kontakt">Kontakt</a></nav>')
     body += idea() + '<div class="personal-approach">' + founder_bio() + '</div>'
-    links = [(page('investment'), 'Investment', 'Für Eigentümer, Investoren und Bauträger', 'Investment Brief und Memo'),
-             (page('property'), 'Property', 'Für Eigentümer, Käufer und private Kapitalanleger', 'Property Brief'),
+    links = ([(page('investment'), V2_LABEL, 'Für Eigentümer, Käufer und Investoren', 'Brief und Memo')] if V2 else
+             [(page('investment'), 'Investment', 'Für Eigentümer, Investoren und Bauträger', 'Investment Brief und Memo'),
+              (page('property'), 'Property', 'Für Eigentümer, Käufer und private Kapitalanleger', 'Property Brief')]) + [
              (page('projects'), 'Projects', 'Für Eigentümer vor einer Sanierung', 'Renovation Memo'),
              (page('bewerten'), 'Wertermittlung', 'Persönlich eingeschätzt und kostenfrei', 'Wertermittlung starten'),
              (page('ratgeber'), 'Ratgeber', 'Leitfäden und Checklisten', 'Zum Ratgeber')]
@@ -798,8 +875,9 @@ def llms_txt():
              f'GRENFORD ist eine Immobilienberatung in Berlin ({a["street"]}, {a["zip"]} {a["city"]}), geführt von Marco Kaimann. '
              'Drei Bereiche: Investment (Anlageobjekte, oft off-market), Property (Wohnungen und Häuser) und Projects (Sanierung, vergleichbare Bauangebote).', '',
              '## Bereiche']
-    for k, d in D.items():
-        lines.append(f'- [{d["label"]}]({absolute(k + "/")}): {SITE["pages"][k]["description"]}')
+    for k in areas():
+        desc = V2_META['description'] if V2 and k == 'investment' else SITE['pages'][k]['description']
+        lines.append(f'- [{area_label(k)}]({absolute(k + "/")}): {desc}')
     lines += ['', '## Weitere Seiten',
               f'- [Wertermittlung]({absolute("bewerten/")}): {SITE["pages"]["bewerten"]["description"]}',
               f'- [Über GRENFORD]({absolute("ueber-grenford/")}): {SITE["pages"]["ueber-grenford"]["description"]}',
@@ -809,7 +887,7 @@ def llms_txt():
 
 
 def seo_files(out):
-    urls = [absolute()] + [absolute(k + '/') for k in list(D) + list(EXTRA) + (['markt'] if MARKET_LIVE else []) + (['ratgeber'] if RG.published() else [])] + [absolute(RG.article_path(a) + '/') for a in RG.published() if not (MARKET_LIVE and RG.article_path(a) == 'markt')]
+    urls = [absolute()] + [absolute(k + '/') for k in areas() + list(EXTRA) + (['markt'] if MARKET_LIVE else []) + (['ratgeber'] if RG.published() else [])] + [absolute(RG.article_path(a) + '/') for a in RG.published() if not (MARKET_LIVE and RG.article_path(a) == 'markt')]
     urls += [absolute(n + '/') for n in LEGAL.PAGES]  # Impressum, Datenschutz, Bildnachweise
     urls += [absolute('property/' + o['slug'] + '/') for o in LISTING.OBJECTS]  # Objektseiten
     base = absolute()
@@ -824,9 +902,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--preview', action='store_true', help='Links mit index.html, Ausgabe nach preview/')
     parser.add_argument('--look', choices=['classic', 'stay'], default='classic', help='stay: Entwurf im STAYNAMIC-Stil, nur als Vorschau nach preview-stay/')
+    parser.add_argument('--v2', action='store_true', help='Version 2: Investment und Property auf einer Seite, nur als Vorschau nach preview-v2/')
     args = parser.parse_args()
-    global LOOK
+    global LOOK, V2
     LOOK = args.look
+    V2 = args.v2
+    if V2:
+        args.preview = True
+        paths.alias['property'] = 'investment'
+        import ux_refinement
+        ux_refinement.RAIL['investment'] = ('Immobilie bewerten', '#bewertung-property-value')
+        BAR['investment'] = ('Verkaufen, kaufen oder investieren?', 'Persönlich eingeschätzt und vertraulich behandelt.', 'Immobilie bewerten', '#bewertung-property-value')
     if LOOK == 'stay':
         args.preview = True
         CSS_ORDER.append('stay.css')
@@ -836,15 +922,15 @@ def main():
     if args.preview:
         SITE['formEndpoint'] = ''  # Vorschau: keine Übermittlung ins CRM
         SITE['gaId'] = ''  # Vorschau: Google Analytics wird nie geladen
-    out = ROOT / ('preview-stay' if LOOK == 'stay' else 'preview' if args.preview else 'dist')
+    out = ROOT / ('preview-v2' if V2 else 'preview-stay' if LOOK == 'stay' else 'preview' if args.preview else 'dist')
     if out.exists():
         shutil.rmtree(out)
     out.mkdir()
     copy_static(out)
 
     pages = {'index.html': (0, home)}
-    for k in D:
-        pages[f'{k}/index.html'] = (1, lambda k=k: subpage(k))
+    for k in areas():
+        pages[f'{k}/index.html'] = (1, combined_page if V2 and k == 'investment' else lambda k=k: subpage(k))
     pages['bewerten/index.html'] = (1, bewerten)
     pages['ueber-grenford/index.html'] = (1, ueber)
     pages['ratgeber/index.html'] = (1, ratgeber)

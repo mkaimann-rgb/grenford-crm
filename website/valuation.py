@@ -231,6 +231,7 @@ TAB_SETS = {
     'investment': ['investment-value', 'investment-search'],
     'projects': ['projects-value'],
     'bewerten': ['property-value', 'projects-value', 'investment-value'],
+    'combined': ['property-value', 'property-search', 'investment-value', 'investment-search'],  # Version 2: Investment und Property auf einer Seite
 }
 TAB_LABELS_BEWERTEN = {'property-value': ('Property', 'Immobilie bewerten'), 'projects-value': ('Projects', 'Wert nach Sanierung'),
                        'investment-value': ('Investment', 'Objekt einordnen')}

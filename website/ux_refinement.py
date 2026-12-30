@@ -159,7 +159,7 @@ NEXT_STEPS = ('<ol class="ux-next" aria-label="So geht es weiter">'
               '<li><b>Erstes Gespräch</b><span>Gemeinsam klären, welcher nächste Schritt sinnvoll ist.</span></li></ol>')
 
 
-def contact(subject=None, company=False, lead=None):
+def contact(subject=None, company=False, lead=None, portrait=True):
     """Kontakt: auf jeder Seite derselbe Block. Links Person und direkte Wege samt Lageskizze, rechts die kurze Nachricht."""
     a = SITE['address']
     subjects = [('general', 'Allgemeine Anfrage'), ('investment', 'Investment Brief oder Memo anfragen'), ('property', 'Property Brief anfragen'), ('renovation', 'Renovation Memo anfragen')]
@@ -184,7 +184,7 @@ def contact(subject=None, company=False, lead=None):
                 f'<a href="{E(SITE["whatsapp"])}" target="_blank" rel="noopener noreferrer"><small>WhatsApp</small><strong>Direktnachricht</strong><span aria-hidden="true">↗</span></a>'
                 f'<a href="{E(SITE["calendar"])}" target="_blank" rel="noopener noreferrer"><small>Termin</small><strong>30 Minuten, online buchbar</strong><span aria-hidden="true">↗</span></a>')
     return ('<section class="ux-contact contact" id="kontakt"><div class="contact-person">'
-            '<div class="contact-head">' + img('marco-kaimann.jpg', 'Marco Kaimann', '120px', 'loading="lazy" class="contact-portrait"') +
+            '<div class="contact-head">' + (img('marco-kaimann.jpg', 'Marco Kaimann', '120px', 'loading="lazy" class="contact-portrait"') if portrait else '') +
             '<div><h2>So erreichen Sie GRENFORD</h2></div></div>'
             f'<p class="contact-lead">{E(lead)}</p><nav class="contact-channels" aria-label="Direkte Kontaktwege">{channels}</nav>' + booking() +
             '<figure class="ux-map">' + MAP_SKETCH + f'<figcaption><span>{E(a["street"])}, {E(a["zip"])} {E(a["city"])} · Nähe Adenauerplatz (U7)</span>'
