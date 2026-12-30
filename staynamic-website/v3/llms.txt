@@ -1,0 +1,24 @@
+# STAYNAMIC by GRENFORD
+
+> Digitale Gästekommunikation für private Vermieter von Ferienhäusern und Ferienwohnungen in Deutschland: eigene Landingpage mit Direktbuchung, digitaler Gästeguide per Link und QR-Code, automatische Gästemails, Listing auf STAYNAMIC Booking und KI-Agent Verwaltung. Von Vermieter für Vermieter, entstanden am Beach House Usedom.
+
+## Seiten
+- [Ferienhaus vermarkten und mehr Direktbuchungen | STAYNAMIC](index.html): Eigene Landingpage, digitaler Gästeguide per QR-Code, automatische Gästemails und KI-Agent für Ferienhäuser und Ferienwohnungen. Von Vermieter für Vermieter, entstanden auf Usedom.
+- [Von Vermieter für Vermieter: die Geschichte | STAYNAMIC](geschichte.html): Aus der eigenen Vermietung des Beach House Usedom entstand STAYNAMIC: digitale Gästekommunikation für Ferienhäuser, damit vom Brutto mehr Netto bleibt.
+- [Pakete und Preise für Ferienhausvermieter | STAYNAMIC](pakete.html): Presence-Paket für 199 € im Jahr, Eigentümer-Paket einmalig 1.290 € mit Gästeguide, Landingpage und 8 automatischen Mails, KI-Agent Verwaltung für 55 € im Monat. Alle Preise netto.
+- [Gästeguide, KI-Agenten und Musik fürs Ferienhaus | STAYNAMIC](extras.html): Digitaler Gästeguide für 24 € im Monat, auch mit Agentur. KI-Agent Verwaltung, Social-Media-KI-Agent, eigene Songs auf Spotify ab 149 €, Raumduft und Fanartikel-Shop.
+- [Häufige Fragen und Kontakt | STAYNAMIC für Ferienhäuser](fragen.html): Antworten zu Preisen, Gästeguide, Direktbuchungen, KI-Agent und Vermietung mit Agentur. Kostenloses Erstgespräch mit STAYNAMIC vereinbaren.
+
+## Kurz erklärt
+- Was ist STAYNAMIC? STAYNAMIC ist ein Service von GRENFORD aus Berlin für private Vermieter von Ferienhäusern und Ferienwohnungen. STAYNAMIC richtet eine eigene Landingpage mit Direktbuchung, einen digitalen Gästeguide, automatische Gästemails und auf Wunsch einen KI-Agenten für die Verwaltung ein.
+- Für wen ist STAYNAMIC? Für Eigentümer, die ihr Ferienhaus selbst vermieten oder bei ihrer Vermietungsagentur bleiben und zusätzlich Direktbuchungen ohne Provision gewinnen möchten. Entstanden ist STAYNAMIC am eigenen Beach House Usedom.
+- Was kostet STAYNAMIC? Das Presence-Paket kostet im Angebot 199 € netto pro Jahr, das Eigentümer-Paket einmalig 1.290 € netto. Der KI-Agent Verwaltung kostet 55 € netto im Monat, der Gästeguide einzeln 24 € netto im Monat.
+- Wie bekomme ich mehr Direktbuchungen? Mit einer eigenen Landingpage, dem Listing auf STAYNAMIC Booking, Werbung auf Instagram und Facebook und einem Gästeguide, der zufriedene Gäste zur direkten Wiederbuchung führt. Jede Direktbuchung spart die Provision der Buchungsportale.
+
+## Referenzen
+- Beach House Usedom: https://www.beachhouseusedom.de/
+- Auszeitfischer, Ferienhaus mit Sauna in Zirchow auf Usedom: https://www.auszeitfischer.de/
+
+## Kontakt
+- Kostenloses Erstgespräch: fragen.html#kontakt
+- Alle Preise netto.

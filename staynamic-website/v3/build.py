@@ -1,4 +1,5 @@
 """STAYNAMIC Website, Entwurf 3 (Boutique-Hotel-Stil). Aufruf: python3 build.py"""
+import json
 import re
 from pathlib import Path
 
@@ -25,10 +26,34 @@ MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'
         ('Extras', [('extras.html#guide', 'Gästeguide einzeln'), ('extras.html#ki', 'KI-Agenten'), ('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal mit Fanartikeln'), ('extras.html#weitere', 'Raumduft und Features')]),
         ('Service', [('fragen.html', 'Häufige Fragen'), ('fragen.html#kontakt', 'Kontakt'), ('fragen.html#kontakt', 'Gespräch vereinbaren')])]
 
+def ld(name):
+    org = {'@type': 'Organization', '@id': '#org', 'name': 'STAYNAMIC by GRENFORD', 'parentOrganization': {'@type': 'Organization', 'name': 'GRENFORD'},
+           'description': 'Digitale Gästekommunikation für Ferienhäuser und Ferienwohnungen: Landingpage mit Direktbuchung, digitaler Gästeguide, automatische Gästemails, KI-Agent Verwaltung.',
+           'areaServed': 'DE', 'knowsAbout': ['Ferienhausvermietung', 'Direktbuchung', 'digitaler Gästeguide', 'Gästekommunikation', 'Ferienwohnung vermarkten']}
+    off = lambda n, p, d, unit=None: {'@type': 'Offer', 'name': n, 'description': d, 'priceCurrency': 'EUR', 'price': p,
+                                      **({'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': p, 'priceCurrency': 'EUR', 'unitText': unit, 'valueAddedTaxIncluded': False}} if unit else {})}
+    svc = {'@type': 'Service', 'name': 'STAYNAMIC', 'serviceType': 'Vermarktung und Gästekommunikation für Ferienhäuser', 'provider': {'@id': '#org'}, 'areaServed': 'DE',
+           'audience': {'@type': 'Audience', 'audienceType': 'Eigentümer und Vermieter von Ferienhäusern und Ferienwohnungen'},
+           'offers': [off('Presence-Paket', '199', 'Eigene Landingpage, Listing auf STAYNAMIC Booking, kostenlose Werbung auf Meta. Auch mit Agentur buchbar.', 'Jahr'),
+                      off('Eigentümer-Paket', '1290', 'Einmalige Einrichtung: Landingpage in 2 Sprachen, persönlicher Gästeguide, 8 automatische Mails, persönliche Einrichtung und Beratung.'),
+                      off('KI-Agent Verwaltung', '55', 'KI-Agent für die Verwaltung der Ferienimmobilie, zusätzlich zum Eigentümer-Paket.', 'Monat'),
+                      off('Gästeguide einzeln', '24', 'Digitaler Gästeguide per Link und QR-Code, auch mit Agentur buchbar.', 'Monat'),
+                      off('Musikpaket', '149', '5 personalisierte Songs zum Ferienhaus auf Spotify, Apple Music und Amazon Music.')]}
+    g = [org, svc]
+    if name == 'index.html':
+        g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in KURZ]})
+    if name == 'fragen.html':
+        g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in FAQ]})
+    return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
+
 
 def shell(name, title, body):
     cols = ''.join(f'<div><b>{h}</b>' + ''.join(f'<a href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + f'>{t}</a>' for u, t in xs) + '</div>' for h, xs in MENU)
+    title, desc = SEO[name]
     doc = f'''<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<script type="application/ld+json">{ld(name)}</script>
 <meta name="claude:search" content="{SEARCH}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -88,9 +113,9 @@ def shell(name, title, body):
     return doc
 
 
-def stage(img, h1, line, short=True, pos='50% 55%'):
-    return (f'<section class="stage{" short" if short else ""}"><img src="img/{img}" alt="" style="object-position:{pos}">'
-            f'<div class="mark"><h1>{h1}</h1><p class="caps">{line}</p></div></section>')
+def stage(img, h1, line, short=True, pos='50% 55%', sr=''):
+    return (f'<section class="stage{" short" if short else ""}"><img src="img/{img}" alt="{ALT.get(img, '')}" style="object-position:{pos}">'
+            f'<div class="mark"><h1>{h1}' + (f'<span class="sr"> {sr}</span>' if sr else '') + f'</h1><p class="caps">{line}</p></div></section>')
 
 
 JOURNEY = [('Buchung', 'Willkommen', 'Bestätigung in Ihrem Design, Zahlungsinformationen mit GiroCode, PDF zum Abheften.'),
@@ -125,6 +150,8 @@ A_NOTE = '* Nur zusätzlich zum Eigentümer-Paket buchbar. Monatliche Abrechnung
 TICKS_M = ['5 selbst komponierte, personalisierte Songs', 'Professionell produziert, abgestimmt auf Ihr Haus',
            'Veröffentlicht auf Spotify, Apple Music und Amazon Music', 'Jeder weitere Song 14,99 € netto']
 M_TXT = 'Ihr Haus hat ein eigenes Album. Den Meerblick kann man nicht einpacken, die Musik schon.'
+ALT = {'beach-house-aussen.webp': 'Reetgedecktes Ferienhaus Beach House Usedom von außen', 'beach-house-terrasse.webp': 'Terrasse des Ferienhauses Beach House Usedom', 'beach-house-wohnen.webp': 'Wohnzimmer mit Kaminofen im Beach House Usedom', 'beach-house-kueche.webp': 'Küche im Ferienhaus Beach House Usedom', 'beach-house-schlafen.webp': 'Schlafzimmer im Beach House Usedom', 'beach-house-bad.webp': 'Bad im Ferienhaus Beach House Usedom', 'beach-house-sauna.webp': 'Private Sauna im Ferienhaus Beach House Usedom', 'beach-house-garten.webp': 'Garten des Beach House Usedom', 'af-terrasse.webp': 'Terrasse des Ferienhauses Auszeitfischer in Zirchow auf Usedom', 'af-wohnen.webp': 'Wohnzimmer mit Kaminofen im Ferienhaus Auszeitfischer'}
+KURZ = [('Was ist STAYNAMIC?', 'STAYNAMIC ist ein Service von GRENFORD aus Berlin für private Vermieter von Ferienhäusern und Ferienwohnungen. STAYNAMIC richtet eine eigene Landingpage mit Direktbuchung, einen digitalen Gästeguide, automatische Gästemails und auf Wunsch einen KI-Agenten für die Verwaltung ein.'), ('Für wen ist STAYNAMIC?', 'Für Eigentümer, die ihr Ferienhaus selbst vermieten oder bei ihrer Vermietungsagentur bleiben und zusätzlich Direktbuchungen ohne Provision gewinnen möchten. Entstanden ist STAYNAMIC am eigenen Beach House Usedom.'), ('Was kostet STAYNAMIC?', 'Das Presence-Paket kostet im Angebot 199 € netto pro Jahr, das Eigentümer-Paket einmalig 1.290 € netto. Der KI-Agent Verwaltung kostet 55 € netto im Monat, der Gästeguide einzeln 24 € netto im Monat.'), ('Wie bekomme ich mehr Direktbuchungen?', 'Mit einer eigenen Landingpage, dem Listing auf STAYNAMIC Booking, Werbung auf Instagram und Facebook und einem Gästeguide, der zufriedene Gäste zur direkten Wiederbuchung führt. Jede Direktbuchung spart die Provision der Buchungsportale.')]
 li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 
 SHOW = '''<section class="sec" id="einblick"><div class="wrap"><div class="head-c"><p class="caps">Was in den Paketen steckt</p><h2>So sieht es aus</h2></div>
@@ -133,16 +160,16 @@ SHOW = '''<section class="sec" id="einblick"><div class="wrap"><div class="head-
 <span class="caps">Presence- und Eigentümer-Paket</span><h3>Eigene Landingpage</h3><p>Ihr Haus mit eigener Website, Fotos, Ausstattung, Lage und Direktbuchung, auf Deutsch und Englisch. Beispiele: Beach House Usedom und Auszeitfischer.</p></article>
 <article><div class="shot"><img src="img/shot-guide.webp" alt="Digitaler Gästeguide des Beach House Usedom mit Kacheln und Chat" loading="lazy" style="object-position:50% 0"></div>
 <span class="caps">Eigentümer-Paket oder einzeln für 24 € im Monat</span><h3>Persönlicher Gästeguide</h3><p>Per Link und QR-Code im Browser, ohne App: Wetter, An- und Abreise, WLAN, Hausregeln und Tipps für die Umgebung. Gäste finden alles, bevor sie fragen.</p></article>
-<article><div class="shot"><img src="img/af-terrasse.webp" alt="" loading="lazy"></div>
+<article><div class="shot"><img src="img/af-terrasse.webp" alt="Terrasse des Ferienhauses Auszeitfischer in Zirchow auf Usedom" loading="lazy"></div>
 <span class="caps">Presence- und Eigentümer-Paket</span><h3>STAYNAMIC Booking und Meta</h3><p>Ihr Haus auf <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC Booking</a> und mit kostenloser Werbung auf unseren Kanälen bei Instagram und Facebook. Ein weiterer Einnahmekanal, auch neben Ihrer Agentur.</p></article>
-<article><div class="shot"><img src="img/af-wohnen.webp" alt="" loading="lazy"></div>
+<article><div class="shot"><img src="img/af-wohnen.webp" alt="Wohnzimmer mit Kaminofen im Ferienhaus Auszeitfischer" loading="lazy"></div>
 <span class="caps">Eigentümer-Paket</span><h3>Mails in Ihrem Design</h3><p>8 voll automatisierte Mails von der Buchung bis nach der Abreise, dazu situationsabhängige und individuelle Mailings, PDF-Vorlagen und GiroCodes, in zwei oder mehr Sprachen.</p></article>
 </div></div></section>
 '''
 
 
 def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%', note='', more='pakete.html'):
-    return (f'<section class="room{" rev" if rev else ""}" id="{id_}"><div class="ph"><img src="img/{img}" alt="" style="object-position:{pos}"></div>'
+    return (f'<section class="room{" rev" if rev else ""}" id="{id_}"><div class="ph"><img src="img/{img}" alt="{ALT.get(img, '')}" style="object-position:{pos}"></div>'
             f'<div class="tx"><h2 class="spaced"><span>{word1}</span><span>{word2}</span></h2><p>{text}</p><p class="price">{price}</p>{li(ticks)}'
             + (f'<p class="fn">{note}</p>' if note else '') +
             f'<div class="acts"><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a><a class="ghost" href="{more}">Details</a></div></div></section>')
@@ -150,10 +177,10 @@ def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%', n
 
 home = '''
 <section class="stage slider" data-slider><img src="img/beach-house-aussen.webp" alt="Das Beach House Usedom, ein reetgedecktes Ferienhaus" style="object-position:50% 62%" data-cap="Beach House Usedom" class="on"><img src="img/af-aussen.webp" alt="Ferienhaus Auszeitfischer in Zirchow auf Usedom" style="object-position:50% 55%" data-cap="Referenz · Auszeitfischer, Zirchow" loading="lazy"><img src="img/beach-house-terrasse.webp" alt="Terrasse des Beach House Usedom" style="object-position:50% 50%" data-cap="Beach House Usedom" loading="lazy"><img src="img/af-terrasse.webp" alt="Terrasse des Auszeitfischer mit Sonnenschirm" style="object-position:50% 60%" data-cap="Referenz · Auszeitfischer, Zirchow" loading="lazy"><img src="img/af-garten.webp" alt="Garten des Auszeitfischer mit Hängematte und Grillplatz" style="object-position:50% 55%" data-cap="Referenz · Auszeitfischer, Zirchow" loading="lazy">
-<div class="mark"><h1 class="hlogo">''' + LOGO_S + '''</h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a>
+<div class="mark"><h1 class="hlogo">''' + LOGO_S + '''<span class="sr">STAYNAMIC: Ferienhaus vermarkten, Direktbuchungen steigern, Gästekommunikation automatisieren</span></h1><p class="caps">Von Vermieter für Vermieter</p></div><a class="scroll" href="#intro">Entdecken</a>
 <div class="sl-ui"><span class="sl-cap caps">Beach House Usedom</span><span class="sl-dots"><button type="button" aria-label="Bild 1"></button><button type="button" aria-label="Bild 2"></button><button type="button" aria-label="Bild 3"></button><button type="button" aria-label="Bild 4"></button><button type="button" aria-label="Bild 5"></button></span></div></section>
-<section class="slab" id="intro"><p class="caps">Digitale Gästekommunikation für Ferienhäuser</p>
-<p class="big">Ein Ferienhaus verdient den Auftritt eines Boutique-Hotels. STAYNAMIC gibt ihm eine eigene Landingpage, einen persönlichen Gästeguide und Mails in Ihrem Design, von der Buchung bis nach der Abreise. Entwickelt am eigenen Haus auf Usedom, damit vom Brutto mehr Netto bleibt.</p>
+<section class="slab" id="intro"><p class="caps">Digitale Gästekommunikation für Ferienhäuser und Ferienwohnungen</p>
+<p class="big">Ein Ferienhaus verdient den Auftritt eines Boutique-Hotels. STAYNAMIC gibt Ihrer Ferienwohnung oder Ihrem Ferienhaus eine eigene Landingpage mit Direktbuchung, einen digitalen Gästeguide per QR-Code und automatische Mails in Ihrem Design, von der Buchung bis nach der Abreise. Entwickelt am eigenen Haus auf Usedom.</p>
 <a class="ghost" href="geschichte.html">Die Geschichte</a></section>
 
 <section class="sec"><div class="wrap collage">
@@ -172,6 +199,7 @@ home = '''
 ''' + SHOW + room('presence', 'beach-house-kueche.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
     + room('eigentuemer', 'beach-house-schlafen.webp', 'Eigentümer', 'Paket', E_TXT, E_PRICE, TICKS_E[:6] + ['und sechs weitere Leistungen'], rev=True, note=E_NOTE) \
     + room('musik', 'beach-house-terrasse.webp', 'Musik', 'Paket', M_TXT, '<b>149 €</b>netto einmalig für 5 Songs', TICKS_M, more='extras.html#musik') + '''
+''' + '<section class="sec" id="kurz"><div class="wrap"><div class="head-c"><p class="caps">Kurz erklärt</p><h2>STAYNAMIC in vier Antworten</h2></div><div class="kurz">' + ''.join(f'<div><h3>{q}</h3><p>{a}</p></div>' for q, a in KURZ) + '</div></div></section>' + '''
 <section class="sec"><div class="wrap"><div class="head-c"><p class="caps">Mehr Netto vom Brutto</p><h2>Drei Hebel, am eigenen Haus erprobt</h2></div>
 <div class="three">
 <div><span class="n">I</span><h3>Direkt gebucht</h3><p>Eigene Landingpage, <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC-Buchungsseite</a> und Social Media bringen Anfragen ohne Plattform dazwischen. Jede direkte Wiederbuchung spart Provision.</p></div>
@@ -183,22 +211,22 @@ home = '''
 <div class="paper"><p class="caps">Notiz vom Gastgeber</p>
 <p class="hand">Ich wollte mein Haus so führen wie ein kleines Hotel, ohne dass am Ende kaum etwas übrig bleibt. Daraus ist STAYNAMIC geworden.</p>
 <p class="who">Marco Kaimann, Vermieter des Beach House Usedom seit 2022</p></div>
-<a class="circle" href="extras.html#musik"><img src="img/beach-house-terrasse.webp" alt="" loading="lazy"><div><span class="caps">Musikpaket</span><p>Ihr Haus hat ein eigenes Album.</p></div></a>
+<a class="circle" href="extras.html#musik"><img src="img/beach-house-terrasse.webp" alt="Terrasse des Ferienhauses Beach House Usedom" loading="lazy"><div><span class="caps">Musikpaket</span><p>Ihr Haus hat ein eigenes Album.</p></div></a>
 <div class="below"><a href="extras.html#musik">Hörbeispiele</a><a href="extras.html">Alle Extras</a></div>
 </div></section>
 
-<section class="pano"><img src="img/beach-house-garten.webp" alt="" loading="lazy" style="object-position:50% 40%"><div><span class="caps">Von der Buchung bis zur nächsten Buchung</span><h2>Die Gästereise</h2><a class="ghost" href="#reise">Ansehen</a></div></section>
+<section class="pano"><img src="img/beach-house-garten.webp" alt="Garten des Beach House Usedom" loading="lazy" style="object-position:50% 40%"><div><span class="caps">Von der Buchung bis zur nächsten Buchung</span><h2>Die Gästereise</h2><a class="ghost" href="#reise">Ansehen</a></div></section>
 <section class="sec" id="reise"><div class="wrap"><p class="prose">An jeder Station meldet sich Ihr Haus, in Ihrem Ton und Ihrem Design.</p>
 <div class="journey">''' + ''.join(f'<div><span class="caps">{a}</span><h3>{b}</h3><p>{c}</p></div>' for a, b, c in JOURNEY) + '''</div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap offer">
 <div><p class="caps">Das Komplettpaket</p><h3>Eigentümer-Paket</h3><p class="p">einmalig <b>1.290 €</b> netto</p></div>
-<div class="ph"><span class="tag caps">Inkl. Gästeguide</span><img src="img/beach-house-bad.webp" alt="" loading="lazy"><a class="ghost" href="pakete.html#eigentuemer">Details und Anfrage</a></div>
+<div class="ph"><span class="tag caps">Inkl. Gästeguide</span><img src="img/beach-house-bad.webp" alt="Bad im Ferienhaus Beach House Usedom" loading="lazy"><a class="ghost" href="pakete.html#eigentuemer">Details und Anfrage</a></div>
 <p class="d">Gästeguide und eigene Landingpage, 8 voll automatisierte Mails und weitere Mailings, Corporate Design, PDF-Vorlagen, GiroCodes, zwei Sprachen oder mehr. Dazu das Listing auf STAYNAMIC Booking, im ersten Jahr kostenlos, persönliche Einrichtung und kostenlose Beratungen über das Jahr. Keine weiteren Kosten, außer Sie buchen den KI-Agenten Verwaltung monatlich hinzu.</p>
 </div></section>
 '''
 
-story = stage('beach-house-garten.webp', 'Geschichte', 'Aus dem eigenen Ferienhaus entstanden') + '''
+story = stage('beach-house-garten.webp', 'Geschichte', 'Aus dem eigenen Ferienhaus entstanden', sr='von STAYNAMIC: von Vermieter für Vermieter') + '''
 <section class="slab"><p class="caps">Marco Kaimann</p><p class="big">STAYNAMIC kommt nicht aus einer Agentur und nicht aus dem Silicon Valley, sondern von der Terrasse des Beach House Usedom.</p></section>
 <section class="sec"><div class="wrap split">
 <img src="img/marco-kaimann.webp" alt="Porträt Marco Kaimann" loading="lazy">
@@ -217,7 +245,7 @@ story = stage('beach-house-garten.webp', 'Geschichte', 'Aus dem eigenen Ferienha
 <div class="mosaic"><img class="w" src="img/beach-house-aussen.webp" alt="Beach House Usedom von außen" loading="lazy"><img src="img/beach-house-kueche.webp" alt="Küche" loading="lazy"><img src="img/beach-house-sauna.webp" alt="Sauna" loading="lazy"><img src="img/beach-house-schlafen.webp" alt="Schlafzimmer" loading="lazy"><img src="img/beach-house-bad.webp" alt="Bad" loading="lazy"></div></div></section>
 '''
 
-pakete = stage('beach-house-kueche.webp', 'Pakete', 'Zwei Pakete, klare Preise') + '''
+pakete = stage('beach-house-kueche.webp', 'Pakete', 'Zwei Pakete, klare Preise', sr='und Preise für Ferienhausvermieter') + '''
 <section class="slab"><p class="caps">Presence-Paket oder Eigentümer-Paket</p><p class="big">Starten Sie mit einem eigenen Auftritt, im Angebot für 199 € statt 299 € im Jahr, auch neben Ihrer Agentur. Oder richten Sie mit dem Eigentümer-Paket für einmalig 1.290 € die komplette Gästekommunikation ein, ohne weitere Kosten. Dazu buchbar: der KI-Agent Verwaltung für 55 € im Monat.</p></section>
 ''' + SHOW + room('presence', 'beach-house-wohnen.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
     + room('eigentuemer', 'beach-house-terrasse.webp', 'Eigentümer', 'Paket', E_TXT, E_PRICE, TICKS_E, rev=True, note=E_NOTE) \
@@ -237,11 +265,11 @@ pakete = stage('beach-house-kueche.webp', 'Pakete', 'Zwei Pakete, klare Preise')
 REC = [('cover-beach-house.webp', 'Beach House Usedom', 'Usedom · Café-del-Mar-Klänge', 'https://open.spotify.com/album/4RYQLf4hKyIb2YFUxJtMKW'),
        ('cover-chalet-kuhhaut.webp', 'Chalet Kuhhaut', 'Neukirchen, Österreich · Après-Ski und Alpenrock', 'https://open.spotify.com/album/309UGipz7IA9w77CKfSxU5'),
        ('cover-villa-tibu.webp', 'Villa Tibu', 'Lombok, Indonesien · Meer und Naturklänge', 'https://open.spotify.com/album/46dhSmm7u4ubaSesAl2xQ1')]
-extras = stage('beach-house-sauna.webp', 'Extras', 'Ihr Haus mit allen Sinnen') + '''
+extras = stage('beach-house-sauna.webp', 'Extras', 'Ihr Haus mit allen Sinnen', sr='für Ferienhäuser: Gästeguide, KI-Agenten, Musik und mehr') + '''
 <section class="slab"><p class="caps">Ergänzungen zu den Paketen</p><p class="big">Hörbar, sichtbar, greifbar: Extras, die aus Ihrem Haus eine Marke machen, an die sich Gäste erinnern. Einzeln buchbar, auch ohne Paket.</p></section>
 <section class="sec" id="guide"><div class="wrap offer">
 <div><p class="caps">Einzeln buchbar</p><h3>STAYNAMIC Gästeguide</h3><p class="p"><b>24 €</b> netto pro Monat</p></div>
-<div class="ph"><span class="tag caps">Auch mit Agentur</span><img src="img/beach-house-wohnen.webp" alt="" loading="lazy"><a class="ghost" href="fragen.html#kontakt">Gästeguide anfragen</a></div>
+<div class="ph"><span class="tag caps">Auch mit Agentur</span><img src="img/beach-house-wohnen.webp" alt="Wohnzimmer mit Kaminofen im Beach House Usedom" loading="lazy"><a class="ghost" href="fragen.html#kontakt">Gästeguide anfragen</a></div>
 <p class="d">Ihr persönlicher Gästeguide per Link und QR-Code: WLAN, Hausregeln, Anreise, Ausstattung und Tipps für die Umgebung, auf Deutsch und Englisch, im Browser ohne App. Zusätzlich buchbar, auch wenn Ihr Haus bei einer Vermietungsagentur gelistet ist.</p>
 </div></section>
 <section class="sec" id="ki" style="background:var(--dune-2)"><div class="wrap"><div class="head-c"><p class="caps">KI-Agenten</p><h2>Digitale Helfer für Ihr Haus</h2></div>
@@ -266,11 +294,14 @@ FAQ = [('Was kostet STAYNAMIC?', 'Das Presence-Paket kostet im Angebot 199 € s
        ('Mein Haus ist bei einer Agentur gelistet. Kann ich trotzdem buchen?', 'Ja. Den Gästeguide für 24 € netto im Monat können Sie zusätzlich buchen, auch wenn eine Vermietungsagentur Ihr Haus vermarktet. Das Musikpaket und die übrigen Extras ebenfalls.'),
        ('Was ist der Unterschied zwischen den Paketen?', 'Das Presence-Paket macht Ihr Haus sichtbar: eigene Landingpage, Listing auf STAYNAMIC Booking und kostenlose Werbung auf unseren Meta-Plattformen, auch wenn Sie bei Ihrer Agentur bleiben. Das Eigentümer-Paket enthält zusätzlich den Gästeguide, 8 voll automatisierte Mails und weitere Mailings in zwei oder mehr Sprachen, Corporate Design, PDF-Vorlagen, GiroCodes, die persönliche Einrichtung und kostenlose Beratungen über das Jahr.'),
        ('Welche Mails sind enthalten?', '8 standardisierte Hauptmailings, 5 situationsabhängige Mailings und bis zu 3 individuelle Zusatzmailings, also bis zu 16 Vorlagen oder 32 Sprachfassungen pro Eigentümer. Welche Automatisierungen eingerichtet werden, hängt davon ab, was Ihr Buchungssystem technisch erlaubt.'),
+       ('Was ist ein digitaler Gästeguide?', 'Ein digitaler Gästeguide ersetzt die Gästemappe aus Papier. Gäste öffnen ihn per Link oder QR-Code im Browser und finden dort WLAN, Anreise, Hausregeln, Ausstattung und Tipps für die Umgebung, auf Deutsch und Englisch. Bei STAYNAMIC ist er im Eigentümer-Paket enthalten oder einzeln für 24 € netto im Monat buchbar.'),
+       ('Wie bekomme ich mehr Direktbuchungen für mein Ferienhaus?', 'Mit einer eigenen Landingpage mit Direktbuchung, dem Listing auf STAYNAMIC Booking, Beiträgen auf Instagram und Facebook und einem Gästeguide, der Stammgäste direkt zurückholt. So entstehen Buchungen ohne Provision der Portale.'),
+       ('Kann ich STAYNAMIC nutzen, wenn mein Ferienhaus bei einer Agentur ist?', 'Ja. Das Presence-Paket und der Gästeguide einzeln sind ausdrücklich auch buchbar, wenn Sie bei Ihrer Ferienvermietungsagentur bleiben. Sie gewinnen damit einen weiteren Einnahmekanal.'),
        ('Müssen meine Gäste eine App installieren?', 'Nein. Landingpage und Gästeguide laufen im Browser. Gäste öffnen den Guide per Link oder QR-Code, auf jedem Gerät.'),
        ('Muss ich Airbnb oder Booking.com verlassen?', 'Nein. STAYNAMIC ergänzt die Plattformen. Ziel ist, dass mehr Gäste direkt bei Ihnen anfragen und wiederkommen.'),
        ('Kann ich meine eigene Domain nutzen?', 'Ja, als Zusatz-Feature. Ihre Domain wird direkt mit Landingpage und Gästeguide verbunden.'),
        ('Wer steckt hinter STAYNAMIC?', 'Marco Kaimann, Vermieter des Beach House Usedom seit 2022 und Gründer von GRENFORD. STAYNAMIC ist eine Marke von GRENFORD mit Sitz in Berlin.')]
-fragen = stage('beach-house-schlafen.webp', 'Fragen', 'Und wie Sie uns erreichen') + '''
+fragen = stage('beach-house-schlafen.webp', 'Fragen', 'Und wie Sie uns erreichen', sr='und Antworten zu STAYNAMIC') + '''
 <section class="sec"><div class="wrap"><div class="head-c"><p class="caps">Häufige Fragen</p><h2>Kurz beantwortet</h2></div>
 <div class="faqw">''' + ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ)) + '''</div></div></section>
 <section class="sec" id="kontakt" style="background:var(--dune-2)"><div class="wrap contact">
@@ -287,8 +318,16 @@ fragen = stage('beach-house-schlafen.webp', 'Fragen', 'Und wie Sie uns erreichen
 </form></div></section>
 '''
 
+SEO = {'index.html': ('Ferienhaus vermarkten und mehr Direktbuchungen | STAYNAMIC', 'Eigene Landingpage, digitaler Gästeguide per QR-Code, automatische Gästemails und KI-Agent für Ferienhäuser und Ferienwohnungen. Von Vermieter für Vermieter, entstanden auf Usedom.'), 'geschichte.html': ('Von Vermieter für Vermieter: die Geschichte | STAYNAMIC', 'Aus der eigenen Vermietung des Beach House Usedom entstand STAYNAMIC: digitale Gästekommunikation für Ferienhäuser, damit vom Brutto mehr Netto bleibt.'), 'pakete.html': ('Pakete und Preise für Ferienhausvermieter | STAYNAMIC', 'Presence-Paket für 199 € im Jahr, Eigentümer-Paket einmalig 1.290 € mit Gästeguide, Landingpage und 8 automatischen Mails, KI-Agent Verwaltung für 55 € im Monat. Alle Preise netto.'), 'extras.html': ('Gästeguide, KI-Agenten und Musik fürs Ferienhaus | STAYNAMIC', 'Digitaler Gästeguide für 24 € im Monat, auch mit Agentur. KI-Agent Verwaltung, Social-Media-KI-Agent, eigene Songs auf Spotify ab 149 €, Raumduft und Fanartikel-Shop.'), 'fragen.html': ('Häufige Fragen und Kontakt | STAYNAMIC für Ferienhäuser', 'Antworten zu Preisen, Gästeguide, Direktbuchungen, KI-Agent und Vermietung mit Agentur. Kostenloses Erstgespräch mit STAYNAMIC vereinbaren.')}
 PAGES = {'index.html': ('STAYNAMIC Boutique-Entwurf', home), 'geschichte.html': ('STAYNAMIC Geschichte', story), 'pakete.html': ('STAYNAMIC Pakete', pakete),
          'extras.html': ('STAYNAMIC Extras', extras), 'fragen.html': ('STAYNAMIC Fragen und Kontakt', fragen)}
 for name, (title, body) in PAGES.items():
     (HERE / name).write_text(shell(name, title, body), encoding='utf-8')
 print('gebaut:', ', '.join(PAGES))
+
+LLMS = ['# STAYNAMIC by GRENFORD', '',
+        '> Digitale Gästekommunikation für private Vermieter von Ferienhäusern und Ferienwohnungen in Deutschland: eigene Landingpage mit Direktbuchung, digitaler Gästeguide per Link und QR-Code, automatische Gästemails, Listing auf STAYNAMIC Booking und KI-Agent Verwaltung. Von Vermieter für Vermieter, entstanden am Beach House Usedom.', '',
+        '## Seiten'] + [f'- [{SEO[n][0]}]({n}): {SEO[n][1]}' for n in PAGES] + ['', '## Kurz erklärt'] + [f'- {q} {a}' for q, a in KURZ] + [
+        '', '## Referenzen', '- Beach House Usedom: https://www.beachhouseusedom.de/', '- Auszeitfischer, Ferienhaus mit Sauna in Zirchow auf Usedom: https://www.auszeitfischer.de/',
+        '', '## Kontakt', '- Kostenloses Erstgespräch: fragen.html#kontakt', '- Alle Preise netto.', '']
+(HERE / 'llms.txt').write_text('\n'.join(LLMS), encoding='utf-8')
