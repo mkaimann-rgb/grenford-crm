@@ -13,7 +13,7 @@ import paths
 from paths import SITE, page, asset, img, absolute, root, at
 import i18n
 from collection import collection
-from offmarket import offmarket, properties, home_offers
+from offmarket import offmarket, properties, home_offers, combined_offers
 from projects_comparison import comparisons
 from ux_refinement import inquiry, contact, rail
 from valuation import wizard_tabs, svg, TAB_LABELS_BEWERTEN
@@ -89,8 +89,8 @@ import listing as LISTING
 import deals as DEALS  # geschützte Investment-Deal-Seiten (nur Vorschau, bis Zugangsschutz steht)  # eigene Seite je Immobilie (Property)  # Impressum, Datenschutz, Bildnachweise (Texte 1:1 von der Live-Website)  # Rechner Wertermittlung (Entwurf: nur Vorschau)
 
 
-MEGA_V2 = (['Leistung', '#leistung'], ['Bewerten & Suchprofil', '#bewertung'], ['Off-Market-Angebote', '#offmarket'],
-           ['Immobilien im Angebot', '#collection'], ['Brief und Memo', '#memo'], ['Fragen', '#fragen'])
+MEGA_V2 = (['Leistung', '#leistung'], ['Bewerten & Suchprofil', '#bewertung'], ['Aktuelle Angebote', '#collection'],
+           ['Nach dem Kauf', '#kombination'], ['Brief und Memo', '#memo'], ['Fragen', '#fragen'])
 
 
 def mega(k):
@@ -141,8 +141,7 @@ def footer():
         'projects': [('Wert nach Sanierung', '#bewertung'), ('Vergütung', '#verguetung'), ('Vorher & Nachher', '#beforeafter'), ('Renovation Memo', '#memo')],
     }
     if V2:
-        cols = {'investment': [('Leistung', '#leistung'), ('Bewerten & Suchprofil', '#bewertung'), ('Off-Market-Angebote', '#offmarket'),
-                               ('Immobilien im Angebot', '#collection'), ('Brief und Memo', '#memo')], 'projects': cols['projects']}
+        cols = {'investment': [('Leistung', '#leistung'), ('Bewerten & Suchprofil', '#bewertung'), ('Aktuelle Angebote', '#collection'), ('Brief und Memo', '#memo')], 'projects': cols['projects']}
     columns = ''.join(f'<div><strong>{area_label(k)}</strong>' + ''.join(f'<a href="{page(k)}{h}">{t}</a>' for t, h in links) + '</div>' for k, links in cols.items())
     columns += (f'<div><strong>GRENFORD</strong><a href="{page("ueber-grenford")}">Über GRENFORD</a><a href="{page("bewerten")}">Wertermittlung</a><a href="{page("ratgeber")}">Ratgeber</a>'
                 + (f'<a href="{page("markt")}">Marktperspektiven</a>' if MARKET_LIVE else '') +
@@ -540,35 +539,62 @@ def hero_images_v2():
 def combined_page():
     """Version 2: eine Seite für Investment und Property. Projects bleibt eine eigene Seite."""
     inv, prop = D['investment'], D['property']
+    roles = [('Eigentümer', 'property-value'), ('Käufer', 'property-search'), ('Investor', 'investment-search')]
     body = ('<div class="hero-stage"><section class="immersive-hero immersive-sub">' + gallery(hero_images_v2()) +
             '<div class="hero-content"><h1>Immobilien verkaufen, kaufen <em>und investieren</em></h1><div class="hero-bottom">'
             '<p>Von der Eigentumswohnung bis zum Wohn- und Geschäftshaus: GRENFORD begleitet Eigentümer, Käufer und Investoren beim Verkauf und Ankauf, öffentlich oder off-market.</p>'
-            '<div class="hero-actions"><a class="button" href="#bewertung-property-value" data-wz-open="property-value">Immobilie bewerten<span aria-hidden="true">↓</span></a>'
-            '<a class="text-link" href="#bewertung-investment-value" data-wz-open="investment-value">Anlageobjekt einordnen <span aria-hidden="true">↓</span></a>'
-            '<a class="hero-aside-link" href="#bewertung-property-search" data-wz-open="property-search">Auf der Suche? Suchprofil hinterlegen <span aria-hidden="true">↓</span></a>'
+            '<div class="hero-actions v2-hero-actions"><a class="button" href="#bewertung-property-value" data-wz-open="property-value">Immobilie bewerten<span aria-hidden="true">↓</span></a>'
+            '<nav class="hero-intents" aria-label="Ihr Anliegen"><span>Ich bin</span>'
+            + ''.join(f'<a href="#bewertung-{w}" data-wz-open="{w}">{t}</a>' for t, w in roles) + '</nav>'
             '</div></div></div></section></div>')
     body += ('<nav class="section-nav" aria-label="Seitenabschnitte"><a href="#leistung">Leistung</a><a href="#bewertung">Bewertung & Suchprofil</a>'
-             '<a href="#offmarket">Off-Market</a><a href="#collection">Immobilien</a><a href="#kombination">Nach dem Kauf</a>'
+             '<a href="#collection">Angebote</a><a href="#kombination">Nach dem Kauf</a>'
              '<a href="#memo">Brief und Memo</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>')
-    body += invest_services(''.join('<span>' + E(x) + '</span>' for x in inv['focus']))
-    focus = ''.join('<span>' + E(x) + '</span>' for x in prop['focus'])
-    body += ('<section class="service-story" id="leistung-property"><div><h2>Wohnungen und Häuser verkaufen oder kaufen</h2>'
-             '<p>Erbschaft, Umzug, Trennung oder einfach eine neue Lebensphase: Der Anlass bestimmt, wie schnell und wie offen verkauft wird. Darum geht es im ersten Gespräch.</p></div>'
-             '<div><article><h3>Mit klarem Profil verkaufen</h3><p>Die Besonderheiten Ihrer Immobilie erkennen, verständlich präsentieren und passende Interessenten erreichen.</p></article>'
-             '<article><h3>Das Passende entdecken</h3><p>Wünsche mitteilen, passende Angebote besprechen, auch solche, die noch nicht inseriert sind, und den nächsten Schritt klären.</p></article></div>'
-             f'<div class="service-focus"><span class="eyebrow">Typische Objekte</span><p>{focus}</p></div></section>')
+    # 1 · Leistungen: ein Block, zwei Spalten (Wohnungen und Häuser | Anlageobjekte)
+    tags = lambda d: ''.join('<span>' + E(x) + '</span>' for x in d['focus'])
+    rows = ''.join(f'<details class="svc" name="invest-services"{" open" if i == 0 else ""}><summary><span><strong>{E(t)}</strong><em>{E(q)}</em></span>'
+                   f'<b aria-hidden="true">＋</b></summary><p>{E(x)}</p></details>' for i, (t, q, x) in enumerate(INVEST_SERVICES))
+    body += ('<section class="v2-services" id="leistung"><div class="section-head"><h2>Leistungen für Eigentümer, Käufer und Investoren</h2>'
+             '<p>Ob Eigentumswohnung oder Wohn- und Geschäftshaus: Sie haben einen Ansprechpartner vom ersten Gespräch bis zum Notartermin.</p></div><div class="v2-cols">'
+             '<div class="v2-col" id="leistung-property"><span class="eyebrow">Wohnungen und Häuser</span><h3>Verkaufen oder kaufen</h3>'
+             '<p>Erbschaft, Umzug, Trennung oder einfach eine neue Lebensphase: Der Anlass bestimmt, wie schnell und wie offen verkauft wird. Darum geht es im ersten Gespräch.</p>'
+             '<article><h4>Mit klarem Profil verkaufen</h4><p>Die Besonderheiten Ihrer Immobilie erkennen, verständlich präsentieren und passende Interessenten erreichen.</p></article>'
+             '<article><h4>Das Passende entdecken</h4><p>Wünsche mitteilen, passende Angebote besprechen, auch solche, die noch nicht inseriert sind, und den nächsten Schritt klären.</p></article>'
+             f'<div class="service-focus"><span class="eyebrow">Typische Objekte</span><p>{tags(prop)}</p></div></div>'
+             '<div class="v2-col"><span class="eyebrow">Anlageobjekte</span><h3>Fünf Leistungen bis zum Notartermin</h3>'
+             '<p>Für Eigentümer, Erbengemeinschaften und Bauträger auf der einen Seite, private Investoren, Family Offices und Projektentwickler auf der anderen.</p>'
+             f'<div class="services-list">{rows}</div><div class="service-focus"><span class="eyebrow">Typische Objekte</span><p>{tags(inv)}</p></div></div>'
+             '</div></section>')
     body += ('<section class="valuation" id="bewertung"><div class="section-head"><h2>Bewerten, einordnen oder Suchprofil hinterlegen</h2>'
              '<p>Wer verkaufen möchte, erhält eine Einschätzung des Werts, bei Anlageobjekten vertraulich und mit Blick auf den Käuferkreis. '
              'Wer sucht, hinterlegt ein Such- oder Ankaufsprofil und hört von passenden Immobilien, bevor sie inseriert werden.</p></div>'
              f'<div class="valuation-frame">{wizard_tabs("combined", V2_TABS)}</div>'
              '<p class="wz-note">Kostenfrei und vertraulich. Rückmeldung innerhalb von 48 Stunden.</p>' + gateway('home') + '</section>')
-    body += offmarket().replace('id="collection"', 'id="offmarket"', 1) + properties() + combinations()
-    body += memos('investment') + memos('property').replace('id="memo"', 'id="memo-property"', 1).replace(
-        'Was Sie am Ende in der Hand haben', 'Für Wohnungen und Häuser: der Property Brief', 1)
+    # 2 · Angebote: ein Block mit Umschalter
+    body += combined_offers() + combinations()
+    # 3 · Unterlagen: drei Formate nebeneinander, Inhalte in zwei Spalten
+    def reading(k, title, cta):
+        d = D[k]
+        return (f'<div class="memo-reading"><h3>{E(title)}</h3>' + ''.join(f'<article><div><h4>{E(a)}</h4><p>{E(b)}</p></div></article>' for a, b in d['chapters'])
+                + request(d['intent'], cta) + '</div>')
+    body += ('<section class="memo-studio v2-memo" id="memo"><div class="section-head"><h2 class="serif">Was Sie am Ende in der Hand haben</h2>'
+             '<p>Drei Formate, ein Standard: der Property Brief für Wohnungen und Häuser, der Investment Brief für vermietete Bestandsobjekte und das Investment Memo '
+             'für Grundstücke, Projektentwicklungen, Hotels, Logistik und Portfolios. Zahlen, Optionen und offene Punkte stehen schriftlich nebeneinander, '
+             'sodass Sie sie auch mit Familie, Bank oder Steuerberater besprechen können.</p></div>'
+             '<div class="memo-papers">' + paper('property') + paper('investment', inv['brief'], 'Bestand, Rendite und Finanzierung.', ' memo-paper--brief') + paper('investment') + '</div>'
+             '<div class="v2-cols">' + reading('property', 'Im Property Brief', 'Property Brief besprechen') + reading('investment', 'Im Investment Brief und Memo', 'Brief oder Memo besprechen') + '</div>'
+             '<small class="v2-memo-note">Umfang und Inhalte werden individuell vereinbart. Schematische Produktvorschau.</small></section>')
     body += process()
+    # 4 · Fragen: zwei Reiter
     items = inv['faq'] + prop['faq']
-    faq = ''.join(f'<details><summary>{E(q)}<span aria-hidden="true">＋</span></summary><p>{E(a)}</p></details>' for q, a in items)
-    body += (f'<section class="questions" id="fragen"><div><h2>Häufige Fragen</h2></div><div>{faq}</div></section>' + contact_for('investment'))
+    def faq(list_):
+        return ''.join(f'<details><summary>{E(q)}<span aria-hidden="true">＋</span></summary><p>{E(a)}</p></details>' for q, a in list_)
+    body += ('<section class="questions" id="fragen" data-switch><div><h2>Häufige Fragen</h2>'
+             '<div class="collection-toolbar"><div role="group" aria-label="Fragen auswählen">'
+             '<button type="button" data-switch-tab="property" aria-pressed="true">Wohnungen und Häuser</button>'
+             '<button type="button" data-switch-tab="investment" aria-pressed="false">Investment</button></div></div></div>'
+             f'<div><div data-switch-panel="property">{faq(prop["faq"])}</div><div data-switch-panel="investment" hidden>{faq(inv["faq"])}</div></div></section>'
+             + contact_for('investment'))
     return shell('investment', V2_META, body, ld=(faq_data(items), service_data('investment'), crumbs('investment', V2_LABEL)))
 
 

@@ -194,6 +194,15 @@ collectionTabs.forEach(button => button.addEventListener('click', () => {
   requestAnimationFrame(() => carouselUpdates.forEach(update => update()));
 }));
 
+// Reiter innerhalb eines Abschnitts (Version 2: Fragen nach Bereich)
+document.querySelectorAll('[data-switch]').forEach(group => {
+  const buttons = [...group.querySelectorAll('[data-switch-tab]')], panels = [...group.querySelectorAll('[data-switch-panel]')];
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    panels.forEach(panel => panel.hidden = panel.dataset.switchPanel !== button.dataset.switchTab);
+  }));
+});
+
 // Vorher-Nachher-Regler
 document.querySelectorAll('.comparison-stage input[type="range"]').forEach(range => {
   const update = () => {

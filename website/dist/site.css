@@ -2046,3 +2046,27 @@ body{font-weight:400;letter-spacing:.005em}
 h1,h2,h3{font-weight:300!important;letter-spacing:-.01em!important}
 h4,b,strong,.button,.eyebrow{font-weight:500}
 em{font-style:italic;font-weight:300;letter-spacing:0!important}
+
+/* 12 · Version 2 (Investment und Property auf einer Seite): Leistungen und Unterlagen in zwei Spalten, drei Formate nebeneinander */
+.v2-services{padding:clamp(56px,7vw,110px) 6%}
+.v2-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(28px,4vw,56px)}
+.v2-col>h3{font-size:clamp(26px,2.4vw,36px);margin:10px 0 14px}
+.v2-col>p{max-width:56ch;color:var(--muted);margin:0 0 22px}
+.v2-col article{border-top:1px solid var(--line);padding:20px 0}
+.v2-col article h4{margin:0 0 6px;font-size:18px}
+.v2-col article p{margin:0;color:var(--muted)}
+.v2-col .service-focus{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.v2-col .services-list{border-top:1px solid var(--line)}
+.v2-memo .memo-papers{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,50px)}
+.v2-memo .v2-cols .memo-reading h3{margin-top:0}
+.v2-memo-note{display:block;margin-top:28px;opacity:.7}
+.v2-hero-actions{flex-wrap:wrap;align-items:center;gap:16px 22px}
+.questions .collection-toolbar{margin-top:24px;border-bottom:0}
+@media(max-width:760px){
+ .v2-cols{grid-template-columns:1fr}
+ .v2-memo .memo-papers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .v2-memo .memo-papers .memo-paper{padding:10px}
+ .v2-memo .memo-papers .paper-center h3{font-size:17px!important}
+ .v2-memo .memo-papers .paper-center p,.v2-memo .memo-papers .paper-top{display:none}
+ .questions .collection-toolbar>div{gap:20px}
+}

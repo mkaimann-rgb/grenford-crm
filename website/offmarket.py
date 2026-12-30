@@ -99,6 +99,20 @@ def home_offers():
             + _om_carousel() + _property_carousel(hidden=True) + dialog() + '</section>')
 
 
+def combined_offers():
+    """Version 2: ein Angebotsblock mit Umschalter Investment (Off-Market) und Property (öffentlich), Hinweise je Reiter."""
+    tabs = ('<div class="collection-toolbar"><div role="group" aria-label="Angebote auswählen">'
+            f'<button type="button" data-collection-tab="investment" aria-pressed="true">Off-Market <span>{len(DATA["objekte"])}</span></button>'
+            f'<button type="button" data-collection-tab="property" aria-pressed="false">Wohnungen und Häuser <span>{len(PROPS)}</span></button></div></div>')
+    return ('<section class="offmarket" id="collection"><div class="section-head"><h2>Aktuelle Angebote</h2>'
+            '<p>Anlageobjekte zeigt GRENFORD nur anonym; Kennzahlen, Adresse und Unterlagen gibt es nach einer Vertraulichkeitsvereinbarung. '
+            'Wohnungen und Häuser sind öffentlich mit Preis und Eckdaten zu sehen, mit Property Brief zu jeder Immobilie.</p></div>' + tabs
+            + '<div data-collection-panel="investment">' + _sample() + '</div>' + _om_carousel()
+            + '<div data-collection-panel="investment">' + STEPS + '</div>' + _property_carousel(hidden=True)
+            + '<div data-collection-panel="property" hidden><p class="om-note">Visualisierungen. Grundriss, Unterlagen und Besichtigungstermin erhalten Sie mit dem Property Brief.</p></div>'
+            + dialog() + '</section>')
+
+
 def dialog():
     tickets = ['bis 5 Mio. €', '5–15 Mio. €', '15–30 Mio. €', 'über 30 Mio. €']
     opt = lambda xs: ''.join(f'<option>{E(x)}</option>' for x in xs)
