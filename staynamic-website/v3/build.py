@@ -21,8 +21,8 @@ LOGO_H = logo_svg('horizontal', 'lg')
 LOGO_S = logo_svg('stacked', 'lg')
 BOOK = 'https://fischerdorfzirchow.de/'
 MENU = [('STAYNAMIC', [('index.html', 'Start'), ('geschichte.html', 'Geschichte'), ('geschichte.html#beach-house', 'Beach House Usedom'), (BOOK, 'STAYNAMIC Booking')]),
-        ('Pakete', [('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#agent', 'KI-Verwaltungsagent'), ('pakete.html#mailings', 'Die 16 Mailvorlagen')]),
-        ('Extras', [('extras.html#guide', 'Gästeguide einzeln'), ('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal mit Fanartikeln'), ('extras.html#weitere', 'Raumduft und Features')]),
+        ('Pakete', [('pakete.html#presence', 'Presence-Paket'), ('pakete.html#eigentuemer', 'Eigentümer-Paket'), ('pakete.html#agent', 'KI-Agent Verwaltung'), ('pakete.html#presence', 'Kostenlose Werbung auf Meta')]),
+        ('Extras', [('extras.html#guide', 'Gästeguide einzeln'), ('extras.html#ki', 'KI-Agenten'), ('extras.html#musik', 'Musikpaket'), ('extras.html#weitere', 'Shopify-Kanal mit Fanartikeln'), ('extras.html#weitere', 'Raumduft und Features')]),
         ('Service', [('fragen.html', 'Häufige Fragen'), ('fragen.html#kontakt', 'Kontakt'), ('fragen.html#kontakt', 'Gespräch vereinbaren')])]
 
 
@@ -90,23 +90,40 @@ JOURNEY = [('Buchung', 'Willkommen', 'Bestätigung in Ihrem Design, Zahlungsinfo
            ('Aufenthalt', 'Gut betreut', 'Steht etwas Besonderes an, geht die passende situationsabhängige Mail raus.'),
            ('Abreise', 'Danke', 'Check-out-Hinweise, ein persönlicher Gruß und die Bitte um eine Bewertung.'),
            ('Danach', 'Wiederkommen', 'Landingpage und STAYNAMIC-Kanäle halten Ihr Haus im Gedächtnis, direkt buchbar.')]
-TICKS_P = ['Personalisierte eigene Landingpage', 'Personalisierter Gästeguide per Link und QR-Code', 'Platzierung auf der <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC-Buchungsseite</a>',
-           'Wöchentliche Platzierung auf den STAYNAMIC-Kanälen bei Instagram und Facebook, kostenlos']
-TICKS_E = ['8 standardisierte Hauptmailings', '5 situationsabhängige Mailings', 'Bis zu 3 individuelle Zusatzmailings', 'Individuelles Corporate Design',
-           'Deutsche und englische Sprachversionen', 'Personalisierte PDF-Vorlagen', 'GiroCodes und Zahlungsinformationen',
-           'Einrichtung der technisch verfügbaren Versandautomatisierungen', 'Testversand und Qualitätskontrolle']
+TICKS_P = ['Personalisierte eigene Landingpage', 'Listing auf <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC Booking</a>',
+           'Kostenlose Werbung auf unseren Meta-Plattformen Instagram und Facebook, wöchentlich',
+           'Auch buchbar, wenn Sie bei Ihrer Ferienvermietungsagentur bleiben']
+P_TXT = 'Ihr Haus mit eigenem Auftritt, auch ohne Plattform gut zu finden: ein weiterer Einnahmekanal neben Ihrer Agentur oder den Portalen. Lassen Sie uns persönlich sprechen.'
+P_PRICE = '<b><s>299 €</s> 199 €</b>Angebot, netto pro Jahr'
+TICKS_E = ['Personalisierter Gästeguide per Link und QR-Code inklusive', 'Eigene personalisierte Landingpage',
+           'Zwei Sprachen, Deutsch und Englisch, weitere Sprachen möglich', '8 Mails, voll automatisiert',
+           '5 situationsabhängige Mailings', 'Bis zu 3 individuelle Zusatzmailings', 'Individuelles Corporate Design',
+           'Personalisierte PDF-Vorlagen, GiroCodes und Zahlungsinformationen',
+           'Listing auf <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC Booking</a>: im ersten Jahr kostenlos, ab dem zweiten Jahr 199 € netto Fixpreis pro Jahr',
+           'Kostenlose Werbung auf unseren Meta-Plattformen', 'Persönliche Einrichtung, Testversand und Qualitätskontrolle',
+           'Spezifische kostenlose Beratungen über das Jahr']
+E_TXT = 'STAYNAMIC™ Digitale Gästekommunikation: alles eingerichtet, getestet und in Ihrem Design.'
+E_PRICE = '<b>1.290 €</b>netto, einmalige Einrichtung, keine weiteren Kosten*'
+E_NOTE = ('* Außer Sie buchen den KI-Agenten Verwaltung hinzu, er wird monatlich abgerechnet. '
+          'Das Listing auf STAYNAMIC Booking kostet ab dem zweiten Jahr 199 € netto pro Jahr.')
 TICKS_A = ['Beantwortet Gästenachrichten rund um die Uhr, auf Deutsch und Englisch', 'Buchungsbestätigung, Anreiseinfos und Bewertungsanfrage automatisch',
            'Koordiniert die Reinigung zwischen Abreise und Anreise', 'Prüft täglich Kalender und Preise und schlägt Anpassungen vor',
            'Antwortet auf Bewertungen in Ihrem Ton', 'Monatsbericht mit Belegung, Umsatz und offenen Punkten',
            'Preisänderungen, Erstattungen und Stornos nur mit Ihrer Freigabe', 'Ein Mensch übernimmt, wenn der Agent nicht weiterweiß']
 AGENT_TXT = 'STAYNAMIC™ KI-Verwaltungsagent: ein digitaler Gastgeber, der Ihr Ferienhaus im Alltag verwaltet. Er arbeitet mit Ihrem Buchungssystem zusammen; welche Anbindung passt, klären wir im Gespräch.'
+A_PRICE = '<b>55 €*</b>netto pro Monat und Objekt'
+A_NOTE = '* Nur zusätzlich zum Eigentümer-Paket buchbar. Monatliche Abrechnung.'
+TICKS_M = ['5 selbst komponierte, personalisierte Songs', 'Professionell produziert, abgestimmt auf Ihr Haus',
+           'Veröffentlicht auf Spotify, Apple Music und Amazon Music', 'Jeder weitere Song 14,99 € netto']
+M_TXT = 'Ihr Haus hat ein eigenes Album. Den Meerblick kann man nicht einpacken, die Musik schon.'
 li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 
 
-def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%'):
+def room(id_, img, word1, word2, text, price, ticks, rev=False, pos='50% 50%', note='', more='pakete.html'):
     return (f'<section class="room{" rev" if rev else ""}" id="{id_}"><div class="ph"><img src="img/{img}" alt="" style="object-position:{pos}"></div>'
             f'<div class="tx"><h2 class="spaced"><span>{word1}</span><span>{word2}</span></h2><p>{text}</p><p class="price">{price}</p>{li(ticks)}'
-            '<div class="acts"><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a><a class="ghost" href="pakete.html">Details</a></div></div></section>')
+            + (f'<p class="fn">{note}</p>' if note else '') +
+            f'<div class="acts"><a class="ghost fill" href="fragen.html#kontakt">Anfragen</a><a class="ghost" href="{more}">Details</a></div></div></section>')
 
 
 home = '''
@@ -123,10 +140,9 @@ home = '''
 </div></section>
 
 <section class="sec" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap"><p class="prose">Gäste merken sich nicht das Inserat, sondern wie sie empfangen wurden: die Mail vor der Anreise, der Guide auf dem Handy, das Danke beim Abschied. Genau das richtet STAYNAMIC für Ihr Haus ein, in Ihrem Ton und in zwei Sprachen.</p></div></section>
-''' + room('presence', 'beach-house-kueche.webp', 'Presence', 'Paket', 'Ihr Haus mit eigenem Auftritt, auch ohne Plattform gut zu finden.',
-           '<b>299 €</b>netto pro Jahr', TICKS_P) + room('eigentuemer', 'beach-house-schlafen.webp', 'Eigentümer', 'Paket',
-           'STAYNAMIC™ Digitale Gästekommunikation: alles eingerichtet, getestet und in Ihrem Design. Das Presence-Paket ist enthalten.',
-           '<b>1.290 €</b>netto, einmalige Einrichtung', TICKS_E[:5] + ['und vier weitere Leistungen'], rev=True) + room('agent', 'beach-house-sauna.webp', 'KI-Agent', 'Verwaltung', AGENT_TXT, '<b>55 €</b>netto pro Monat und Objekt', TICKS_A[:5] + ['und drei weitere Leistungen']) + '''
+''' + room('presence', 'beach-house-kueche.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
+    + room('eigentuemer', 'beach-house-schlafen.webp', 'Eigentümer', 'Paket', E_TXT, E_PRICE, TICKS_E[:6] + ['und sechs weitere Leistungen'], rev=True, note=E_NOTE) \
+    + room('musik', 'beach-house-terrasse.webp', 'Musik', 'Paket', M_TXT, '<b>149 €</b>netto einmalig für 5 Songs', TICKS_M, more='extras.html#musik') + '''
 <section class="sec"><div class="wrap"><div class="head-c"><p class="caps">Mehr Netto vom Brutto</p><h2>Drei Hebel, am eigenen Haus erprobt</h2></div>
 <div class="three">
 <div><span class="n">I</span><h3>Direkt gebucht</h3><p>Eigene Landingpage, <a href="https://fischerdorfzirchow.de/" target="_blank" rel="noopener">STAYNAMIC-Buchungsseite</a> und Social Media bringen Anfragen ohne Plattform dazwischen. Jede direkte Wiederbuchung spart Provision.</p></div>
@@ -148,8 +164,8 @@ home = '''
 
 <section class="sec" style="padding-top:0"><div class="wrap offer">
 <div><p class="caps">Das Komplettpaket</p><h3>Eigentümer-Paket</h3><p class="p">einmalig <b>1.290 €</b> netto</p></div>
-<div class="ph"><span class="tag caps">Inkl. Presence</span><img src="img/beach-house-bad.webp" alt="" loading="lazy"><a class="ghost" href="pakete.html#eigentuemer">Details und Anfrage</a></div>
-<p class="d">Bis zu 16 Mailvorlagen beziehungsweise 32 Sprachfassungen, Corporate Design, PDF-Vorlagen, GiroCodes, Automatisierung, Testversand. Dazu Landingpage, Gästeguide und Platzierung über das Presence-Paket.</p>
+<div class="ph"><span class="tag caps">Inkl. Gästeguide</span><img src="img/beach-house-bad.webp" alt="" loading="lazy"><a class="ghost" href="pakete.html#eigentuemer">Details und Anfrage</a></div>
+<p class="d">Gästeguide und eigene Landingpage, 8 voll automatisierte Mails und weitere Mailings, Corporate Design, PDF-Vorlagen, GiroCodes, zwei Sprachen oder mehr. Dazu das Listing auf STAYNAMIC Booking, im ersten Jahr kostenlos, persönliche Einrichtung und kostenlose Beratungen über das Jahr. Keine weiteren Kosten, außer Sie buchen den KI-Agenten Verwaltung monatlich hinzu.</p>
 </div></section>
 '''
 
@@ -172,13 +188,12 @@ story = stage('beach-house-garten.webp', 'Geschichte', 'Aus dem eigenen Ferienha
 <div class="mosaic"><img class="w" src="img/beach-house-aussen.webp" alt="Beach House Usedom von außen" loading="lazy"><img src="img/beach-house-kueche.webp" alt="Küche" loading="lazy"><img src="img/beach-house-sauna.webp" alt="Sauna" loading="lazy"><img src="img/beach-house-schlafen.webp" alt="Schlafzimmer" loading="lazy"><img src="img/beach-house-bad.webp" alt="Bad" loading="lazy"></div></div></section>
 '''
 
-pakete = stage('beach-house-kueche.webp', 'Pakete', 'Drei Pakete, klare Preise') + '''
-<section class="slab"><p class="caps">Presence, Eigentümer oder KI-Agent</p><p class="big">Starten Sie mit einem eigenen Auftritt für 299 € im Jahr. Richten Sie mit dem Eigentümer-Paket für einmalig 1.290 € die komplette Gästekommunikation ein, Presence-Paket inklusive. Oder lassen Sie Ihr Haus für 55 € im Monat vom KI-Verwaltungsagenten betreuen.</p></section>
+pakete = stage('beach-house-kueche.webp', 'Pakete', 'Zwei Pakete, klare Preise') + '''
+<section class="slab"><p class="caps">Presence-Paket oder Eigentümer-Paket</p><p class="big">Starten Sie mit einem eigenen Auftritt, im Angebot für 199 € statt 299 € im Jahr, auch neben Ihrer Agentur. Oder richten Sie mit dem Eigentümer-Paket für einmalig 1.290 € die komplette Gästekommunikation ein, ohne weitere Kosten. Dazu buchbar: der KI-Agent Verwaltung für 55 € im Monat.</p></section>
 <div style="height:clamp(56px,8vw,110px)"></div>
-''' + room('presence', 'beach-house-wohnen.webp', 'Presence', 'Paket', 'Ihr Haus mit eigenem Auftritt, auch ohne Plattform gut zu finden.', '<b>299 €</b>netto pro Jahr', TICKS_P) \
-    + room('eigentuemer', 'beach-house-terrasse.webp', 'Eigentümer', 'Paket', 'STAYNAMIC™ Digitale Gästekommunikation. Insgesamt bis zu 16 Mailvorlagen beziehungsweise 32 Sprachfassungen pro Eigentümer. Das Presence-Paket ist enthalten.',
-           '<b>1.290 €</b>netto, einmalige Einrichtung', TICKS_E, rev=True) \
-    + room('agent', 'beach-house-garten.webp', 'KI-Agent', 'Verwaltung', AGENT_TXT, '<b>55 €</b>netto pro Monat und Objekt', TICKS_A) + '''
+''' + room('presence', 'beach-house-wohnen.webp', 'Presence', 'Paket', P_TXT, P_PRICE, TICKS_P) \
+    + room('eigentuemer', 'beach-house-terrasse.webp', 'Eigentümer', 'Paket', E_TXT, E_PRICE, TICKS_E, rev=True, note=E_NOTE) \
+    + room('agent', 'beach-house-garten.webp', 'KI-Agent', 'Verwaltung', AGENT_TXT, A_PRICE, TICKS_A, note=A_NOTE) + '''
 <section class="sec" id="mailings"><div class="wrap"><div class="head-c"><p class="caps">Im Eigentümer-Paket</p><h2>Jede Mail in Ihrem Design, in zwei Sprachen</h2></div>
 <div style="max-width:900px;margin:56px auto 0"><div class="mailgrid">''' + ''.join(
     f'<span class="{c}"><b>{i + 1}</b>{t}</span>' for i, (c, t) in enumerate([('m1', 'Haupt')] * 8 + [('m2', 'Situativ')] * 5 + [('m3', 'Individuell')] * 3)) + '''</div>
@@ -201,6 +216,11 @@ extras = stage('beach-house-sauna.webp', 'Extras', 'Ihr Haus mit allen Sinnen') 
 <div class="ph"><span class="tag caps">Auch mit Agentur</span><img src="img/beach-house-wohnen.webp" alt="" loading="lazy"><a class="ghost" href="fragen.html#kontakt">Gästeguide anfragen</a></div>
 <p class="d">Ihr persönlicher Gästeguide per Link und QR-Code: WLAN, Hausregeln, Anreise, Ausstattung und Tipps für die Umgebung, auf Deutsch und Englisch, im Browser ohne App. Zusätzlich buchbar, auch wenn Ihr Haus bei einer Vermietungsagentur gelistet ist.</p>
 </div></section>
+<section class="sec" id="ki" style="background:var(--dune-2)"><div class="wrap"><div class="head-c"><p class="caps">KI-Agenten</p><h2>Digitale Helfer für Ihr Haus</h2></div>
+<div class="list2">
+<article><h3>KI-Agent Verwaltung</h3><p>Beantwortet Gästenachrichten rund um die Uhr, verschickt Bestätigungen und Anreiseinfos, koordiniert die Reinigung, prüft täglich Kalender und Preise und schickt Ihnen einen Monatsbericht. Preisänderungen, Erstattungen und Stornos nur mit Ihrer Freigabe.</p><span class="caps">55 € netto pro Monat und Objekt*</span><p class="fn">* Nur zusätzlich zum Eigentümer-Paket buchbar. <a href="pakete.html#agent">Alle Leistungen</a></p></article>
+<article><h3>Social-Media-KI-Agent</h3><p>Plant und schreibt Beiträge für Instagram und Facebook rund um Ihr Haus, in Ihrem Ton und mit Ihren Fotos. Sie geben frei, was veröffentlicht wird.</p><span class="caps">Auf Anfrage</span></article>
+</div></div></section>
 <section class="sec" id="musik"><div class="wrap"><div class="head-c"><p class="caps">Musikpaket</p><h2>Ihr Haus hat ein Album</h2></div>
 <p class="prose c" style="margin-top:28px;font-size:19px;color:var(--muted)">Fünf personalisierte Songs, selbst komponiert für den Charakter Ihres Hauses, professionell produziert und veröffentlicht auf Spotify, Apple Music und Amazon Music. Den Meerblick kann man nicht einpacken, die Musik schon.</p>
 <p class="prose c" style="margin-top:18px;font-size:19px"><b>149 €</b> netto einmalig für 5 Songs · jeder weitere Song <b>14,99 €</b> netto</p>
@@ -213,10 +233,10 @@ extras = stage('beach-house-sauna.webp', 'Extras', 'Ihr Haus mit allen Sinnen') 
 </div></div></section>
 '''
 
-FAQ = [('Was kostet STAYNAMIC?', 'Das Presence-Paket kostet 299 € netto pro Jahr. Das Eigentümer-Paket kostet einmalig 1.290 € netto für die Einrichtung der kompletten Gästekommunikation; das Presence-Paket ist enthalten. Der KI-Verwaltungsagent kostet 55 € netto pro Monat und Objekt, der Gästeguide einzeln 24 € netto pro Monat. Das Musikpaket mit 5 Songs kostet einmalig 149 € netto, jeder weitere Song 14,99 € netto. Raumduft und Shopify-Kanal auf Anfrage.'),
+FAQ = [('Was kostet STAYNAMIC?', 'Das Presence-Paket kostet im Angebot 199 € statt 299 € netto pro Jahr. Das Eigentümer-Paket kostet einmalig 1.290 € netto für die Einrichtung der kompletten Gästekommunikation, ohne weitere Kosten; nur das Listing auf STAYNAMIC Booking kostet ab dem zweiten Jahr 199 € netto pro Jahr. Der KI-Agent Verwaltung kostet 55 € netto pro Monat und Objekt und ist nur zusätzlich zum Eigentümer-Paket buchbar. Der Gästeguide einzeln kostet 24 € netto pro Monat. Das Musikpaket mit 5 Songs kostet einmalig 149 € netto, jeder weitere Song 14,99 € netto. Raumduft, Shopify-Kanal und Social-Media-KI-Agent auf Anfrage.'),
        ('Was macht der KI-Verwaltungsagent?', 'Er beantwortet Gästenachrichten rund um die Uhr, verschickt Bestätigungen und Anreiseinfos, koordiniert die Reinigung, prüft täglich Kalender und Preise, antwortet auf Bewertungen und schickt Ihnen einen Monatsbericht. Preisänderungen, Erstattungen und Stornos schlägt er nur vor, entscheiden tun Sie. Wenn er nicht weiterweiß, übernimmt ein Mensch.'),
        ('Mein Haus ist bei einer Agentur gelistet. Kann ich trotzdem buchen?', 'Ja. Den Gästeguide für 24 € netto im Monat können Sie zusätzlich buchen, auch wenn eine Vermietungsagentur Ihr Haus vermarktet. Das Musikpaket und die übrigen Extras ebenfalls.'),
-       ('Was ist der Unterschied zwischen den Paketen?', 'Das Presence-Paket macht Ihr Haus sichtbar: Landingpage, Gästeguide, Buchungsseite und Social-Media-Platzierung. Das Eigentümer-Paket richtet zusätzlich bis zu 16 Mailvorlagen in Deutsch und Englisch ein, mit Corporate Design, PDF-Vorlagen, GiroCodes und Versandautomatisierung.'),
+       ('Was ist der Unterschied zwischen den Paketen?', 'Das Presence-Paket macht Ihr Haus sichtbar: eigene Landingpage, Listing auf STAYNAMIC Booking und kostenlose Werbung auf unseren Meta-Plattformen, auch wenn Sie bei Ihrer Agentur bleiben. Das Eigentümer-Paket enthält zusätzlich den Gästeguide, 8 voll automatisierte Mails und weitere Mailings in zwei oder mehr Sprachen, Corporate Design, PDF-Vorlagen, GiroCodes, die persönliche Einrichtung und kostenlose Beratungen über das Jahr.'),
        ('Welche Mails sind enthalten?', '8 standardisierte Hauptmailings, 5 situationsabhängige Mailings und bis zu 3 individuelle Zusatzmailings, also bis zu 16 Vorlagen oder 32 Sprachfassungen pro Eigentümer. Welche Automatisierungen eingerichtet werden, hängt davon ab, was Ihr Buchungssystem technisch erlaubt.'),
        ('Müssen meine Gäste eine App installieren?', 'Nein. Landingpage und Gästeguide laufen im Browser. Gäste öffnen den Guide per Link oder QR-Code, auf jedem Gerät.'),
        ('Muss ich Airbnb oder Booking.com verlassen?', 'Nein. STAYNAMIC ergänzt die Plattformen. Ziel ist, dass mehr Gäste direkt bei Ihnen anfragen und wiederkommen.'),
@@ -232,7 +252,7 @@ fragen = stage('beach-house-schlafen.webp', 'Fragen', 'Und wie Sie uns erreichen
 <form id="f" novalidate>
 <label for="f-name">Name<input id="f-name" autocomplete="name" required></label>
 <label for="f-mail">E-Mail<input id="f-mail" type="email" autocomplete="email" required></label>
-<label for="f-paket">Interesse<select id="f-paket"><option>Eigentümer-Paket (1.290 €)</option><option>Presence-Paket (299 € pro Jahr)</option><option>KI-Verwaltungsagent (55 € pro Monat)</option><option>Gästeguide einzeln (24 € pro Monat)</option><option>Musikpaket (149 €)</option><option>Weitere Extras</option><option>Noch unsicher</option></select></label>
+<label for="f-paket">Interesse<select id="f-paket"><option>Eigentümer-Paket (1.290 €)</option><option>Presence-Paket (199 € pro Jahr)</option><option>KI-Verwaltungsagent (55 € pro Monat)</option><option>Gästeguide einzeln (24 € pro Monat)</option><option>Musikpaket (149 €)</option><option>Social-Media-KI-Agent</option><option>Weitere Extras</option><option>Noch unsicher</option></select></label>
 <label for="f-msg">Ihr Haus<textarea id="f-msg" rows="3" placeholder="Ort, Größe, wie Sie heute vermieten"></textarea></label>
 <div><button class="ghost fill" type="submit">Anfrage als E-Mail öffnen</button></div>
 <p class="ok" id="f-ok" hidden>Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie an hello@staynamic.com.</p>

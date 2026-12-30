@@ -213,3 +213,4 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--petrol)}
 .legal nav{display:flex;gap:22px;flex-wrap:wrap}
 .legal a{text-decoration:none}
 @media(max-width:1240px){.top .right .hide-m{display:none}}
+.room .price s{font-size:.6em;opacity:.5;margin-right:14px}.fn{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.6}.list2 .fn{margin-top:10px}
