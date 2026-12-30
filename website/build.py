@@ -255,7 +255,7 @@ def reviews():
 
 def service_data(k):
     return {'@context': 'https://schema.org', '@type': 'Service', 'name': f'GRENFORD {D[k]["label"]}', 'url': absolute(k + '/'),
-            'description': SITE['pages'][k]['description'], 'areaServed': V2_AREA if V2 else 'DE',
+            'description': SITE['pages'][k]['description'], 'areaServed': (V2_AREA[:2] if k == 'projects' else V2_AREA) if V2 else 'DE',  # Projects: nur Deutschland
             'provider': {'@type': 'RealEstateAgent', 'name': 'GRENFORD', 'url': absolute()}}
 
 
