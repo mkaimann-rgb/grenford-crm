@@ -232,7 +232,7 @@ Zwei Umfänge nach Bauvolumen, je zwei Stufen. Gleiche Farben und Formen (Projec
 
 | | bis 100.000 € netto | ab 100.000 € netto |
 |---|---|---|
-| Typische Vorhaben | Wohnungen, kleine Reihenhäuser | Penthouse, Kernsanierung, Vierseitenhof, Gewerbeeinheit bis 100 m² |
+| Typische Vorhaben | Badsanierung, kleine Komplettsanierung einer Wohnung, kleine Reihenhäuser, einzelne Gewerke | Penthouse, Kernsanierung, Vierseitenhof, Gewerbeeinheit bis 100 m² |
 | Format | **Renovation Brief** (8–13 Seiten) | **Renovation Memo** (22 Seiten) |
 | Stufe 1 · Angebotsvergleich | erste Angebotsrunde, Vorauswahl der Baupartner | erste Angebotsrunde, Vorauswahl der Baupartner |
 | Stufe 2 · Angebotsupdate | angepasste Angebote oder Nachträge | angepasste Angebote oder Nachträge |
